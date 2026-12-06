@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" class="min-h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="theme-color" content="#15803d">
+  <title>Lesson 8: Direction Flashcards • English with Abdi (Ethiopia 🇪🇹)</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      background-color: #eaf3ec;
+      color: #1c241e;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-display { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; }
+    .solid-card {
+      background-color: #ffffff;
+      border: 2px solid #d6e2d8;
+      box-shadow: 0 6px 18px rgba(21, 56, 32, 0.08);
+      border-radius: 1.5rem;
+    }
+    .btn-tap { transition: transform 0.12s ease; touch-action: manipulation; }
+    .btn-tap:active { transform: scale(0.96); }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white border-b-2 border-emerald-200 px-3 py-2.5 shadow-xs">
+    <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <a href="directions.html" class="btn-tap px-3 py-2 rounded-xl bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1.5 shrink-0">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Lesson 8</span>
+        </a>
+        <div class="min-w-0">
+          <h1 class="font-display font-extrabold text-sm sm:text-base text-emerald-950 truncate">🃏 Direction Flashcards 🇪🇹</h1>
+          <p class="text-[11px] text-stone-600 font-semibold truncate">Tap card to flip • Say each sentence 2x!</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="speed-btn" onclick="toggleSpeed()" class="btn-tap px-2.5 py-2 rounded-xl bg-teal-50 border border-teal-300 text-teal-900 text-xs font-extrabold flex items-center gap-1">
+          <span id="speed-icon">🐢</span>
+          <span id="speed-label">Slow</span>
+        </button>
+        <div class="px-2.5 py-2 rounded-xl bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold flex items-center gap-1">
+          <span>⭐</span>
+          <span id="xp-count">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-xl w-full mx-auto p-4 flex flex-col justify-between gap-4">
+
+    <!-- Progress Bar + Category Filter -->
+    <div class="space-y-2.5">
+      <div class="flex items-center justify-between text-xs font-extrabold text-stone-700">
+        <span id="card-counter">Card 1 of 12</span>
+        <span id="mastered-counter" class="text-emerald-800">✅ 0 Mastered</span>
+      </div>
+      <div class="w-full h-3 rounded-full bg-white border border-emerald-200 overflow-hidden">
+        <div id="progress-fill" class="h-full bg-emerald-600 transition-all duration-300" style="width: 8%"></div>
+      </div>
+    </div>
+
+    <!-- Main Flashcard -->
+    <div id="flashcard" onclick="flipCard()" class="solid-card p-5 sm:p-6 min-h-[340px] flex flex-col items-center justify-between text-center cursor-pointer select-none border-2 border-emerald-400">
+      <div class="w-full flex items-center justify-between">
+        <span id="card-badge" class="text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900">Direction Move</span>
+        <span class="text-xs font-bold text-stone-400"><i class="fa-solid fa-rotate mr-1"></i>Tap to flip</span>
+      </div>
+
+      <!-- Front Side -->
+      <div id="card-front" class="my-auto py-3 space-y-3 w-full flex flex-col items-center">
+        <img id="card-img" src="images/directions/go_straight.svg" alt="" class="w-28 h-28 object-contain rounded-2xl bg-emerald-50 p-2 border border-emerald-200">
+        <div id="card-emoji" class="hidden text-6xl">🧭</div>
+        <h2 id="card-english" class="font-display font-extrabold text-2xl sm:text-3xl text-stone-900">Go straight.</h2>
+        <p id="card-example" class="text-sm font-semibold text-stone-600 bg-stone-50 border border-stone-200 px-3 py-1.5 rounded-xl">
+          "Go straight on Main Street."
+        </p>
+      </div>
+
+      <!-- Back Side (Afaan Oromoo + Tip) -->
+      <div id="card-back" class="hidden my-auto py-4 space-y-3 w-full">
+        <div class="text-xs font-extrabold uppercase tracking-wide text-emerald-800">🇪🇹 Afaan Oromoo</div>
+        <h2 id="card-oromo" class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-950">Qajeelaa deemi.</h2>
+        <div id="card-tip" class="text-sm font-semibold text-stone-700 bg-amber-50 border border-amber-200 p-3 rounded-2xl">
+          Point forward with your hand and say it twice!
+        </div>
+      </div>
+
+      <!-- Audio Button (stops propagation so it doesn't flip) -->
+      <button type="button" onclick="event.stopPropagation(); speakCurrent()" class="btn-tap w-full py-3 rounded-2xl bg-emerald-700 text-white font-display font-extrabold text-base flex items-center justify-center gap-2 shadow-sm">
+        <i class="fa-solid fa-volume-high"></i>
+        <span>Listen &amp; Say Twice (2x)</span>
+      </button>
+    </div>
+
+    <!-- Navigation & Mastery Controls -->
+    <div class="space-y-2.5">
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="prevCard()" class="btn-tap py-3.5 rounded-2xl bg-white border-2 border-stone-300 text-stone-800 font-display font-extrabold text-sm flex items-center justify-center gap-2">
+          <i class="fa-solid fa-chevron-left"></i>
+          <span>Previous</span>
+        </button>
+        <button type="button" onclick="nextCard()" class="btn-tap py-3.5 rounded-2xl bg-stone-900 text-white font-display font-extrabold text-sm flex items-center justify-center gap-2">
+          <span>Next Card</span>
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <button type="button" onclick="markMastered()" class="btn-tap w-full py-3.5 rounded-2xl bg-amber-400 text-stone-950 font-display font-extrabold text-base flex items-center justify-center gap-2 shadow-sm">
+        <span>✅ I Said It Twice! (+10 XP)</span>
+      </button>
+    </div>
+
+  </main>
+
+  <script>
+    const CARDS = [
+      {
+        badge: "1. Direction Move",
+        img: "images/directions/go_straight.svg",
+        english: "Go straight.",
+        example: "\"Go straight on Main Street.\"",
+        oromo: "Qajeelaa deemi.",
+        tip: "Show forward hand gesture ⬆️ and say it twice!"
+      },
+      {
+        badge: "1. Direction Move",
+        img: "images/directions/turn_left.svg",
+        english: "Turn left.",
+        example: "\"Go straight. Turn left.\"",
+        oromo: "Gara bitaatti gori.",
+        tip: "Point left ⬅️ and say: \"Turn left.\""
+      },
+      {
+        badge: "1. Direction Move",
+        img: "images/directions/turn_right.svg",
+        english: "Turn right.",
+        example: "\"Go straight. Turn right.\"",
+        oromo: "Gara mirgaatti gori.",
+        tip: "Point right ➡️ and say: \"Turn right.\""
+      },
+      {
+        badge: "1. Direction Move",
+        img: "images/directions/stop_sign.svg",
+        english: "Stop.",
+        example: "\"Stop! It is here.\"",
+        oromo: "Dhaabbadhu.",
+        tip: "Hold open hand up 🛑 and say: \"Stop.\""
+      },
+      {
+        badge: "2. Asking Politely",
+        img: "images/directions/excuse_me.svg",
+        english: "Excuse me, where is the coffee shop?",
+        example: "\"Excuse me, where is the market?\"",
+        oromo: "Dhiifama, manni bunaa eessa jira?",
+        tip: "Always use 'the' for town places: THE coffee shop, THE market."
+      },
+      {
+        badge: "2. Asking Politely",
+        img: "images/directions/hospital.svg",
+        english: "Excuse me, where is the hospital?",
+        example: "\"Where is the hospital?\"",
+        oromo: "Dhiifama, hospitaalli eessa jira?",
+        tip: "Start politely with 'Excuse me' before asking!"
+      },
+      {
+        badge: "3. Location Phrase",
+        img: "images/directions/on_the_left.svg",
+        english: "It is on the left.",
+        example: "\"Turn left. It is on the left.\"",
+        oromo: "Bitaa irra jira.",
+        tip: "Remember: ON the left (not 'in the left')."
+      },
+      {
+        badge: "3. Location Phrase",
+        img: "images/directions/on_the_right.svg",
+        english: "It is on the right.",
+        example: "\"Turn right. It is on the right.\"",
+        oromo: "Mirga irra jira.",
+        tip: "Remember: ON the right (not 'in the right')."
+      },
+      {
+        badge: "3. Location Phrase",
+        img: "images/next_to.svg",
+        english: "It is next to the park.",
+        example: "\"The coffee shop is next to the park.\"",
+        oromo: "Paarkii bira jira.",
+        tip: "From Lesson 1! 'next to' = beside / bira."
+      },
+      {
+        badge: "4. Town Place",
+        img: "images/directions/bank.svg",
+        english: "Go straight. Turn left at the bank.",
+        example: "\"The bank is next to the market.\"",
+        oromo: "Qajeelaa deemi. Baankii biratti gara bitaatti gori.",
+        tip: "Combine 2 short sentences: Move + Turn!"
+      },
+      {
+        badge: "4. Town Place",
+        img: "images/directions/town_map.svg",
+        english: "It is across from the gym.",
+        example: "\"The park is across from the gym.\"",
+        oromo: "Jiimii fuuldura (faallaa) jira.",
+        tip: "Across the street = on the other side of the road."
+      },
+      {
+        badge: "5. Clean Upgrade",
+        emoji: "🌟",
+        english: "Go straight. Turn right. It is on the right.",
+        example: "\"Where is the cinema?\" ➔ 3 clean steps!",
+        oromo: "Qajeelaa deemi. Gara mirgaatti gori. Mirga irra jira.",
+        tip: "3 short 3–5 word sentences = perfect A1 English!"
+      }
+    ];
+
+    let idx = 0;
+    let isFlipped = false;
+    let slowMode = true;
+    let xp = Number(localStorage.getItem("abdi_l8_flashcards_xp") || 0);
+    const mastered = new Set(JSON.parse(localStorage.getItem("abdi_l8_flashcards_mastered") || "[]"));
+
+    function renderCard() {
+      const c = CARDS[idx];
+      isFlipped = false;
+      document.getElementById("card-front").classList.remove("hidden");
+      document.getElementById("card-back").classList.add("hidden");
+
+      document.getElementById("card-badge").textContent = c.badge;
+      document.getElementById("card-english").textContent = c.english;
+      document.getElementById("card-example").textContent = c.example;
+      document.getElementById("card-oromo").textContent = c.oromo;
+      document.getElementById("card-tip").textContent = c.tip;
+
+      const imgEl = document.getElementById("card-img");
+      const emojiEl = document.getElementById("card-emoji");
+      if (c.img) {
+        imgEl.src = c.img;
+        imgEl.classList.remove("hidden");
+        emojiEl.classList.add("hidden");
+      } else {
+        imgEl.classList.add("hidden");
+        emojiEl.textContent = c.emoji || "🧭";
+        emojiEl.classList.remove("hidden");
+      }
+
+      document.getElementById("card-counter").textContent = `Card ${idx + 1} of ${CARDS.length}`;
+      document.getElementById("mastered-counter").textContent = `✅ ${mastered.size} Mastered`;
+      document.getElementById("xp-count").textContent = xp;
+      document.getElementById("progress-fill").style.width = `${Math.round(((idx + 1) / CARDS.length) * 100)}%`;
+    }
+
+    function flipCard() {
+      isFlipped = !isFlipped;
+      document.getElementById("card-front").classList.toggle("hidden", isFlipped);
+      document.getElementById("card-back").classList.toggle("hidden", !isFlipped);
+    }
+
+    function speakCurrent() {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(CARDS[idx].english);
+      u.lang = "en-US";
+      u.rate = slowMode ? 0.72 : 0.95;
+      window.speechSynthesis.speak(u);
+    }
+
+    function toggleSpeed() {
+      slowMode = !slowMode;
+      document.getElementById("speed-icon").textContent = slowMode ? "🐢" : "🐇";
+      document.getElementById("speed-label").textContent = slowMode ? "Slow" : "Normal";
+    }
+
+    function nextCard() {
+      idx = (idx + 1) % CARDS.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      idx = (idx - 1 + CARDS.length) % CARDS.length;
+      renderCard();
+    }
+
+    function markMastered() {
+      mastered.add(idx);
+      xp += 10;
+      localStorage.setItem("abdi_l8_flashcards_xp", String(xp));
+      localStorage.setItem("abdi_l8_flashcards_mastered", JSON.stringify([...mastered]));
+      if (typeof confetti === "function") {
+        confetti({ particleCount: 45, spread: 55, origin: { y: 0.75 } });
+      }
+      nextCard();
+    }
+
+    // Touch swipe support for phone
+    let touchStartX = 0;
+    const cardEl = document.getElementById("flashcard");
+    cardEl.addEventListener("touchstart", (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    cardEl.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 55) {
+        if (diff < 0) nextCard();
+        else prevCard();
+      }
+    }, { passive: true });
+
+    renderCard();
+  </script>
+</body>
+</html>

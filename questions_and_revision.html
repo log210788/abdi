@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en" class="min-h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="theme-color" content="#15803d">
+  <title>Lesson 7: 4 Big Questions &amp; A1 Revision Jeopardy • English with Abdi (Ethiopia 🇪🇹)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --card-bg: #ffffff;
+      --card-border: #d6e2d8;
+      --page-bg: #eaf3ec;
+      --text-main: #1c241e;
+    }
+
+    body {
+      background-color: var(--page-bg);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        background-image: linear-gradient(rgba(234, 243, 236, 0.76), rgba(234, 243, 236, 0.76)), url('images/ghibli/bg.webp');
+        background-size: cover;
+        background-position: center top;
+        background-repeat: no-repeat;
+      }
+    }
+
+    .font-display { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; }
+
+    /* 100% Solid, High-Contrast Mobile Cards */
+    .solid-card {
+      background-color: var(--card-bg);
+      border: 2px solid var(--card-border);
+      box-shadow: 0 4px 14px rgba(21, 56, 32, 0.08);
+      border-radius: 1.25rem;
+    }
+
+    .btn-tap {
+      transition: transform 0.12s ease;
+      touch-action: manipulation;
+    }
+    .btn-tap:active { transform: scale(0.97); }
+
+    .l7-tab-active {
+      background-color: #15803d !important;
+      color: #ffffff !important;
+      border-color: #166534 !important;
+      box-shadow: 0 3px 8px rgba(21, 128, 61, 0.28);
+    }
+
+    .word-chip {
+      user-select: none;
+      touch-action: manipulation;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .word-chip:active { transform: scale(0.95); }
+    .chip-used { opacity: 0.3; pointer-events: none; }
+
+    .jp-tile {
+      background: linear-gradient(180deg, #1d4ed8 0%, #1e3a8a 100%);
+      color: #fde047;
+      border: 2px solid #3b82f6;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    .jp-tile:active { transform: scale(0.95); }
+    .jp-tile-done {
+      background: #e7e5e4 !important;
+      color: #a8a29e !important;
+      border-color: #d6d3d1 !important;
+      text-shadow: none !important;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-200">
+
+  <!-- CLEAN PHONE-FIRST TOP BAR -->
+  <header class="sticky top-0 z-40 bg-white border-b-2 border-emerald-100 px-3 py-2.5 shadow-sm">
+    <div class="max-w-2xl mx-auto space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Brand -->
+        <div class="flex items-center gap-2 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-circle-question text-sm"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="font-display font-extrabold text-base text-emerald-950 truncate">Abdi • Lesson 7</h1>
+              <span class="text-xs">🇪🇹</span>
+            </div>
+            <p class="text-[11px] text-stone-600 font-semibold truncate">4 Big Questions &amp; Revision Jeopardy</p>
+          </div>
+        </div>
+
+        <!-- Simple Action Buttons -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openHowToPlayModal()" class="btn-tap px-2.5 py-2 rounded-xl bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1 shadow-xs" title="How to Play in Afaan Oromoo (Qubee)">
+            <span>🇪🇹</span>
+            <span>Akkamitti?</span>
+          </button>
+
+          <button type="button" id="speed-toggle-btn" onclick="toggleSpeed()" class="btn-tap px-2.5 py-2 rounded-xl bg-teal-50 border border-teal-300 text-teal-900 text-xs font-extrabold flex items-center gap-1" title="Voice speed">
+            <span id="speed-icon">🐢</span>
+            <span id="speed-label">Slow</span>
+          </button>
+
+          <a href="jeopardy.html" class="btn-tap px-2.5 py-2 rounded-xl bg-blue-700 text-amber-300 text-xs font-extrabold flex items-center gap-1 shadow-xs" title="Open Full-Screen Jeopardy Game">
+            <i class="fa-solid fa-trophy text-[11px]"></i>
+            <span class="hidden sm:inline">TV Board</span>
+          </a>
+
+          <button type="button" onclick="openPreplyModalL7()" class="btn-tap px-2.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold flex items-center gap-1 shadow-xs" title="Send to Teacher">
+            <i class="fa-solid fa-paper-plane text-[11px]"></i>
+            <span>Send</span>
+          </button>
+
+          <div class="px-2.5 py-2 rounded-xl bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold flex items-center gap-1">
+            <span>⭐</span>
+            <span id="global-xp">0</span>
+          </div>
+
+          <button type="button" onclick="toggleOlderLessons()" class="btn-tap w-9 h-9 rounded-xl bg-stone-100 border border-stone-300 text-stone-700 text-xs font-bold flex items-center justify-center" title="Older Lessons (1-6)" aria-label="Older Lessons">
+            <i class="fa-solid fa-book"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Older Lessons Drawer -->
+      <div id="older-lessons-drawer" class="hidden pt-1.5 border-t border-stone-200 flex items-center gap-1.5 flex-wrap text-xs font-bold">
+        <span class="text-stone-500 text-[11px] mr-1">Lessons:</span>
+        <a href="jeopardy.html" class="px-2.5 py-1.5 rounded-lg bg-blue-700 text-amber-200">🏆 Full Jeopardy</a>
+        <a href="places_and_does.html" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 border border-emerald-400 text-emerald-950">L6 Places</a>
+        <a href="yes_no_routines.html" class="px-2.5 py-1.5 rounded-lg bg-teal-50 border border-teal-300 text-teal-950">L5 Yes/No</a>
+        <a href="weekly_routines.html" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 border border-indigo-300 text-indigo-900">L4 Week</a>
+        <a href="daily_routines.html" class="px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-900">L3 Time</a>
+        <a href="jobs_flashcards.html" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-900">L2 Jobs</a>
+        <a href="lesson-01.html" class="px-2.5 py-1.5 rounded-lg bg-stone-100 border border-stone-300 text-stone-800">L1 Homework</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 6 BIG PHONE TABS -->
+  <nav class="bg-white border-b-2 border-stone-200 px-2.5 py-2">
+    <div class="max-w-2xl mx-auto grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+      <button type="button" onclick="switchView('qwords')" id="tab-btn-qwords" class="l7-tab-btn min-h-[42px] py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 border-stone-200 bg-stone-50 flex items-center justify-center gap-1 transition l7-tab-active">
+        <span>1. 4 Questions</span>
+      </button>
+      <button type="button" onclick="switchView('ask')" id="tab-btn-ask" class="l7-tab-btn min-h-[42px] py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 border-stone-200 bg-stone-50 text-stone-800 flex items-center justify-center gap-1 transition">
+        <span>2. Ask &amp; Answer</span>
+      </button>
+      <button type="button" onclick="switchView('places')" id="tab-btn-places" class="l7-tab-btn min-h-[42px] py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 border-stone-200 bg-stone-50 text-stone-800 flex items-center justify-center gap-1 transition">
+        <span>3. Places &amp; Does</span>
+      </button>
+      <button type="button" onclick="switchView('builder')" id="tab-btn-builder" class="l7-tab-btn min-h-[42px] py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 border-stone-200 bg-stone-50 text-stone-800 flex items-center justify-center gap-1 transition">
+        <span>4. Build</span>
+      </button>
+      <button type="button" onclick="switchView('quiz')" id="tab-btn-quiz" class="l7-tab-btn min-h-[42px] py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 border-stone-200 bg-stone-50 text-stone-800 flex items-center justify-center gap-1 transition">
+        <span>5. Easy Quiz</span>
+      </button>
+      <button type="button" onclick="switchView('jeopardy')" id="tab-btn-jeopardy" class="l7-tab-btn min-h-[42px] py-2 px-1.5 rounded-xl text-xs font-extrabold border-2 border-amber-400 bg-amber-50 text-amber-950 flex items-center justify-center gap-1 transition">
+        <span>6. Jeopardy 🏆</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT (SINGLE-COLUMN PHONE FRIENDLY) -->
+  <main class="flex-1 max-w-2xl w-full mx-auto p-3 sm:p-4 space-y-4">
+
+    <!-- ========================================================
+         TAB 1: THE 4 BIG QUESTION WORDS (WHAT TIME / WHERE / WHEN / DO YOU)
+         ======================================================== -->
+    <section id="view-qwords" class="view-panel space-y-4">
+
+      <!-- Today's Core Lesson: The 4 Big Question Words -->
+      <div class="solid-card p-4 space-y-3.5 border-l-4 border-l-emerald-600">
+        <div class="text-center space-y-1">
+          <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-950">Step 1 • Today's New Lesson</span>
+          <h2 class="font-display font-extrabold text-xl text-stone-900">Listen to the FIRST Word! 👂</h2>
+          <p class="text-xs text-stone-600 font-medium">Tap each card to hear the question &amp; answer twice (2x)!</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="qwords-cards-grid"></div>
+      </div>
+
+      <!-- Quick Review Fixes from Nov 17 Lesson -->
+      <div class="solid-card p-4 space-y-3 border-l-4 border-l-amber-500">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-950">Review • From Last Lesson</span>
+            <h2 class="font-display font-extrabold text-lg text-stone-900 mt-1">4 Quick Upgrades 👍</h2>
+          </div>
+          <span class="text-xs font-bold text-stone-600">Tap 🔊</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2.5" id="warmup-fixes-grid"></div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================
+         TAB 2: ASK & ANSWER (8 REAL-LIFE QUESTIONS ABOUT ABDI)
+         ======================================================== -->
+    <section id="view-ask" class="view-panel hidden space-y-4">
+      <div class="solid-card p-4 space-y-3.5">
+        <div class="text-center space-y-1">
+          <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900">Step 2 • Gaaffii &amp; Deebii</span>
+          <h2 class="font-display font-extrabold text-xl text-stone-900">Ask &amp; Answer About You! 🇪🇹</h2>
+          <p class="text-xs text-stone-600">Look at the first word (<strong>What time / Where / When / Do you</strong>), tap your real answer, and say it twice!</p>
+        </div>
+
+        <div class="space-y-3" id="ask-questions-container"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         TAB 3: PLACES I GO & DOES HE / SHE...?
+         ======================================================== -->
+    <section id="view-places" class="view-panel hidden space-y-4">
+      <!-- Places Cards -->
+      <div class="solid-card p-4 space-y-3.5">
+        <div class="text-center space-y-1">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs font-extrabold">
+            <span>🟢 I go to the...</span>
+            <span>|</span>
+            <span>🔴 I don't go to the...</span>
+          </div>
+          <h2 class="font-display font-extrabold text-xl text-stone-900">Places in Town vs. Countries</h2>
+          <p class="text-xs text-stone-600 font-medium">Afaan Oromoo: <strong>nan deema</strong> (🟢) / <strong>hin deemu</strong> (🔴)</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="places-cards-grid"></div>
+
+        <!-- Town Places vs Countries Rule Card -->
+        <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-300 space-y-2">
+          <p class="font-display font-extrabold text-sm text-amber-950">🌍 Remember: Town vs. Country!</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold">
+            <button type="button" onclick="speak('I go to the coffee shop.')" class="btn-tap p-2.5 rounded-xl bg-white border border-amber-300 text-left text-emerald-950 flex items-center justify-between">
+              <span>🏙️ I go <u>to the</u> coffee shop.</span>
+              <i class="fa-solid fa-volume-high text-emerald-700"></i>
+            </button>
+            <button type="button" onclick="speak('I go to Japan.')" class="btn-tap p-2.5 rounded-xl bg-white border border-amber-300 text-left text-blue-950 flex items-center justify-between">
+              <span>🇯🇵 I go <u>to</u> Japan. (NO "the"!)</span>
+              <i class="fa-solid fa-volume-high text-blue-700"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Does He / She Cards -->
+      <div class="solid-card p-4 space-y-3.5">
+        <div class="text-center space-y-2">
+          <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900">One Friend • Inni / Isheen</span>
+          <h2 class="font-display font-extrabold text-xl text-stone-900">Does He / She...?</h2>
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950 font-bold space-y-1">
+            <div>🟢 <strong>Yes, he does.</strong> He play<span class="px-1 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold">s</span>.</div>
+            <div>🔴 <strong>No, he doesn't.</strong> He <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-extrabold">doesn't</span> play. (NO <strong>-s</strong>!)</div>
+          </div>
+        </div>
+
+        <div class="space-y-3" id="does-cards-container"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         TAB 4: EASY SENTENCE BUILDER (8 CHALLENGES)
+         ======================================================== -->
+    <section id="view-builder" class="view-panel hidden space-y-4">
+      <div class="solid-card p-4 sm:p-5 space-y-4 text-center">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900">Step 4 • Hima Ijaari</span>
+          <span id="builder-progress" class="text-xs font-extrabold text-stone-800 bg-stone-100 px-3 py-1 rounded-lg border border-stone-300">1 / 8</span>
+        </div>
+
+        <div class="flex flex-col items-center space-y-2">
+          <div class="w-32 h-32 rounded-2xl bg-stone-50 border border-stone-200 p-2 flex items-center justify-center">
+            <img id="builder-img" src="images/routines/wake_up.png" alt="Clue" width="112" height="112" class="w-28 h-28 object-contain">
+          </div>
+          <p id="builder-question" class="text-xs font-extrabold text-indigo-800 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200"></p>
+          <p id="builder-meaning" class="text-sm font-bold text-stone-800"></p>
+          <button type="button" onclick="speakBuilderTarget()" class="btn-tap px-4 py-2.5 rounded-xl bg-teal-700 text-white text-xs font-extrabold flex items-center gap-1.5">
+            <i class="fa-solid fa-volume-high"></i>
+            <span>Listen Hint</span>
+          </button>
+        </div>
+
+        <!-- Answer Drop Zone -->
+        <div id="builder-answer-box" class="min-h-[64px] p-3 rounded-2xl bg-stone-50 border-2 border-dashed border-emerald-500 flex flex-wrap items-center justify-center gap-2">
+          <span class="text-xs text-stone-500 font-semibold">Tap the words below in order...</span>
+        </div>
+
+        <!-- Word Chips -->
+        <div id="builder-chips-pool" class="flex flex-wrap items-center justify-center gap-2.5"></div>
+
+        <div id="builder-feedback" class="hidden p-3 rounded-xl text-sm font-bold"></div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="resetBuilder()" class="btn-tap min-h-[46px] py-2.5 rounded-xl bg-stone-100 border-2 border-stone-300 text-stone-800 text-xs font-extrabold">
+            <i class="fa-solid fa-rotate-left"></i> Clear
+          </button>
+          <button type="button" onclick="nextBuilder()" class="btn-tap min-h-[46px] py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-extrabold">
+            Next <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         TAB 5: EASY QUIZ (8 REVISION QUESTIONS)
+         ======================================================== -->
+    <section id="view-quiz" class="view-panel hidden space-y-4">
+      <div class="solid-card p-4 space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-purple-100 text-purple-900">Step 5 • Qormaata</span>
+            <h2 class="font-display font-extrabold text-xl text-stone-900 mt-1">Lesson 7 &amp; Revision Quiz 🌟</h2>
+          </div>
+          <span id="quiz-score-badge" class="px-3 py-1.5 rounded-xl bg-stone-100 border border-stone-300 text-xs font-extrabold text-stone-800">0 / 8</span>
+        </div>
+
+        <div id="quiz-container" class="space-y-3.5"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+          <button type="button" onclick="gradeQuiz()" class="btn-tap min-h-[48px] px-4 py-3 rounded-xl bg-purple-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm">
+            <i class="fa-solid fa-check-double"></i>
+            <span>Check My Answers</span>
+          </button>
+          <button type="button" onclick="openPreplyModalL7()" class="btn-tap min-h-[48px] px-4 py-3 rounded-xl bg-rose-600 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Send to Teacher</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================
+         TAB 6: ABDI'S A1 REVISION JEOPARDY BOARD (LESSONS 1-6)
+         ======================================================== -->
+    <section id="view-jeopardy" class="view-panel hidden space-y-4">
+      <div class="solid-card p-4 space-y-3.5 border-2 border-blue-700">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-950">Lessons 1–6 Revision Game</span>
+            <h2 class="font-display font-extrabold text-xl text-stone-900 mt-0.5">🏆 Abdi's A1 Jeopardy!</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <div class="px-3 py-1.5 rounded-xl bg-amber-100 border-2 border-amber-400 text-amber-950 font-display font-extrabold text-sm">
+              Score: $<span id="jp-mini-score">0</span>
+            </div>
+            <button type="button" onclick="resetMiniJeopardy()" class="btn-tap px-2.5 py-1.5 rounded-xl bg-stone-100 border border-stone-300 text-stone-700 text-xs font-extrabold">
+              ↺ Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 flex flex-wrap items-center justify-between gap-2">
+          <p class="text-xs font-bold text-blue-950">Tap any <strong>$100–$500</strong> tile below to practice, or tap <strong>Akkamitti Taphanna?</strong> for Afaan Oromoo rules!</p>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" onclick="openHowToPlayModal()" class="btn-tap px-3 py-2 rounded-xl bg-emerald-700 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0">
+              <span>🇪🇹 Akkamitti Taphanna? (How to Play)</span>
+            </button>
+            <a href="jeopardy.html" class="btn-tap px-3 py-2 rounded-xl bg-blue-700 text-amber-300 text-xs font-extrabold inline-flex items-center gap-1.5 shrink-0">
+              <i class="fa-solid fa-tv"></i>
+              <span>Open Full TV Jeopardy Board</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 5 Categories x 5 Tiles Grid -->
+        <div class="grid grid-cols-5 gap-1.5 sm:gap-2 text-center" id="jp-mini-board"></div>
+      </div>
+    </section>
+
+    <!-- CLEAN FOOTER BANNER -->
+    <footer class="solid-card p-3.5 text-center text-xs font-semibold text-stone-700">
+      🇪🇹 <strong>Akkam Abdi! Jabaadhu!</strong> Tap <strong>Send</strong> at the top when you finish to message Teacher Lewis on Preply.
+    </footer>
+
+  </main>
+
+  <!-- MINI JEOPARDY CLUE MODAL (PHONE-FRIENDLY) -->
+  <div id="jp-mini-modal" class="fixed inset-0 z-50 bg-black/75 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl border-2 border-blue-600 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-2 border-b border-stone-200">
+        <div class="flex items-center gap-2">
+          <span id="jp-modal-cat" class="px-2.5 py-1 rounded-lg bg-blue-700 text-white text-xs font-extrabold">CATEGORY</span>
+          <span id="jp-modal-val" class="px-2.5 py-1 rounded-lg bg-amber-100 border border-amber-400 text-amber-950 text-xs font-extrabold">$100</span>
+        </div>
+        <button type="button" onclick="closeMiniJeopardyModal()" class="w-9 h-9 rounded-full bg-stone-100 text-stone-700 flex items-center justify-center text-base font-bold">✕</button>
+      </div>
+
+      <div id="jp-modal-clue" class="p-4 rounded-2xl bg-blue-950 text-white font-display font-bold text-base sm:text-lg leading-snug text-center"></div>
+
+      <div id="jp-modal-oromo-box" class="hidden p-3 rounded-xl bg-amber-50 border-2 border-amber-300 text-xs sm:text-sm font-bold text-amber-950"></div>
+
+      <div id="jp-modal-ans-box" class="hidden p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-sm sm:text-base font-extrabold text-emerald-950 text-center"></div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <button type="button" onclick="speakMiniJeopardy()" class="btn-tap min-h-[44px] py-2.5 px-3 rounded-xl bg-teal-700 text-white text-xs font-extrabold flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-volume-high"></i>
+          <span>Read Aloud</span>
+        </button>
+        <button type="button" onclick="toggleMiniJeopardyOromo()" class="btn-tap min-h-[44px] py-2.5 px-3 rounded-xl bg-amber-100 border-2 border-amber-400 text-amber-950 text-xs font-extrabold flex items-center justify-center gap-1.5">
+          <span>🇪🇹 Oromo Clue</span>
+        </button>
+        <button type="button" onclick="revealMiniJeopardyAns()" class="btn-tap col-span-2 sm:col-span-1 min-h-[44px] py-2.5 px-3 rounded-xl bg-blue-700 text-amber-300 text-xs font-extrabold flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-eye"></i>
+          <span>Show Answer</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-2 border-t border-stone-200">
+        <button type="button" onclick="completeMiniJeopardyTile(true)" class="btn-tap min-h-[46px] py-3 rounded-xl bg-emerald-600 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-check"></i>
+          <span id="jp-win-btn-label">Got It! (+$100)</span>
+        </button>
+        <button type="button" onclick="completeMiniJeopardyTile(false)" class="btn-tap min-h-[46px] py-3 rounded-xl bg-stone-200 text-stone-800 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5">
+          <span>Practice Again Later</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOLID PREPLY SHARE MODAL -->
+  <div id="preply-modal-l7" class="fixed inset-0 z-50 bg-black/70 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl border-2 border-stone-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-2 border-b border-stone-200">
+        <div>
+          <h3 class="font-display font-extrabold text-base text-stone-900">Send Lesson 7 &amp; Jeopardy to Lewis</h3>
+          <p class="text-xs text-stone-500 font-semibold">Abdi • Ethiopia 🇪🇹 (Afaan Oromoo)</p>
+        </div>
+        <button type="button" onclick="closePreplyModalL7()" class="w-9 h-9 rounded-full bg-stone-100 text-stone-700 flex items-center justify-center text-base font-bold">✕</button>
+      </div>
+
+      <textarea id="preply-message-text-l7" rows="8" class="w-full p-3 text-xs font-mono bg-stone-50 border border-stone-300 rounded-xl text-stone-900" readonly></textarea>
+
+      <div id="preply-copy-toast-l7" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-bold text-center">
+        ✅ Copied! Paste it in Preply Chat!
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" onclick="shareViaMobileL7()" class="btn-tap min-h-[46px] w-full py-3 rounded-xl bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center gap-2">
+          <i class="fa-solid fa-share-nodes"></i>
+          <span>Share on Phone</span>
+        </button>
+        <button type="button" onclick="copyPreplyTextL7()" id="btn-copy-preply-l7" class="btn-tap min-h-[46px] w-full py-3 rounded-xl bg-rose-600 text-white font-extrabold text-xs flex items-center justify-center gap-2">
+          <i class="fa-solid fa-copy"></i>
+          <span>Copy for Preply</span>
+        </button>
+      </div>
+
+      <a href="https://preply.com/messages" target="_blank" rel="noopener noreferrer" class="btn-tap min-h-[44px] w-full py-2.5 rounded-xl bg-stone-100 border border-stone-300 text-stone-800 font-bold text-xs flex items-center justify-center gap-1.5">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        <span>Open Preply Chat</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- HOW TO PLAY MODAL FOR ABDI (AFAAN OROMOO - QUBEE / ENGLISH LETTERS) -->
+  <div id="how-to-play-modal" class="fixed inset-0 z-50 bg-black/75 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl border-2 border-emerald-600 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-2.5 border-b border-stone-200">
+        <div>
+          <span class="inline-block text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-950">🇪🇹 Afaan Oromoo (Qubee)</span>
+          <h3 class="font-display font-extrabold text-lg text-stone-900 mt-1">Akkamitti Taphanna? (How to Play)</h3>
+        </div>
+        <button type="button" onclick="closeHowToPlayModal()" class="w-9 h-9 rounded-full bg-stone-100 text-stone-700 flex items-center justify-center text-base font-bold">✕</button>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-400 text-center space-y-1">
+        <p class="font-display font-extrabold text-base text-emerald-950">👋 Baga Nagaan Dhufte, Abdi!</p>
+        <p class="text-xs font-bold text-emerald-900">Taphni kun wanta kutaalee 1–6 keessatti baratte irra deebi'uuf (revision) si gargaara!</p>
+      </div>
+
+      <div class="space-y-2.5">
+        <!-- Step 1 -->
+        <div class="p-3.5 rounded-2xl bg-stone-50 border-2 border-stone-200 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-blue-700 text-amber-300 font-display font-extrabold text-base flex items-center justify-center shrink-0">1</div>
+          <div class="space-y-1">
+            <h4 class="font-display font-extrabold text-sm text-stone-900">Mata-duree fi Maallaqa Filadhu ($100 – $500)</h4>
+            <p class="text-xs sm:text-sm font-semibold text-stone-800 leading-relaxed">
+              Mata-duree (<strong>1–5</strong>) fi sanduuqa maallaqaa (<strong>$100, $200, $300, $400, ykn $500</strong>) tuqi.
+              <strong>$100</strong> baay'ee salphaa dha, <strong>$500</strong> immoo cimaa dha!
+            </p>
+            <p class="text-[11px] text-stone-500 italic">English: Pick a category and a dollar box ($100 is easiest, $500 is hardest).</p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="p-3.5 rounded-2xl bg-stone-50 border-2 border-stone-200 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-teal-700 text-white font-display font-extrabold text-base flex items-center justify-center shrink-0">2</div>
+          <div class="space-y-1">
+            <h4 class="font-display font-extrabold text-sm text-stone-900">Gaaffii Dubbisi ykn Dhaggeeffadhu 🐢🔊</h4>
+            <p class="text-xs sm:text-sm font-semibold text-stone-800 leading-relaxed">
+              Gaaffii sana dubbisi. Yoo sagaleedhaan dhaggeeffachuu barbaadde <strong>"🔊 Read Aloud"</strong> tuqi.
+              Yoo hiika Afaan Oromoo barbaadde immoo <strong>"🇪🇹 Oromo Clue"</strong> tuqi!
+            </p>
+            <p class="text-[11px] text-stone-500 italic">English: Read the question. Tap "Read Aloud" for slow audio or "Oromo Clue" for a hint in Afaan Oromoo.</p>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="p-3.5 rounded-2xl bg-stone-50 border-2 border-stone-200 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-500 text-stone-950 font-display font-extrabold text-base flex items-center justify-center shrink-0">3</div>
+          <div class="space-y-1">
+            <h4 class="font-display font-extrabold text-sm text-stone-900">Deebii Kee Hima Guutuudhaan Dubbadhu (2x) 🗣️</h4>
+            <p class="text-xs sm:text-sm font-semibold text-stone-800 leading-relaxed">
+              Deebii kee Afaan Ingiliffaatiin <strong>hima guutuudhaan (full sentence)</strong> sagalee ol kaasiitii si'a lama (2x) dubbadhu!
+              <br><span class="text-emerald-800 font-bold">Fakkeenyaaf: "I go to the coffee shop." / "I wake up at seven o'clock."</span>
+            </p>
+            <p class="text-[11px] text-stone-500 italic">English: Speak your answer out loud twice in a full English sentence!</p>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="p-3.5 rounded-2xl bg-stone-50 border-2 border-stone-200 flex items-start gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white font-display font-extrabold text-base flex items-center justify-center shrink-0">4</div>
+          <div class="space-y-1">
+            <h4 class="font-display font-extrabold text-sm text-stone-900">Deebii Ilaali &amp; Qabxii Fudhadhu 🏆</h4>
+            <p class="text-xs sm:text-sm font-semibold text-stone-800 leading-relaxed">
+              <strong>"Show Answer"</strong> tuqiitii deebii sirrii ilaali. Yoo sirriitti deebiste <strong>"Got It! (+$$$)"</strong> tuqiitii qabxii fudhadhu! <strong>Jabaadhu Abdi!</strong>
+            </p>
+            <p class="text-[11px] text-stone-500 italic">English: Tap "Show Answer" to check, then tap "Got It!" to win the points!</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phrase helper box -->
+      <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-400 space-y-2">
+        <p class="text-xs font-extrabold text-amber-950">🗣️ Sanduuqa filachuuf akkana jedhi (Say this in English to pick a box):</p>
+        <button type="button" onclick="speak('Number 1, one hundred dollars, please!')" class="btn-tap w-full p-2.5 rounded-xl bg-white border border-amber-400 text-left font-display font-extrabold text-sm text-stone-900 flex items-center justify-between">
+          <span>"Number 1, one hundred dollars, please!"</span>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-stone-950 text-xs font-extrabold">🐢🔊 Listen</span>
+        </button>
+      </div>
+
+      <button type="button" onclick="closeHowToPlayModal()" class="btn-tap min-h-[48px] w-full py-3 rounded-xl bg-emerald-700 text-white font-display font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm">
+        <span>✅ Tole! Tapha Jalqabi (Let's Play!)</span>
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function openHowToPlayModal() {
+      document.getElementById('how-to-play-modal').classList.remove('hidden');
+    }
+
+    function closeHowToPlayModal() {
+      document.getElementById('how-to-play-modal').classList.add('hidden');
+    }
+    /* ================= GLOBAL STATE & AUDIO ================= */
+    let currentXP = parseInt(localStorage.getItem('abdi_xp') || '0', 10);
+    let isSlowSpeech = true;
+
+    function updateXPDisplay() {
+      document.getElementById('global-xp').textContent = `${currentXP}`;
+    }
+    updateXPDisplay();
+
+    function addXP(amount) {
+      currentXP += amount;
+      localStorage.setItem('abdi_xp', currentXP.toString());
+      updateXPDisplay();
+    }
+
+    function toggleOlderLessons() {
+      document.getElementById('older-lessons-drawer').classList.toggle('hidden');
+    }
+
+    function toggleSpeed() {
+      isSlowSpeech = !isSlowSpeech;
+      document.getElementById('speed-icon').textContent = isSlowSpeech ? '🐢' : '🔊';
+      document.getElementById('speed-label').textContent = isSlowSpeech ? 'Slow' : 'Normal';
+      speak(isSlowSpeech ? "Slow voice." : "Normal voice.");
+    }
+
+    function speak(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = isSlowSpeech ? 0.78 : 0.94;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function triggerConfetti() {
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 50, spread: 60, origin: { y: 0.75 } });
+      }
+    }
+
+    /* ================= TAB NAVIGATION ================= */
+    function switchView(viewName) {
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+      document.querySelectorAll('.l7-tab-btn').forEach(btn => {
+        btn.classList.remove('l7-tab-active');
+        if (btn.id === 'tab-btn-jeopardy') {
+          btn.classList.add('text-amber-950', 'bg-amber-50');
+        } else {
+          btn.classList.add('text-stone-800', 'bg-stone-50');
+        }
+      });
+      const activeBtn = document.getElementById(`tab-btn-${viewName}`);
+      activeBtn.classList.add('l7-tab-active');
+      activeBtn.classList.remove('text-stone-800', 'bg-stone-50', 'text-amber-950', 'bg-amber-50');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ================= 1. THE 4 BIG QUESTION WORDS & WARM-UP FIXES ================= */
+    const QUESTION_WORD_CARDS = [
+      {
+        badge: "⏰ 1. WHAT TIME...?",
+        oromo: "🇪🇹 Sa'aatii meeqatti...?",
+        rule: "Answer with AT + clock time:",
+        q: "What time do you wake up?",
+        a1: "I wake up at seven o'clock.",
+        a2: "I eat at half past eight.",
+        img: "images/routines/wake_up.png",
+        color: "border-amber-400 bg-amber-50/70"
+      },
+      {
+        badge: "📍 2. WHERE...?",
+        oromo: "🇪🇹 Eessa...?",
+        rule: "Answer with a PLACE (at home / to the... / from...):",
+        q: "Where do you go for coffee?",
+        a1: "I go to the coffee shop.",
+        a2: "I eat dinner at home.",
+        img: "images/routines/coffee_shop.svg",
+        color: "border-emerald-400 bg-emerald-50/70"
+      },
+      {
+        badge: "📅 3. WHEN...?",
+        oromo: "🇪🇹 Yoom...?",
+        rule: "Answer with ON + Day / IN THE + morning / EVERY DAY:",
+        q: "When do you go to the market?",
+        a1: "I go to the market on Friday.",
+        a2: "I study English in the afternoon.",
+        img: "images/routines/go_market.svg",
+        color: "border-blue-400 bg-blue-50/70"
+      },
+      {
+        badge: "🟢🔴 4. DO YOU / DOES HE...?",
+        oromo: "🇪🇹 Ni... ? (Eeyyee / Lakki)",
+        rule: "Answer with YES or NO:",
+        q: "Do you drink coffee?",
+        a1: "Yes, I do. / No, I don't.",
+        a2: "Yes, he does. / No, he doesn't.",
+        img: "images/routines/drink_coffee.svg",
+        color: "border-purple-400 bg-purple-50/70"
+      }
+    ];
+
+    function renderQuestionWordCards() {
+      const grid = document.getElementById('qwords-cards-grid');
+      grid.innerHTML = '';
+      QUESTION_WORD_CARDS.forEach((c) => {
+        const div = document.createElement('div');
+        div.className = `p-3.5 rounded-2xl border-2 ${c.color} space-y-2.5 flex flex-col justify-between`;
+        div.innerHTML = `
+          <div class="flex items-start gap-3">
+            <div class="w-16 h-16 rounded-xl bg-white border border-stone-200 p-1 shrink-0 flex items-center justify-center">
+              <img src="${c.img}" alt="" width="56" height="56" class="w-14 h-14 object-contain">
+            </div>
+            <div class="min-w-0 flex-1">
+              <span class="inline-block text-xs font-extrabold px-2 py-0.5 rounded-lg bg-white border border-stone-300 text-stone-900">${c.badge}</span>
+              <p class="text-xs font-bold text-stone-700 mt-1">${c.oromo}</p>
+              <p class="text-[11px] font-semibold text-stone-600 mt-0.5">${c.rule}</p>
+            </div>
+          </div>
+          <div class="space-y-1.5 pt-1">
+            <button type="button" onclick="speak('${c.q.replace(/'/g, "\\'")}'); addXP(5);" class="btn-tap w-full p-2.5 rounded-xl bg-white border border-stone-300 text-left text-xs sm:text-sm font-extrabold text-stone-900 flex items-center justify-between">
+              <span>❓ "${c.q}"</span>
+              <i class="fa-solid fa-volume-high text-emerald-700"></i>
+            </button>
+            <button type="button" onclick="speak('${c.a1.replace(/'/g, "\\'")}'); addXP(5);" class="btn-tap w-full p-2.5 rounded-xl bg-emerald-700 text-white text-left text-xs sm:text-sm font-extrabold flex items-center justify-between">
+              <span>✅ "${c.a1}"</span>
+              <i class="fa-solid fa-volume-high"></i>
+            </button>
+            <button type="button" onclick="speak('${c.a2.replace(/'/g, "\\'")}'); addXP(5);" class="btn-tap w-full p-2 rounded-xl bg-white/90 border border-emerald-300 text-left text-xs font-bold text-emerald-950 flex items-center justify-between">
+              <span>🗣️ "${c.a2}"</span>
+              <i class="fa-solid fa-volume-high text-emerald-700"></i>
+            </button>
+          </div>
+        `;
+        grid.appendChild(div);
+      });
+    }
+
+    const WARMUP_FIXES = [
+      {
+        wrong: "Yes, I don't.",
+        right: "Yes, I do. / No, I don't.",
+        img: "images/routines/drink_coffee.svg",
+        clue: "🇪🇹 Eeyyee, nan godha. / Lakki, hin godhu."
+      },
+      {
+        wrong: "Coffee shop. I'm well in the coffee shop.",
+        right: "I go to the coffee shop.",
+        img: "images/routines/coffee_shop.svg",
+        clue: "🇪🇹 Mana bunaa nan deema."
+      },
+      {
+        wrong: "I go to the market at Friday.",
+        right: "I go to the market on Friday.",
+        img: "images/routines/go_market.svg",
+        clue: "🇪🇹 Jimaata gabaa nan deema. (on + Guyyaa)"
+      },
+      {
+        wrong: "He doesn't plays football.",
+        right: "He doesn't play football.",
+        img: "images/routines/play_football.svg",
+        clue: "🇪🇹 Inni kubbaa miilaa hin taphatu. (NO -s!)"
+      }
+    ];
+
+    function renderWarmupFixes() {
+      const grid = document.getElementById('warmup-fixes-grid');
+      grid.innerHTML = '';
+      WARMUP_FIXES.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => { speak(item.right); addXP(5); };
+        btn.className = 'btn-tap text-left p-3 rounded-2xl bg-stone-50 border-2 border-stone-200 active:border-emerald-500 flex items-center gap-3 w-full';
+        btn.innerHTML = `
+          <div class="w-14 h-14 rounded-xl bg-white border border-stone-200 p-1 shrink-0 flex items-center justify-center">
+            <img src="${item.img}" alt="" width="48" height="48" class="w-12 h-12 object-contain">
+          </div>
+          <div class="min-w-0 flex-1 space-y-0.5">
+            <p class="text-xs text-rose-700 line-through font-semibold">❌ ${item.wrong}</p>
+            <p class="text-base font-extrabold text-emerald-900 leading-snug">✅ ${item.right}</p>
+            <p class="text-xs text-stone-600 font-medium">${item.clue}</p>
+          </div>
+          <span class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-volume-high text-sm"></i>
+          </span>
+        `;
+        grid.appendChild(btn);
+      });
+    }
+
+    /* ================= 2. ASK & ANSWER (8 REAL-LIFE QUESTIONS) ================= */
+    const ASK_QUESTIONS = [
+      {
+        tag: "⏰ WHAT TIME",
+        q: "What time do you wake up?",
+        img: "images/routines/wake_up.png",
+        opt1: "I wake up at seven o'clock.",
+        opt2: "I wake up at eight o'clock.",
+        clue: "🇪🇹 Sa'aatii meeqatti hirribaa kaata?"
+      },
+      {
+        tag: "⏰ WHAT TIME",
+        q: "What time do you eat breakfast?",
+        img: "images/routines/have_breakfast.svg",
+        opt1: "I eat breakfast at half past eight.",
+        opt2: "I eat breakfast at eight o'clock.",
+        clue: "🇪🇹 Sa'aatii meeqatti quraata nyaatta?"
+      },
+      {
+        tag: "📍 WHERE",
+        q: "Where do you eat dinner?",
+        img: "images/routines/cook_dinner.png",
+        opt1: "I eat dinner at home.",
+        opt2: "I don't eat out.",
+        clue: "🇪🇹 Irbaata eessatti nyaatta?"
+      },
+      {
+        tag: "📍 WHERE",
+        q: "Where do you go for coffee?",
+        img: "images/routines/coffee_shop.svg",
+        opt1: "I go to the coffee shop.",
+        opt2: "I drink coffee at home.",
+        clue: "🇪🇹 Bunaaf eessa deemta?"
+      },
+      {
+        tag: "📍 WHERE",
+        q: "Where are you from?",
+        img: "images/routines/go_park.svg",
+        opt1: "I am from Ethiopia.",
+        opt2: "I live in Ethiopia.",
+        clue: "🇪🇹 Biyya kam irraa dhufte?"
+      },
+      {
+        tag: "📅 WHEN",
+        q: "When do you go to the market?",
+        img: "images/routines/go_market.svg",
+        opt1: "I go to the market on Friday.",
+        opt2: "I go to the market on Saturday.",
+        clue: "🇪🇹 Yoom gabaa deemta?"
+      },
+      {
+        tag: "📅 WHEN",
+        q: "When do you study English?",
+        img: "images/routines/study_english.svg",
+        opt1: "I study English in the afternoon.",
+        opt2: "I study English on Monday.",
+        clue: "🇪🇹 Yoom Ingilizii baratta?"
+      },
+      {
+        tag: "🟢🔴 DO YOU",
+        q: "Do you watch TV?",
+        img: "images/routines/watch_phone.svg",
+        opt1: "No, I don't. I watch my phone.",
+        opt2: "Yes, I do.",
+        clue: "🇪🇹 TV ni ilaaltaa?"
+      }
+    ];
+
+    const abdiRealAnswers = {};
+
+    function renderAskQuestions() {
+      const container = document.getElementById('ask-questions-container');
+      container.innerHTML = '';
+      ASK_QUESTIONS.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-2xl bg-stone-50 border-2 border-stone-200 space-y-3';
+        card.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-16 h-16 rounded-xl bg-white border border-stone-200 p-1 shrink-0 flex items-center justify-center">
+              <img src="${item.img}" alt="" width="56" height="56" class="w-14 h-14 object-contain">
+            </div>
+            <div class="flex-1 min-w-0">
+              <span class="inline-block text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-950">${item.tag}</span>
+              <p class="font-display font-extrabold text-base text-stone-900 mt-0.5">${item.q}</p>
+              <p class="text-xs text-stone-600 font-medium">${item.clue}</p>
+            </div>
+            <button type="button" onclick="speak('${item.q.replace(/'/g, "\\'")}')" class="btn-tap w-11 h-11 rounded-xl bg-blue-100 border border-blue-300 text-blue-800 flex items-center justify-center shrink-0" title="Listen">
+              <i class="fa-solid fa-volume-high"></i>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" onclick="answerAskQuestion(${idx}, 1)" class="btn-tap min-h-[48px] py-2.5 px-3 rounded-xl bg-emerald-100 border-2 border-emerald-500 text-emerald-950 font-extrabold text-xs sm:text-sm text-left flex items-center justify-between">
+              <span>🗣️ ${item.opt1}</span>
+              <i class="fa-solid fa-volume-high text-emerald-800 ml-1"></i>
+            </button>
+            <button type="button" onclick="answerAskQuestion(${idx}, 2)" class="btn-tap min-h-[48px] py-2.5 px-3 rounded-xl bg-white border-2 border-stone-300 text-stone-900 font-extrabold text-xs sm:text-sm text-left flex items-center justify-between">
+              <span>🗣️ ${item.opt2}</span>
+              <i class="fa-solid fa-volume-high text-stone-600 ml-1"></i>
+            </button>
+          </div>
+          <div id="ask-fb-${idx}" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 text-sm font-bold"></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function answerAskQuestion(idx, optNum) {
+      const item = ASK_QUESTIONS[idx];
+      const reply = optNum === 1 ? item.opt1 : item.opt2;
+      abdiRealAnswers[item.q] = reply;
+      const fb = document.getElementById(`ask-fb-${idx}`);
+      fb.classList.remove('hidden');
+      fb.innerHTML = `✅ Say twice (2x): <strong>"${reply}"</strong>`;
+      speak(reply);
+      addXP(15);
+    }
+
+    /* ================= 3. PLACES & DOES HE / SHE ================= */
+    const PLACES_CARDS = [
+      {
+        title: "Coffee Shop (Mana Bunaa)",
+        img: "images/routines/coffee_shop.svg",
+        yes: "I go to the coffee shop.",
+        no: "I don't go to the coffee shop.",
+        clue: "🇪🇹 Mana bunaa nan deema / hin deemu"
+      },
+      {
+        title: "Park (Paarkii)",
+        img: "images/routines/go_park.svg",
+        yes: "I go to the park.",
+        no: "I don't go to the park.",
+        clue: "🇪🇹 Paarkii nan deema / hin deemu"
+      },
+      {
+        title: "Gym (Mana Ispoortii)",
+        img: "images/routines/go_gym.svg",
+        yes: "I go to the gym.",
+        no: "I don't go to the gym.",
+        clue: "🇪🇹 Mana ispoortii nan deema / hin deemu"
+      },
+      {
+        title: "Market (Gabaa)",
+        img: "images/routines/go_market.svg",
+        yes: "I go to the market on Friday.",
+        no: "I don't go to the market.",
+        clue: "🇪🇹 Gabaa nan deema / hin deemu"
+      },
+      {
+        title: "Cinema (Mana Filmii)",
+        img: "images/routines/go_cinema.svg",
+        yes: "I go to the cinema.",
+        no: "I don't go to the cinema.",
+        clue: "🇪🇹 Mana filmii nan deema / hin deemu"
+      },
+      {
+        title: "Eat at Home (Mana Keessatti)",
+        img: "images/routines/cook_dinner.png",
+        yes: "I eat at home.",
+        no: "I don't eat out.",
+        clue: "🇪🇹 Mana keessatti nan nyaadha"
+      }
+    ];
+
+    function renderPlacesCards() {
+      const grid = document.getElementById('places-cards-grid');
+      grid.innerHTML = '';
+      PLACES_CARDS.forEach((c, i) => {
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-2xl bg-stone-50 border-2 border-stone-200 space-y-3 flex flex-col';
+        card.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-20 h-20 rounded-xl bg-white border border-stone-200 p-1 shrink-0 flex items-center justify-center">
+              <img src="${c.img}" alt="${c.title}" width="64" height="64" class="w-16 h-16 object-contain">
+            </div>
+            <div class="min-w-0 flex-1">
+              <h3 class="font-display font-extrabold text-base text-stone-900">${c.title}</h3>
+              <p class="text-xs text-stone-600 font-medium mt-0.5">${c.clue}</p>
+              <p id="pl-out-${i}" class="text-sm font-extrabold text-emerald-900 mt-1 min-h-[20px]">Tap YES or NO 👇</p>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 mt-auto">
+            <button type="button" onclick="playPlaceCard(${i}, 'yes')" class="btn-tap min-h-[48px] py-2.5 px-2 rounded-xl bg-emerald-100 border-2 border-emerald-500 text-emerald-950 font-extrabold text-sm flex items-center justify-center gap-1.5">
+              <span>🟢</span><span>I go</span>
+            </button>
+            <button type="button" onclick="playPlaceCard(${i}, 'no')" class="btn-tap min-h-[48px] py-2.5 px-2 rounded-xl bg-rose-100 border-2 border-rose-500 text-rose-950 font-extrabold text-sm flex items-center justify-center gap-1.5">
+              <span>🔴</span><span>I don't</span>
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function playPlaceCard(index, kind) {
+      const item = PLACES_CARDS[index];
+      const sentence = kind === 'yes' ? item.yes : item.no;
+      const out = document.getElementById(`pl-out-${index}`);
+      out.textContent = (kind === 'yes' ? '✅ ' : '❌ ') + sentence;
+      out.className = `text-sm font-extrabold mt-1 min-h-[20px] ${kind === 'yes' ? 'text-emerald-800' : 'text-rose-800'}`;
+      speak(sentence);
+      addXP(10);
+    }
+
+    const DOES_CARDS = [
+      {
+        img: "images/routines/play_football.svg",
+        question: "Does he play football?",
+        yesHtml: `✅ <strong>Yes, he does.</strong> He <span class="text-emerald-800 underline decoration-2">play<strong>s</strong></span> football.`,
+        noHtml: `❌ <strong>No, he doesn't.</strong> He <span class="text-rose-700 font-black">doesn't</span> play football.`,
+        yesSay: "Yes, he does. He plays football.",
+        noSay: "No, he doesn't. He doesn't play football.",
+        clue: "🇪🇹 Inni kubbaa miilaa ni taphataa?"
+      },
+      {
+        img: "images/routines/coffee_shop.svg",
+        question: "Does he go to the coffee shop?",
+        yesHtml: `✅ <strong>Yes, he does.</strong> He <span class="text-emerald-800 underline decoration-2">go<strong>es</strong></span> to the coffee shop.`,
+        noHtml: `❌ <strong>No, he doesn't.</strong> He <span class="text-rose-700 font-black">doesn't</span> go to the coffee shop.`,
+        yesSay: "Yes, he does. He goes to the coffee shop.",
+        noSay: "No, he doesn't. He doesn't go to the coffee shop.",
+        clue: "🇪🇹 Inni mana bunaa ni deemaa?"
+      },
+      {
+        img: "images/routines/cook_dinner.png",
+        question: "Does she cook dinner at home?",
+        yesHtml: `✅ <strong>Yes, she does.</strong> She <span class="text-emerald-800 underline decoration-2">cook<strong>s</strong></span> dinner.`,
+        noHtml: `❌ <strong>No, she doesn't.</strong> She <span class="text-rose-700 font-black">doesn't</span> cook dinner.`,
+        yesSay: "Yes, she does. She cooks dinner.",
+        noSay: "No, she doesn't. She doesn't cook dinner.",
+        clue: "🇪🇹 Isheen mana keessatti irbaata ni bilcheessitii?"
+      },
+      {
+        img: "images/routines/study_english.svg",
+        question: "Does she study English?",
+        yesHtml: `✅ <strong>Yes, she does.</strong> She <span class="text-emerald-800 underline decoration-2">stud<strong>ies</strong></span> English.`,
+        noHtml: `❌ <strong>No, she doesn't.</strong> She <span class="text-rose-700 font-black">doesn't</span> study English.`,
+        yesSay: "Yes, she does. She studies English.",
+        noSay: "No, she doesn't. She doesn't study English.",
+        clue: "🇪🇹 Isheen Ingilizii ni barattii?"
+      }
+    ];
+
+    function renderDoesCards() {
+      const container = document.getElementById('does-cards-container');
+      container.innerHTML = '';
+      DOES_CARDS.forEach((item, i) => {
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-2xl bg-stone-50 border-2 border-stone-200 space-y-3';
+        card.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-16 h-16 rounded-xl bg-white border border-stone-200 p-1 shrink-0 flex items-center justify-center">
+              <img src="${item.img}" alt="" width="56" height="56" class="w-14 h-14 object-contain">
+            </div>
+            <div class="flex-1 min-w-0">
+              <p class="font-display font-extrabold text-base text-indigo-950">❓ ${item.question}</p>
+              <p class="text-xs text-stone-600 font-medium">${item.clue}</p>
+            </div>
+            <button type="button" onclick="speak('${item.question.replace(/'/g, "\\'")}')" class="btn-tap w-10 h-10 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center shrink-0" title="Listen">
+              <i class="fa-solid fa-volume-high text-sm"></i>
+            </button>
+          </div>
+          <div id="does-text-${i}" class="p-2.5 rounded-xl bg-white border border-stone-200 text-sm text-stone-900 font-semibold">${item.yesHtml}</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="toggleDoes(${i}, 'yes')" class="btn-tap min-h-[46px] py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-extrabold">
+              🟢 Yes, he/she does
+            </button>
+            <button type="button" onclick="toggleDoes(${i}, 'no')" class="btn-tap min-h-[46px] py-2 rounded-xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold">
+              🔴 No, he/she doesn't
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleDoes(idx, mode) {
+      const item = DOES_CARDS[idx];
+      const textEl = document.getElementById(`does-text-${idx}`);
+      if (mode === 'yes') {
+        textEl.innerHTML = item.yesHtml;
+        speak(item.yesSay);
+      } else {
+        textEl.innerHTML = item.noHtml;
+        speak(item.noSay);
+      }
+      addXP(10);
+    }
+
+    /* ================= 4. EASY SENTENCE BUILDER (8 CHALLENGES) ================= */
+    const BUILDER_CHALLENGES = [
+      {
+        qPrompt: "⏰ What time do you wake up?",
+        words: ["I", "wake", "up", "at", "seven", "o'clock."],
+        img: "images/routines/wake_up.png",
+        meaning: "🇪🇹 Sa'aatii 7:00tti hirribaa nan ka'a."
+      },
+      {
+        qPrompt: "⏰ What time do you eat breakfast?",
+        words: ["I", "eat", "at", "half", "past", "eight."],
+        img: "images/routines/have_breakfast.svg",
+        meaning: "🇪🇹 Sa'aatii 8:30tti nan nyaadha."
+      },
+      {
+        qPrompt: "📍 Where do you go for coffee?",
+        words: ["I", "go", "to", "the", "coffee", "shop."],
+        img: "images/routines/coffee_shop.svg",
+        meaning: "🇪🇹 Ani mana bunaa nan deema."
+      },
+      {
+        qPrompt: "📍 Where do you eat dinner?",
+        words: ["I", "eat", "dinner", "at", "home."],
+        img: "images/routines/cook_dinner.png",
+        meaning: "🇪🇹 Mana keessatti irbaata nan nyaadha."
+      },
+      {
+        qPrompt: "📅 When do you go to the market?",
+        words: ["I", "go", "to", "the", "market", "on", "Friday."],
+        img: "images/routines/go_market.svg",
+        meaning: "🇪🇹 Jimaata gabaa nan deema."
+      },
+      {
+        qPrompt: "📅 When do you study English?",
+        words: ["I", "study", "English", "in", "the", "afternoon."],
+        img: "images/routines/study_english.svg",
+        meaning: "🇪🇹 Waaree booda Ingilizii nan baradha."
+      },
+      {
+        qPrompt: "🟢🔴 Do you watch TV?",
+        words: ["I", "don't", "watch", "TV."],
+        img: "images/routines/no_tv.svg",
+        meaning: "🇪🇹 Ani TV hin ilaalu."
+      },
+      {
+        qPrompt: "👨👩 Does he play football? (NO)",
+        words: ["He", "doesn't", "play", "football."],
+        img: "images/routines/play_football.svg",
+        meaning: "🇪🇹 Inni kubbaa miilaa hin taphatu."
+      }
+    ];
+
+    let builderIndex = 0;
+    let builtWords = [];
+    let shuffledWords = [];
+
+    function initBuilder() {
+      const item = BUILDER_CHALLENGES[builderIndex];
+      builtWords = [];
+      shuffledWords = [...item.words].sort(() => Math.random() - 0.5);
+      if (shuffledWords.join(' ') === item.words.join(' ') && item.words.length > 2) {
+        shuffledWords.reverse();
+      }
+      document.getElementById('builder-progress').textContent = `${builderIndex + 1} / ${BUILDER_CHALLENGES.length}`;
+      document.getElementById('builder-img').src = item.img;
+      document.getElementById('builder-question').textContent = item.qPrompt;
+      document.getElementById('builder-meaning').textContent = item.meaning;
+      document.getElementById('builder-feedback').className = 'hidden';
+      renderBuilder();
+    }
+
+    function renderBuilder() {
+      const ansBox = document.getElementById('builder-answer-box');
+      const pool = document.getElementById('builder-chips-pool');
+
+      if (builtWords.length === 0) {
+        ansBox.innerHTML = `<span class="text-xs text-stone-500 font-semibold">Tap the words below in order...</span>`;
+      } else {
+        ansBox.innerHTML = '';
+        builtWords.forEach((wObj) => {
+          const span = document.createElement('button');
+          span.type = 'button';
+          span.className = 'min-h-[44px] px-4 py-2 rounded-xl bg-emerald-700 text-white font-display font-bold text-base';
+          span.textContent = wObj.word;
+          span.onclick = () => removeBuiltWord(wObj.poolIdx);
+          ansBox.appendChild(span);
+        });
+      }
+
+      pool.innerHTML = '';
+      shuffledWords.forEach((word, pIdx) => {
+        const isUsed = builtWords.some(b => b.poolIdx === pIdx);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `word-chip min-h-[46px] px-4 py-2.5 rounded-xl bg-white border-2 border-stone-300 text-stone-900 font-display font-bold text-base shadow-xs ${isUsed ? 'chip-used' : ''}`;
+        btn.textContent = word;
+        btn.onclick = () => selectPoolWord(word, pIdx);
+        pool.appendChild(btn);
+      });
+    }
+
+    function selectPoolWord(word, poolIdx) {
+      speak(word);
+      builtWords.push({ word, poolIdx });
+      renderBuilder();
+      checkBuilderComplete();
+    }
+
+    function removeBuiltWord(poolIdx) {
+      builtWords = builtWords.filter(b => b.poolIdx !== poolIdx);
+      document.getElementById('builder-feedback').className = 'hidden';
+      renderBuilder();
+    }
+
+    function checkBuilderComplete() {
+      const target = BUILDER_CHALLENGES[builderIndex].words;
+      if (builtWords.length !== target.length) return;
+
+      const attempt = builtWords.map(b => b.word).join(' ');
+      const correct = target.join(' ');
+      const fb = document.getElementById('builder-feedback');
+      fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300', 'bg-rose-50', 'text-rose-900', 'border-rose-300');
+      fb.classList.add('border');
+
+      if (attempt === correct) {
+        fb.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
+        fb.innerHTML = `✅ Great job Abdi! <strong>"${correct}"</strong>`;
+        setTimeout(() => speak(correct), 350);
+        addXP(25);
+        triggerConfetti();
+      } else {
+        fb.classList.add('bg-rose-50', 'text-rose-900', 'border-rose-300');
+        fb.innerHTML = `❌ Try again! Tap <strong>Clear</strong> or tap a green word.`;
+      }
+    }
+
+    function resetBuilder() {
+      builtWords = [];
+      document.getElementById('builder-feedback').className = 'hidden';
+      renderBuilder();
+    }
+
+    function nextBuilder() {
+      builderIndex = (builderIndex + 1) % BUILDER_CHALLENGES.length;
+      initBuilder();
+    }
+
+    function speakBuilderTarget() {
+      speak(BUILDER_CHALLENGES[builderIndex].words.join(' '));
+    }
+
+    /* ================= 5. EASY QUIZ (8 QUESTIONS) ================= */
+    const QUIZ_ITEMS = [
+      {
+        q: "_____ do you wake up? ➔ 'I wake up at 7:00.'",
+        img: "images/routines/wake_up.png",
+        options: ["What time", "Where", "Who"],
+        answer: "What time",
+        explain: "'What time' asks for clock time (at 7:00)!"
+      },
+      {
+        q: "_____ do you go for coffee? ➔ 'I go to the coffee shop.'",
+        img: "images/routines/coffee_shop.svg",
+        options: ["What time", "Where", "When"],
+        answer: "Where",
+        explain: "'Where' (Eessa?) asks for a place!"
+      },
+      {
+        q: "_____ do you go to the market? ➔ 'I go on Friday.'",
+        img: "images/routines/go_market.svg",
+        options: ["Where", "When", "What"],
+        answer: "When",
+        explain: "'When' (Yoom?) asks for the day (on Friday)!"
+      },
+      {
+        q: "Do you drink coffee? — Pick the YES answer:",
+        img: "images/routines/drink_coffee.svg",
+        options: ["Yes, I do.", "Yes, I don't.", "Yes, I'm."],
+        answer: "Yes, I do.",
+        explain: "YES = 'Yes, I do.' (Never say 'Yes, I don't'!)"
+      },
+      {
+        q: "Which sentence is correct for 08:30 breakfast?",
+        img: "images/routines/have_breakfast.svg",
+        options: ["I eat at half past eight.", "I'm eating at 8:30.", "I eat in half past eight."],
+        answer: "I eat at half past eight.",
+        explain: "Use 'I eat at half past eight' for daily habits!"
+      },
+      {
+        q: "Change to NO: 'He plays football.'",
+        img: "images/routines/play_football.svg",
+        options: ["He doesn't play football.", "He doesn't plays football.", "He don't play football."],
+        answer: "He doesn't play football.",
+        explain: "With 'doesn't', NO -s on play!"
+      },
+      {
+        q: "I go to the market ____ Friday.",
+        img: "images/routines/go_market.svg",
+        options: ["at", "in", "on"],
+        answer: "on",
+        explain: "Days of the week use ON (on Friday)."
+      },
+      {
+        q: "Which sentence is correct for a country (Japan)?",
+        img: "images/routines/go_park.svg",
+        options: ["I go to Japan.", "I go to the Japan.", "I going to Japan."],
+        answer: "I go to Japan.",
+        explain: "Countries and cities don't use 'the'!"
+      }
+    ];
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      container.innerHTML = '';
+      QUIZ_ITEMS.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'p-3.5 rounded-2xl bg-stone-50 border-2 border-stone-200 space-y-2.5';
+        let optsHtml = '';
+        q.options.forEach(opt => {
+          optsHtml += `
+            <label class="flex items-center gap-3 min-h-[48px] p-3 rounded-xl bg-white border-2 border-stone-200 cursor-pointer text-sm font-bold">
+              <input type="radio" name="l7_quiz_${idx}" value="${opt}" class="w-5 h-5 text-purple-600 focus:ring-purple-500">
+              <span>${opt}</span>
+            </label>
+          `;
+        });
+        card.innerHTML = `
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-white border border-stone-200 p-1 shrink-0 flex items-center justify-center">
+              <img src="${q.img}" alt="" width="40" height="40" class="w-10 h-10 object-contain">
+            </div>
+            <p class="font-bold text-sm text-stone-900 flex-1">${idx + 1}. ${q.q}</p>
+            <button type="button" onclick="speak('${q.q.replace(/'/g, "\\'")}')" class="w-10 h-10 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center shrink-0" title="Listen">
+              <i class="fa-solid fa-volume-high text-sm"></i>
+            </button>
+          </div>
+          <div class="grid grid-cols-1 gap-2">${optsHtml}</div>
+          <div id="l7-quiz-fb-${idx}" class="hidden p-2.5 rounded-xl text-xs font-bold"></div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function gradeQuiz() {
+      let score = 0;
+      QUIZ_ITEMS.forEach((q, idx) => {
+        const selected = document.querySelector(`input[name="l7_quiz_${idx}"]:checked`);
+        const fb = document.getElementById(`l7-quiz-fb-${idx}`);
+        fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300', 'bg-rose-50', 'text-rose-900', 'border-rose-300');
+        fb.classList.add('border');
+        if (selected && selected.value === q.answer) {
+          score++;
+          fb.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
+          fb.innerHTML = `✅ Correct! ${q.explain}`;
+        } else {
+          fb.classList.add('bg-rose-50', 'text-rose-900', 'border-rose-300');
+          fb.innerHTML = `❌ Answer: <strong>${q.answer}</strong> (${q.explain})`;
+        }
+      });
+      document.getElementById('quiz-score-badge').textContent = `${score} / ${QUIZ_ITEMS.length}`;
+      if (score >= 6) {
+        speak("Great job Abdi!");
+        triggerConfetti();
+        addXP(score * 20);
+      } else {
+        addXP(score * 10);
+      }
+    }
+
+    /* ================= 6. EMBEDDED A1 REVISION JEOPARDY BOARD ================= */
+    const MINI_JEOPARDY_CATEGORIES = [
+      {
+        title: "Me & Jobs",
+        clues: [
+          { val: 100, clue: "Answer in 2 sentences: What is your name? Where are you from? 🇪🇹", ans: "My name is Abdi. I am from Ethiopia.", oromo: "Maqaan koo Abdiidha. Ani Itoophiyaa irraan dhufe." },
+          { val: 200, clue: "Put 'a' or 'an': 1) He is ___ doctor. 2) She is ___ engineer.", ans: "1) He is A doctor. 2) She is AN engineer.", oromo: "'a' ykn 'an' galchi: a doctor • an engineer." },
+          { val: 300, clue: "Where does a doctor work? Where does a chef work?", ans: "A doctor works in a hospital. A chef works in a restaurant.", oromo: "Doktorri hospitaala keessa hojjeta. Sheefiin mana nyaataa keessa hojjeta." },
+          { val: 400, clue: "Prepositions (in / on / under): 1) The laptop is ___ the table. 2) The shoes are ___ the chair.", ans: "1) ON the table. 2) UNDER the chair.", oromo: "Minjaala irra (ON) • Barcuma jala (UNDER)." },
+          { val: 500, clue: "Introduce yourself in 4 sentences: Name + Age (26) + Country + Student!", ans: "My name is Abdi. I am 26 years old. I am from Ethiopia. I am a student.", oromo: "Hima 4 waa'ee keetii dubbadhu!" }
+        ]
+      },
+      {
+        title: "Time ⏰",
+        clues: [
+          { val: 100, clue: "How do we say 07:00 in English? 'It is _________.'", ans: "It is seven o'clock.", oromo: "07:00 = It is seven o'clock." },
+          { val: 200, clue: "🍕 50% (Half!): How do we say 07:30 and 08:30 in English?", ans: "It is half past seven. / It is half past eight.", oromo: "Walakkaa (50%) = half past seven / half past eight." },
+          { val: 300, clue: "🍕 25% (Quarter!): How do we say 07:15 and 09:15 in English?", ans: "It is a quarter past seven. / It is a quarter past nine.", oromo: "Kurmaana (25%) = a quarter past seven / nine." },
+          { val: 400, clue: "24-Hour Trick (21 - 12 = 9): How do we say 21:00 in everyday English?", ans: "It is nine o'clock.", oromo: "21:00 = It is nine o'clock." },
+          { val: 500, clue: "How do we say 07:45? And what time do you eat breakfast?", ans: "It is a quarter to eight. I eat breakfast at half past eight.", oromo: "07:45 = It is a quarter to eight." }
+        ]
+      },
+      {
+        title: "AT / IN / ON",
+        clues: [
+          { val: 100, clue: "Clock Time: Do we say 'I wake up AT 7 o'clock' or 'IN 7 o'clock'?", ans: "AT! I wake up at seven o'clock.", oromo: "Sa'aatii wajjin AT fayyadamna!" },
+          { val: 200, clue: "Parts of the Day: 'I drink coffee ___ the morning.' (at / in / on)", ans: "IN! I drink coffee in the morning.", oromo: "The morning / afternoon / evening dura IN galchina." },
+          { val: 300, clue: "Fix this slip from Nov 17: ❌ 'I go to the market at Friday.'", ans: "ON! I go to the market on Friday.", oromo: "Guyyoota torbanii dura ON galchina (on Friday)." },
+          { val: 400, clue: "Put ONE word in both blanks: 'I eat ___ home, and I sleep ___ night.'", ans: "AT! I eat at home, and I sleep at night.", oromo: "at home • at night." },
+          { val: 500, clue: "Put AT, IN, and ON: 'I wake up ___ 7:00 ___ the morning ___ Monday.'", ans: "I wake up AT 7:00 IN the morning ON Monday.", oromo: "AT 7:00 • IN the morning • ON Monday." }
+        ]
+      },
+      {
+        title: "I & He/She",
+        clues: [
+          { val: 100, clue: "Say 3 things you do every morning! (wake up, wash my face, brush my teeth)", ans: "I wake up at 7:00. I wash my face. I brush my teeth.", oromo: "Wanta ganama hojjettu 3 himi!" },
+          { val: 200, clue: "Say NO with 'I don't': Do you watch TV? (Answer about TV 📺 and phone 📱)", ans: "No, I don't. I don't watch TV. I watch my phone.", oromo: "Lakki, TV hin ilaalu. Bilbila koo nan ilaala." },
+          { val: 300, clue: "Fix this answer: 'Do you drink coffee?' ➔ ❌ 'Yes, I don't.'", ans: "Yes, I do! (I drink coffee.)", oromo: "Eeyyee = Yes, I do. / Lakki = No, I don't." },
+          { val: 400, clue: "Change 'I' to 'He / She': 1) He (play) football. 2) He (watch) TV. 3) She (study) English.", ans: "1) He PLAYS. 2) He WATCHES. 3) She STUDIES.", oromo: "Inni/Isheen (-s / -es / -ies): plays, watches, studies." },
+          { val: 500, clue: "Fix the mistake: ❌ 'He doesn't plays football.'", ans: "He doesn't play football. (NO -s after doesn't!)", oromo: "Doesn't booda '-s' hin galu!" }
+        ]
+      },
+      {
+        title: "Places & Qs",
+        clues: [
+          { val: 100, clue: "Fix this sentence: ❌ 'Coffee shop. I'm well in the coffee shop.'", ans: "I go to the coffee shop.", oromo: "Mana bunaa nan deema = I go to the coffee shop." },
+          { val: 200, clue: "Say 2 places in town you go to (I go to the...) and 1 place you don't go to!", ans: "I go to the coffee shop. I go to the market. I don't go to the cinema.", oromo: "Iddoo magaalaa 2 kan deemtu fi 1 kan hin deemne himi." },
+          { val: 300, clue: "Country Rule: Do we say 'I go to THE Japan' or 'I go to Japan'?", ans: "I go to Japan! (NO 'the' with countries or cities!)", oromo: "Biyya dura 'the' hin galu (I go to Japan)." },
+          { val: 400, clue: "Listen to the first word: 1) 'WHAT TIME do you wake up?' 2) 'WHERE do you eat dinner?'", ans: "1) I wake up at 7:00. 2) I eat dinner at home.", oromo: "What time = sa'aatii • Where = iddoo." },
+          { val: 500, clue: "Answer BOTH ways (🟢 YES and 🔴 NO): 'Does she cook dinner at home?'", ans: "🟢 Yes, she does. She cooks dinner. / 🔴 No, she doesn't. She doesn't cook dinner.", oromo: "🟢 Yes, she does. / 🔴 No, she doesn't." }
+        ]
+      }
+    ];
+
+    let jpMiniScore = parseInt(localStorage.getItem('abdi_jp_mini_score') || '0', 10);
+    let jpMiniUsed = JSON.parse(localStorage.getItem('abdi_jp_mini_used') || '{}');
+    let activeMiniTile = null;
+
+    function renderMiniJeopardy() {
+      document.getElementById('jp-mini-score').textContent = `${jpMiniScore}`;
+      const board = document.getElementById('jp-mini-board');
+      board.innerHTML = '';
+
+      MINI_JEOPARDY_CATEGORIES.forEach(cat => {
+        const h = document.createElement('div');
+        h.className = 'p-1.5 sm:p-2 rounded-xl bg-blue-950 text-amber-300 font-display font-extrabold text-[11px] sm:text-xs flex items-center justify-center min-h-[42px] leading-tight';
+        h.textContent = cat.title;
+        board.appendChild(h);
+      });
+
+      for (let row = 0; row < 5; row++) {
+        for (let col = 0; col < 5; col++) {
+          const key = `${col}-${row}`;
+          const item = MINI_JEOPARDY_CATEGORIES[col].clues[row];
+          const done = Boolean(jpMiniUsed[key]);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `btn-tap min-h-[48px] sm:min-h-[56px] rounded-xl font-display font-extrabold text-sm sm:text-base flex items-center justify-center ${done ? 'jp-tile-done' : 'jp-tile'}`;
+          btn.textContent = done ? '✓' : `$${item.val}`;
+          btn.onclick = () => openMiniJeopardyTile(col, row);
+          board.appendChild(btn);
+        }
+      }
+    }
+
+    function openMiniJeopardyTile(col, row) {
+      const cat = MINI_JEOPARDY_CATEGORIES[col];
+      const item = cat.clues[row];
+      activeMiniTile = { col, row, key: `${col}-${row}`, item };
+
+      document.getElementById('jp-modal-cat').textContent = cat.title;
+      document.getElementById('jp-modal-val').textContent = `$${item.val}`;
+      document.getElementById('jp-modal-clue').textContent = item.clue;
+      document.getElementById('jp-modal-oromo-box').textContent = `🇪🇹 ${item.oromo}`;
+      document.getElementById('jp-modal-oromo-box').classList.add('hidden');
+      document.getElementById('jp-modal-ans-box').textContent = `✅ ${item.ans}`;
+      document.getElementById('jp-modal-ans-box').classList.add('hidden');
+      document.getElementById('jp-win-btn-label').textContent = `Got It! (+$${item.val})`;
+
+      document.getElementById('jp-mini-modal').classList.remove('hidden');
+    }
+
+    function closeMiniJeopardyModal() {
+      document.getElementById('jp-mini-modal').classList.add('hidden');
+      activeMiniTile = null;
+    }
+
+    function speakMiniJeopardy() {
+      if (!activeMiniTile) return;
+      const ansShown = !document.getElementById('jp-modal-ans-box').classList.contains('hidden');
+      speak(ansShown ? `${activeMiniTile.item.clue}. ${activeMiniTile.item.ans}` : activeMiniTile.item.clue);
+    }
+
+    function toggleMiniJeopardyOromo() {
+      document.getElementById('jp-modal-oromo-box').classList.toggle('hidden');
+    }
+
+    function revealMiniJeopardyAns() {
+      if (!activeMiniTile) return;
+      const box = document.getElementById('jp-modal-ans-box');
+      box.classList.remove('hidden');
+      speak(activeMiniTile.item.ans);
+    }
+
+    function completeMiniJeopardyTile(won) {
+      if (!activeMiniTile) return;
+      if (won) {
+        if (!jpMiniUsed[activeMiniTile.key]) {
+          jpMiniScore += activeMiniTile.item.val;
+          addXP(20);
+        }
+        jpMiniUsed[activeMiniTile.key] = true;
+        localStorage.setItem('abdi_jp_mini_score', jpMiniScore.toString());
+        localStorage.setItem('abdi_jp_mini_used', JSON.stringify(jpMiniUsed));
+        triggerConfetti();
+      }
+      closeMiniJeopardyModal();
+      renderMiniJeopardy();
+    }
+
+    function resetMiniJeopardy() {
+      jpMiniScore = 0;
+      jpMiniUsed = {};
+      localStorage.setItem('abdi_jp_mini_score', '0');
+      localStorage.setItem('abdi_jp_mini_used', '{}');
+      renderMiniJeopardy();
+    }
+
+    /* ================= PREPLY MODAL ================= */
+    function generatePreplyTextL7() {
+      const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+      const scoreText = document.getElementById('quiz-score-badge')?.textContent || '0 / 8';
+      const lines = Object.entries(abdiRealAnswers).map(([q, a]) => `• ${q} ➔ ${a}`);
+      const answersBlock = lines.length > 0
+        ? lines.join('\n')
+        : '• What time do you wake up? ➔ I wake up at seven o\'clock.\n• Where do you go for coffee? ➔ I go to the coffee shop.\n• When do you go to the market? ➔ I go to the market on Friday.\n• Do you watch TV? ➔ No, I don\'t. I watch my phone.';
+
+      return `👋 Hello Teacher Lewis! Abdi's Lesson 7 & Revision Jeopardy (Ethiopia 🇪🇹 • Afaan Oromoo)
+📅 Date: ${today}
+📝 Quiz: ${scoreText} | 🏆 Jeopardy: $${jpMiniScore} | ⭐ XP: ${currentXP}
+
+🗣️ My Question & Answer Sentences:
+${answersBlock}`;
+    }
+
+    function openPreplyModalL7() {
+      document.getElementById('preply-message-text-l7').value = generatePreplyTextL7();
+      document.getElementById('preply-modal-l7').classList.remove('hidden');
+      document.getElementById('preply-copy-toast-l7').classList.add('hidden');
+    }
+
+    function closePreplyModalL7() {
+      document.getElementById('preply-modal-l7').classList.add('hidden');
+    }
+
+    function copyPreplyTextL7() {
+      const ta = document.getElementById('preply-message-text-l7');
+      ta.select();
+      ta.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(ta.value).then(() => {
+        document.getElementById('preply-copy-toast-l7').classList.remove('hidden');
+        document.getElementById('btn-copy-preply-l7').innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
+        setTimeout(() => {
+          document.getElementById('btn-copy-preply-l7').innerHTML = '<i class="fa-solid fa-copy"></i> Copy for Preply';
+        }, 2500);
+      }).catch(() => alert('Please copy the text manually.'));
+    }
+
+    function shareViaMobileL7() {
+      const text = document.getElementById('preply-message-text-l7').value;
+      if (navigator.share) {
+        navigator.share({ title: "Abdi's Lesson 7 & Revision Practice", text }).catch(() => {});
+      } else {
+        copyPreplyTextL7();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuestionWordCards();
+      renderWarmupFixes();
+      renderAskQuestions();
+      renderPlacesCards();
+      renderDoesCards();
+      initBuilder();
+      renderQuiz();
+      renderMiniJeopardy();
+    });
+  </script>
+</body>
+</html>

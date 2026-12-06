@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="skyBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ecfdf5"/>
+      <stop offset="100%" stop-color="#d1fae5"/>
+    </linearGradient>
+    <linearGradient id="roadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#475569"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="arrowGreen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="55%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#064e3b" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <rect width="500" height="500" rx="40" fill="url(#skyBg)"/>
+  <!-- Grass sides -->
+  <path d="M0 150 L500 150 L500 415 L0 415 Z" fill="#86efac" opacity="0.55"/>
+  <!-- Trees -->
+  <circle cx="65" cy="215" r="32" fill="#22c55e"/>
+  <rect x="59" y="238" width="12" height="24" rx="4" fill="#78350f"/>
+  <circle cx="435" cy="225" r="30" fill="#16a34a"/>
+  <rect x="429" y="248" width="12" height="24" rx="4" fill="#78350f"/>
+
+  <!-- Perspective Straight Road -->
+  <polygon points="185,130 315,130 385,415 115,415" fill="url(#roadGrad)" stroke="#cbd5e1" stroke-width="6"/>
+  <!-- Road Yellow Side Lines -->
+  <line x1="195" y1="135" x2="132" y2="410" stroke="#facc15" stroke-width="5"/>
+  <line x1="305" y1="135" x2="368" y2="410" stroke="#facc15" stroke-width="5"/>
+  <!-- Dashed White Center Line -->
+  <line x1="250" y1="145" x2="250" y2="405" stroke="#ffffff" stroke-width="7" stroke-dasharray="22 18" opacity="0.75"/>
+
+  <!-- Big 3D Up Arrow -->
+  <g filter="url(#shadow)">
+    <path d="M250 72 L342 178 L286 178 L296 355 L204 355 L214 178 L158 178 Z" fill="url(#arrowGreen)" stroke="#ffffff" stroke-width="8" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Bottom Label Banner -->
+  <rect x="35" y="422" width="430" height="60" rx="18" fill="#14532d"/>
+  <text x="250" y="452" font-family="'Outfit','Plus Jakarta Sans',sans-serif" font-size="25" font-weight="800" text-anchor="middle" fill="#ffffff" letter-spacing="1.5">⬆️ GO STRAIGHT</text>
+  <text x="250" y="473" font-family="'Plus Jakarta Sans',sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#a7f3d0">🇪🇹 Qajeelaa deemi</text>
+</svg>

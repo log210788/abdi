@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <title>📦 Abdi's 3D Preposition &amp; Location Studio (Three.js)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #ecfdf5;
+      touch-action: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-display { font-family: 'Outfit', sans-serif; }
+    .btn-tap { transition: transform 0.1s ease; }
+    .btn-tap:active { transform: scale(0.95); }
+    #stage { position: fixed; inset: 0; z-index: 0; }
+    .hud-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    }
+  </style>
+</head>
+<body class="text-stone-900">
+
+  <div id="stage"></div>
+
+  <!-- TOP HUD -->
+  <header class="fixed top-0 inset-x-0 z-20 p-2.5 sm:p-3 pointer-events-none">
+    <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="hud-card rounded-2xl px-2.5 py-1.5 flex items-center gap-2 pointer-events-auto">
+        <a href="index.html" class="btn-tap px-2.5 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Lesson 8</span>
+        </a>
+        <a href="games_3d.html" class="btn-tap px-2.5 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold flex items-center gap-1">
+          <i class="fa-solid fa-gamepad"></i>
+          <span class="hidden sm:inline">3D Hub</span>
+        </a>
+        <div class="pr-1">
+          <div class="font-display font-extrabold text-xs sm:text-sm text-teal-950 leading-tight">📦 3D Prepositions Studio</div>
+          <div class="text-[10px] font-bold text-stone-500 leading-tight">Drag to Spin 360°!</div>
+        </div>
+      </div>
+
+      <div class="hud-card rounded-2xl px-2.5 py-1.5 flex items-center gap-1.5 pointer-events-auto">
+        <button id="toggle-mode-btn" type="button" class="btn-tap px-2.5 py-1.5 rounded-xl bg-purple-100 border border-purple-400 text-purple-950 text-xs font-extrabold">
+          🔍 Mode: Quiz
+        </button>
+        <button id="reset-cam-btn" type="button" class="btn-tap px-2 py-1.5 rounded-xl bg-sky-100 border border-sky-300 text-sky-900 text-xs font-extrabold">
+          🎥 Reset View
+        </button>
+        <button id="speed-btn" type="button" class="btn-tap px-2 py-1.5 rounded-xl bg-teal-50 border border-teal-300 text-teal-900 text-xs font-extrabold">
+          🐢 Slow
+        </button>
+        <div class="px-2.5 py-1.5 rounded-xl bg-amber-300 text-stone-950 text-xs font-extrabold">
+          ⭐ <span id="score-val">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROMPT CARD -->
+    <div class="max-w-xl mx-auto mt-2 pointer-events-auto">
+      <div class="hud-card rounded-2xl p-3 text-center space-y-1">
+        <div class="flex items-center justify-between text-xs font-extrabold">
+          <span id="round-badge" class="px-2.5 py-0.5 rounded-full bg-teal-700 text-white">Question 1 / 8</span>
+          <button id="listen-q-btn" type="button" class="btn-tap px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900">
+            🔊 Listen
+          </button>
+        </div>
+        <h2 id="prompt-title" class="font-display font-extrabold text-base sm:text-lg text-stone-900">
+          Where is the ginger cat? 🐱
+        </h2>
+        <p id="oromo-hint" class="text-xs font-bold text-teal-800">
+          🇪🇹 Adurreen eessa jirti? (Spin the 3D room with your finger!)
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- BOTTOM PANEL: QUIZ CHOICES OR SANDBOX BUTTONS -->
+  <footer class="fixed bottom-0 inset-x-0 z-20 p-2.5 sm:p-4 pointer-events-none">
+    <div class="max-w-xl mx-auto hud-card rounded-3xl p-3 pointer-events-auto space-y-2">
+      <div id="feedback-bar" class="hidden p-2 rounded-xl text-center text-xs sm:text-sm font-extrabold"></div>
+
+      <!-- QUIZ MODE PANEL -->
+      <div id="quiz-panel" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
+
+      <!-- SANDBOX MODE PANEL -->
+      <div id="sandbox-panel" class="hidden grid grid-cols-3 gap-2">
+        <button data-pos="on" class="sb-btn btn-tap min-h-[50px] rounded-xl bg-emerald-600 text-white font-display font-extrabold text-xs sm:text-sm">ON the table</button>
+        <button data-pos="under" class="sb-btn btn-tap min-h-[50px] rounded-xl bg-amber-500 text-stone-950 font-display font-extrabold text-xs sm:text-sm">UNDER the table</button>
+        <button data-pos="in" class="sb-btn btn-tap min-h-[50px] rounded-xl bg-blue-600 text-white font-display font-extrabold text-xs sm:text-sm">IN the box</button>
+        <button data-pos="next_to" class="sb-btn btn-tap min-h-[50px] rounded-xl bg-teal-600 text-white font-display font-extrabold text-xs sm:text-sm">NEXT TO the box</button>
+        <button data-pos="left" class="sb-btn btn-tap min-h-[50px] rounded-xl bg-indigo-600 text-white font-display font-extrabold text-xs sm:text-sm">👈 ON THE LEFT</button>
+        <button data-pos="right" class="sb-btn btn-tap min-h-[50px] rounded-xl bg-rose-600 text-white font-display font-extrabold text-xs sm:text-sm">👉 ON THE RIGHT</button>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    let isSlow = true;
+    let isSandbox = false;
+    let score = 0;
+    let qIndex = 0;
+
+    function addXP(pts) {
+      const xp = parseInt(localStorage.getItem('abdi_xp') || '0', 10) + pts;
+      localStorage.setItem('abdi_xp', String(xp));
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = isSlow ? 0.78 : 0.95;
+      window.speechSynthesis.speak(u);
+    }
+
+    /* ================= THREE.JS 3D DIORAMA ================= */
+    const stage = document.getElementById('stage');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xdcfce7);
+
+    const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 120);
+    camera.position.set(0, 9.5, 16.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    stage.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.target.set(0, 1.8, 0);
+    controls.maxPolarAngle = Math.PI / 2.1;
+    controls.minDistance = 8;
+    controls.maxDistance = 26;
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x86efac, 0.95));
+    const dirLight = new THREE.DirectionalLight(0xfffbeb, 1.15);
+    dirLight.position.set(10, 18, 12);
+    dirLight.castShadow = true;
+    scene.add(dirLight);
+
+    // Circular Wood & Street Stage Platform
+    const floor = new THREE.Mesh(
+      new THREE.CylinderGeometry(11, 11.4, 0.6, 48),
+      new THREE.MeshLambertMaterial({ color: 0xfef3c7 })
+    );
+    floor.position.y = -0.3;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    // Center Mini Road Strip (for ON THE LEFT vs ON THE RIGHT!)
+    const miniRoad = new THREE.Mesh(
+      new THREE.BoxGeometry(3.2, 0.08, 16),
+      new THREE.MeshLambertMaterial({ color: 0x334155 })
+    );
+    miniRoad.position.set(0, 0.04, 0);
+    miniRoad.receiveShadow = true;
+    scene.add(miniRoad);
+
+    const roadLine = new THREE.Mesh(
+      new THREE.BoxGeometry(0.22, 0.1, 14),
+      new THREE.MeshBasicMaterial({ color: 0xfacc15 })
+    );
+    roadLine.position.set(0, 0.06, 0);
+    scene.add(roadLine);
+
+    function makeBadge(text, bg = '#0f172a', fg = '#fde047', w = 4.6) {
+      const c = document.createElement('canvas');
+      c.width = 384;
+      c.height = 112;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = bg;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.roundRect(8, 8, 368, 96, 28);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = fg;
+      ctx.font = '900 38px "Outfit", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 192, 58);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true }));
+      sp.scale.set(w, w * (112 / 384), 1);
+      return sp;
+    }
+
+    // 1. WOODEN TABLE (Right-Front side at x = +4.4, z = -1.2)
+    const tableGroup = new THREE.Group();
+    tableGroup.position.set(4.4, 0, -1.2);
+    const tableTop = new THREE.Mesh(
+      new THREE.BoxGeometry(4.2, 0.35, 3.0),
+      new THREE.MeshLambertMaterial({ color: 0xb45309 })
+    );
+    tableTop.position.y = 2.4;
+    tableTop.castShadow = true;
+    tableTop.receiveShadow = true;
+    tableGroup.add(tableTop);
+
+    [[-1.8, -1.2], [1.8, -1.2], [-1.8, 1.2], [1.8, 1.2]].forEach(([lx, lz]) => {
+      const leg = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.18, 0.18, 2.4, 12),
+        new THREE.MeshLambertMaterial({ color: 0x78350f })
+      );
+      leg.position.set(lx, 1.2, lz);
+      leg.castShadow = true;
+      tableGroup.add(leg);
+    });
+    const tableSign = makeBadge('🪑 THE TABLE', '#78350f', '#fef3c7', 3.8);
+    tableSign.position.set(0, 4.4, 0);
+    tableGroup.add(tableSign);
+    scene.add(tableGroup);
+
+    // 2. OPEN CARDBOARD BOX (Left-Front side at x = -4.4, z = -1.2)
+    const boxGroup = new THREE.Group();
+    boxGroup.position.set(-4.4, 0, -1.2);
+    const wallMat = new THREE.MeshLambertMaterial({ color: 0xd97706 });
+    const bottomMesh = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.15, 2.8), wallMat);
+    bottomMesh.position.y = 0.08;
+    boxGroup.add(bottomMesh);
+
+    // 4 Open Box Walls so Abdi can clearly see INSIDE ("IN the box")!
+    const wFront = new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.8, 0.16), wallMat);
+    wFront.position.set(0, 0.9, 1.32);
+    const wBack = new THREE.Mesh(new THREE.BoxGeometry(2.8, 1.8, 0.16), wallMat);
+    wBack.position.set(0, 0.9, -1.32);
+    const wLeft = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.8, 2.8), wallMat);
+    wLeft.position.set(-1.32, 0.9, 0);
+    const wRight = new THREE.Mesh(new THREE.BoxGeometry(0.16, 1.8, 2.8), wallMat);
+    wRight.position.set(1.32, 0.9, 0);
+    [wFront, wBack, wLeft, wRight].forEach(w => { w.castShadow = true; boxGroup.add(w); });
+
+    const boxSign = makeBadge('📦 THE BOX', '#9a3412', '#ffedd5', 3.6);
+    boxSign.position.set(0, 3.8, 0);
+    boxGroup.add(boxSign);
+    scene.add(boxGroup);
+
+    // Left Side & Right Side Street Markers
+    const leftStreetSign = makeBadge('👈 LEFT SIDE', '#1e40af', '#bfdbfe', 3.8);
+    leftStreetSign.position.set(-3.8, 1.8, 4.4);
+    scene.add(leftStreetSign);
+
+    const rightStreetSign = makeBadge('👉 RIGHT SIDE', '#9a3412', '#fed7aa', 3.8);
+    rightStreetSign.position.set(3.8, 1.8, 4.4);
+    scene.add(rightStreetSign);
+
+    // 3. CUTE 3D GINGER CAT!
+    const cat = new THREE.Group();
+    const furMat = new THREE.MeshLambertMaterial({ color: 0xf97316 });
+    const creamMat = new THREE.MeshLambertMaterial({ color: 0xfff7ed });
+    const darkMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
+
+    const catBody = new THREE.Mesh(new THREE.SphereGeometry(0.75, 20, 20), furMat);
+    catBody.scale.set(1, 0.92, 1.15);
+    catBody.position.y = 0.72;
+    catBody.castShadow = true;
+    cat.add(catBody);
+
+    const catBelly = new THREE.Mesh(new THREE.SphereGeometry(0.52, 16, 16), creamMat);
+    catBelly.position.set(0, 0.65, 0.38);
+    cat.add(catBelly);
+
+    const catHead = new THREE.Mesh(new THREE.SphereGeometry(0.62, 20, 20), furMat);
+    catHead.position.set(0, 1.58, 0.25);
+    catHead.castShadow = true;
+    cat.add(catHead);
+
+    // Ears
+    [-0.36, 0.36].forEach(ex => {
+      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.48, 8), furMat);
+      ear.position.set(ex, 2.15, 0.22);
+      ear.rotation.z = ex < 0 ? 0.25 : -0.25;
+      cat.add(ear);
+    });
+
+    // Eyes
+    [-0.22, 0.22].forEach(ex => {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 12), darkMat);
+      eye.position.set(ex, 1.65, 0.8);
+      cat.add(eye);
+    });
+
+    // Floating Word Bubble Above Cat
+    let catWordSprite = makeBadge('🐱 MEOW!', '#15803d', '#ffffff', 4.2);
+    catWordSprite.position.set(0, 2.85, 0);
+    cat.add(catWordSprite);
+
+    scene.add(cat);
+
+    function setCatBadge(label) {
+      cat.remove(catWordSprite);
+      catWordSprite = makeBadge(label, '#15803d', '#ffffff', 4.5);
+      catWordSprite.position.set(0, 2.85, 0);
+      cat.add(catWordSprite);
+    }
+
+    /* ================= PREPOSITION POSITIONS & QUIZ DATA ================= */
+    const POSITIONS = {
+      on:      { vec: new THREE.Vector3(4.4, 2.58, -1.2), badge: 'ON THE TABLE', sentence: 'The cat is on the table.', oromo: '🇪🇹 Adurreen minjaala IRRA jirti.' },
+      under:   { vec: new THREE.Vector3(4.4, 0.0, -1.2),  badge: 'UNDER THE TABLE', sentence: 'The cat is under the table.', oromo: '🇪🇹 Adurreen minjaala JALA jirti.' },
+      in:      { vec: new THREE.Vector3(-4.4, 0.18, -1.2), badge: 'IN THE BOX', sentence: 'The cat is in the box.', oromo: '🇪🇹 Adurreen saanduqa KEESSA jirti.' },
+      next_to: { vec: new THREE.Vector3(-2.1, 0.0, -1.2), badge: 'NEXT TO THE BOX', sentence: 'The cat is next to the box.', oromo: '🇪🇹 Adurreen saanduqa BIRA jirti.' },
+      left:    { vec: new THREE.Vector3(-3.8, 0.0, 4.4),  badge: '👈 ON THE LEFT', sentence: 'The cat is on the left.', oromo: '🇪🇹 Adurreen BITAA irra jirti.' },
+      right:   { vec: new THREE.Vector3(3.8, 0.0, 4.4),   badge: '👉 ON THE RIGHT', sentence: 'The cat is on the right.', oromo: '🇪🇹 Adurreen MIRGA irra jirti.' }
+    };
+
+    const QUIZ_ROUNDS = [
+      { key: 'on',      options: ['The cat is on the table.', 'The cat is under the table.', 'The cat is in the box.'] },
+      { key: 'in',      options: ['The cat is next to the box.', 'The cat is in the box.', 'The cat is on the right.'] },
+      { key: 'next_to', options: ['The cat is next to the box.', 'The cat is under the table.', 'The cat is in the box.'] },
+      { key: 'left',    options: ['The cat is on the right.', 'The cat is on the left.', 'The cat is on the table.'] },
+      { key: 'right',   options: ['The cat is on the left.', 'The cat is in the box.', 'The cat is on the right.'] },
+      { key: 'under',   options: ['The cat is under the table.', 'The cat is on the table.', 'The cat is on the left.'] },
+      { key: 'next_to', options: ['The cat is in the table.', 'The cat is next to the box.', 'The cat is on the right.'] },
+      { key: 'on',      options: ['The cat is on the table.', 'The cat is in the table.', 'The cat is under the box.'] }
+    ];
+
+    // Smooth parabolic jump animation
+    let jumpStart = new THREE.Vector3();
+    let jumpEnd = new THREE.Vector3(4.4, 2.58, -1.2);
+    let jumpProgress = 1;
+
+    function jumpCatTo(posKey, showAnswerLabel = false) {
+      const target = POSITIONS[posKey];
+      jumpStart.copy(cat.position);
+      jumpEnd.copy(target.vec);
+      jumpProgress = 0;
+      setCatBadge(showAnswerLabel ? target.badge : '❓ WHERE AM I?');
+    }
+
+    function renderQuizRound() {
+      const r = QUIZ_ROUNDS[qIndex % QUIZ_ROUNDS.length];
+      document.getElementById('round-badge').textContent = `Question ${(qIndex % QUIZ_ROUNDS.length) + 1} / ${QUIZ_ROUNDS.length}`;
+      document.getElementById('prompt-title').textContent = 'Where is the cat? Tap & say it twice!';
+      document.getElementById('oromo-hint').textContent = '🇪🇹 Adurreen eessa jirti? Hima sirrii filadhu!';
+      document.getElementById('feedback-bar').classList.add('hidden');
+
+      jumpCatTo(r.key, false);
+
+      const panel = document.getElementById('quiz-panel');
+      panel.innerHTML = '';
+      r.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-tap min-h-[54px] p-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white font-display font-extrabold text-xs sm:text-sm shadow-sm';
+        btn.textContent = opt;
+        btn.onclick = () => checkQuizChoice(opt, r.key);
+        panel.appendChild(btn);
+      });
+    }
+
+    function checkQuizChoice(selected, correctKey) {
+      const target = POSITIONS[correctKey];
+      const fb = document.getElementById('feedback-bar');
+      fb.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-950', 'bg-rose-100', 'text-rose-900');
+
+      if (selected === target.sentence) {
+        score += 20;
+        document.getElementById('score-val').textContent = score;
+        addXP(15);
+        setCatBadge(`✅ ${target.badge}`);
+        fb.classList.add('bg-emerald-100', 'text-emerald-950');
+        fb.innerHTML = `🎉 Correct! <strong>"${target.sentence}"</strong> (${target.oromo})`;
+        speak(`Yes! ${target.sentence}`);
+        if (typeof confetti === 'function') confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 } });
+        setTimeout(() => {
+          qIndex++;
+          if (!isSandbox) renderQuizRound();
+        }, 2300);
+      } else {
+        fb.classList.add('bg-rose-100', 'text-rose-900');
+        fb.innerHTML = `👀 Look closely! Spin the 3D view and try again!`;
+        speak('Look closely and try again!');
+      }
+    }
+
+    // Mode Toggle
+    document.getElementById('toggle-mode-btn').addEventListener('click', () => {
+      isSandbox = !isSandbox;
+      document.getElementById('toggle-mode-btn').textContent = isSandbox ? '✋ Mode: Sandbox' : '🔍 Mode: Quiz';
+      document.getElementById('quiz-panel').classList.toggle('hidden', isSandbox);
+      document.getElementById('sandbox-panel').classList.toggle('hidden', !isSandbox);
+      document.getElementById('feedback-bar').classList.add('hidden');
+      if (isSandbox) {
+        document.getElementById('round-badge').textContent = '✋ Teacher & Student 3D Sandbox';
+        document.getElementById('prompt-title').textContent = 'Tap any word below to make the cat jump!';
+        document.getElementById('oromo-hint').textContent = '🇪🇹 Jecha tuqiitii bakka adurreen utaaltu ilaali!';
+      } else {
+        renderQuizRound();
+      }
+    });
+
+    document.querySelectorAll('.sb-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.pos;
+        const t = POSITIONS[key];
+        jumpCatTo(key, true);
+        document.getElementById('prompt-title').textContent = `"${t.sentence}"`;
+        document.getElementById('oromo-hint').textContent = t.oromo;
+        speak(t.sentence);
+        addXP(5);
+      });
+    });
+
+    document.getElementById('reset-cam-btn').addEventListener('click', () => {
+      camera.position.set(0, 9.5, 16.5);
+      controls.target.set(0, 1.8, 0);
+      controls.update();
+    });
+
+    document.getElementById('speed-btn').addEventListener('click', () => {
+      isSlow = !isSlow;
+      document.getElementById('speed-btn').textContent = isSlow ? '🐢 Slow' : '🔊 Normal';
+    });
+
+    document.getElementById('listen-q-btn').addEventListener('click', () => {
+      if (isSandbox) {
+        speak(document.getElementById('prompt-title').textContent);
+      } else {
+        speak('Where is the cat?');
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    renderQuizRound();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const t = clock.getElapsedTime();
+
+      if (jumpProgress < 1) {
+        jumpProgress = Math.min(1, jumpProgress + dt * 2.3);
+        cat.position.lerpVectors(jumpStart, jumpEnd, jumpProgress);
+        cat.position.y += Math.sin(jumpProgress * Math.PI) * 3.2;
+      } else {
+        cat.position.y = jumpEnd.y + Math.sin(t * 3) * 0.06;
+      }
+
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#15803d">
+  <title>🚕 Abdi's 3D Taxi Town • Lesson 8 Directions Game (Three.js)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #bae6fd;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-display { font-family: 'Outfit', sans-serif; }
+    .btn-tap { transition: transform 0.1s ease, filter 0.12s ease; }
+    .btn-tap:active { transform: scale(0.94); }
+    #canvas-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+    }
+    .hud-glass {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #d6e2d8;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+    }
+  </style>
+</head>
+<body class="text-stone-900">
+
+  <!-- 3D THREE.JS CANVAS -->
+  <div id="canvas-wrap"></div>
+
+  <!-- TOP BAR -->
+  <header class="fixed top-0 inset-x-0 z-20 p-2 sm:p-3 pointer-events-none">
+    <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Back & Title -->
+      <div class="hud-glass rounded-2xl px-2.5 py-1.5 flex items-center gap-2 pointer-events-auto">
+        <a href="index.html" class="btn-tap px-2.5 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Lesson 8</span>
+        </a>
+        <a href="games_3d.html" class="btn-tap px-2.5 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold flex items-center gap-1">
+          <i class="fa-solid fa-gamepad"></i>
+          <span class="hidden sm:inline">3D Hub</span>
+        </a>
+        <div class="pr-1">
+          <div class="font-display font-extrabold text-xs sm:text-sm text-emerald-950 leading-tight">🚕 3D Taxi Town 🇪🇹</div>
+          <div class="text-[10px] font-bold text-stone-500 leading-tight">Speak &amp; Drive Directions</div>
+        </div>
+      </div>
+
+      <!-- Controls Right -->
+      <div class="hud-glass rounded-2xl px-2.5 py-1.5 flex items-center gap-1.5 pointer-events-auto">
+        <button id="mode-btn" type="button" class="btn-tap px-2.5 py-1.5 rounded-xl bg-amber-100 border border-amber-400 text-amber-950 text-xs font-extrabold">
+          🎯 Mode 1: Guided
+        </button>
+        <button id="cam-btn" type="button" class="btn-tap px-2.5 py-1.5 rounded-xl bg-sky-100 border border-sky-300 text-sky-950 text-xs font-extrabold" title="Switch 3D Camera">
+          🎥 Chase Cam
+        </button>
+        <button id="speed-btn" type="button" class="btn-tap px-2 py-1.5 rounded-xl bg-teal-50 border border-teal-300 text-teal-900 text-xs font-extrabold">
+          🐢 Slow
+        </button>
+        <button id="oromo-btn" type="button" class="btn-tap px-2 py-1.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-extrabold">
+          🇪🇹 Oromo
+        </button>
+        <div class="px-2.5 py-1.5 rounded-xl bg-amber-400 text-stone-950 text-xs font-extrabold">
+          💵 $<span id="fare-score">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASSENGER MISSION BANNER -->
+    <div class="max-w-2xl mx-auto mt-2 pointer-events-auto">
+      <div class="hud-glass rounded-2xl p-2.5 sm:p-3 flex items-center gap-2.5">
+        <div id="mission-icon" class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-emerald-100 border-2 border-emerald-400 flex items-center justify-center text-2xl shrink-0">
+          ☕
+        </div>
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span id="mission-badge" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-700 text-white">Passenger 1 / 8</span>
+            <span id="live-street-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-stone-100 border border-stone-300 text-stone-700">📍 Start • King Road (Facing North ⬆️)</span>
+          </div>
+          <p id="mission-prompt" class="font-display font-extrabold text-sm sm:text-base text-stone-900 leading-snug mt-0.5">
+            "Excuse me, where is the coffee shop?"
+          </p>
+          <p id="mission-oromo" class="hidden text-xs font-bold text-emerald-800 mt-0.5">
+            🇪🇹 Dhiifama, manni bunaa eessa jira?
+          </p>
+          <p id="route-history" class="text-[11px] font-bold text-blue-800 truncate mt-0.5">
+            🗣️ Say as you drive: Tap ⬆️ Go straight to start!
+          </p>
+        </div>
+        <div class="flex flex-col gap-1 shrink-0">
+          <button id="speak-mission-btn" type="button" class="btn-tap px-2.5 py-2 rounded-xl bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1" title="Hear Passenger">
+            <i class="fa-solid fa-volume-high"></i>
+            <span class="hidden sm:inline">Listen</span>
+          </button>
+          <button id="reset-taxi-btn" type="button" class="btn-tap px-2.5 py-1.5 rounded-xl bg-stone-100 border border-stone-300 text-stone-700 text-[11px] font-extrabold" title="Back to Start">
+            ↺ Start
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- BOTTOM DRIVING CONTROLS -->
+  <footer class="fixed bottom-0 inset-x-0 z-20 p-2.5 sm:p-4 pointer-events-none">
+    <div class="max-w-xl mx-auto hud-glass rounded-3xl p-2.5 sm:p-3 pointer-events-auto space-y-2">
+      <!-- Live Left / Right Street Sensor -->
+      <div id="nearby-sensor" class="text-center text-xs font-extrabold px-3 py-1.5 rounded-xl bg-stone-100 border border-stone-200 text-stone-800">
+        🚕 Ready at Start! Tap a direction button &amp; say it out loud!
+      </div>
+
+      <!-- 4 Big Direction Command Buttons -->
+      <div class="grid grid-cols-4 gap-2">
+        <button id="btn-left" type="button" class="btn-tap min-h-[58px] sm:min-h-[64px] rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-display font-extrabold flex flex-col items-center justify-center shadow-md border-b-4 border-blue-800">
+          <span class="text-lg sm:text-xl leading-none">⬅️</span>
+          <span class="text-xs sm:text-sm mt-1">Turn left</span>
+        </button>
+
+        <button id="btn-straight" type="button" class="btn-tap min-h-[58px] sm:min-h-[64px] rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-extrabold flex flex-col items-center justify-center shadow-md border-b-4 border-emerald-800">
+          <span class="text-lg sm:text-xl leading-none">⬆️</span>
+          <span class="text-xs sm:text-sm mt-1">Go straight</span>
+        </button>
+
+        <button id="btn-right" type="button" class="btn-tap min-h-[58px] sm:min-h-[64px] rounded-2xl bg-amber-500 hover:bg-amber-600 text-stone-950 font-display font-extrabold flex flex-col items-center justify-center shadow-md border-b-4 border-amber-700">
+          <span class="text-lg sm:text-xl leading-none">➡️</span>
+          <span class="text-xs sm:text-sm mt-1">Turn right</span>
+        </button>
+
+        <button id="btn-stop" type="button" class="btn-tap min-h-[58px] sm:min-h-[64px] rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-display font-extrabold flex flex-col items-center justify-center shadow-md border-b-4 border-rose-900">
+          <span class="text-lg sm:text-xl leading-none">🛑</span>
+          <span class="text-xs sm:text-sm mt-1">Stop!</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ARRIVAL CELEBRATION MODAL -->
+  <div id="win-modal" class="hidden fixed inset-0 z-50 bg-black/60 p-4 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 border-4 border-emerald-500 shadow-2xl space-y-4 text-center">
+      <div id="win-emoji" class="text-5xl">☕🚕</div>
+      <div class="space-y-1">
+        <span class="text-xs font-extrabold uppercase px-3 py-1 rounded-full bg-emerald-100 text-emerald-900">🎉 Destination Reached! +$100</span>
+        <h2 id="win-title" class="font-display font-extrabold text-2xl text-stone-900">The Coffee Shop!</h2>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-300 text-left space-y-1.5">
+        <p class="text-xs font-extrabold uppercase text-emerald-800">🗣️ Say the Full Clean Answer Twice (2x):</p>
+        <p id="win-clean-speech" class="font-display font-extrabold text-base sm:text-lg text-emerald-950 leading-snug"></p>
+        <p id="win-oromo-speech" class="text-xs font-bold text-stone-600"></p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="win-listen-btn" type="button" class="btn-tap min-h-[48px] rounded-xl bg-teal-700 text-white font-extrabold text-sm flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-volume-high"></i>
+          <span>Listen 🐢</span>
+        </button>
+        <button id="win-next-btn" type="button" class="btn-tap min-h-[48px] rounded-xl bg-emerald-700 text-white font-extrabold text-sm flex items-center justify-center gap-1.5">
+          <span>Next Passenger</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    /* ================= AUDIO & XP ================= */
+    let isSlow = true;
+    let showOromo = false;
+    let fareScore = parseInt(localStorage.getItem('abdi_taxi_fare') || '0', 10);
+    document.getElementById('fare-score').textContent = fareScore;
+
+    function addXP(pts) {
+      const xp = parseInt(localStorage.getItem('abdi_xp') || '0', 10) + pts;
+      localStorage.setItem('abdi_xp', String(xp));
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = isSlow ? 0.78 : 0.95;
+      window.speechSynthesis.speak(u);
+    }
+
+    // Simple WebAudio honk/chime
+    let audioCtx = null;
+    function playTone(freq = 520, dur = 0.12, type = 'triangle') {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    /* ================= TOWN ROAD NETWORK & PLACES =================
+       Grid unit = 14 world units.
+       Valid road tiles (gx, gz):
+       - King Road (Vertical spine): gx = 0, gz in [2, 1, 0, -1, -2]
+       - South Main Street (Horizontal): gz = 1, gx in [-2, -1, 0, 1, 2]
+       - North Avenue (Horizontal): gz = -1, gx in [-2, -1, 0, 1, 2]
+    */
+    const TILE = 14;
+    const ROAD_TILES = new Set([
+      '0,2', '0,1', '0,0', '0,-1', '0,-2',
+      '-2,1', '-1,1', '1,1', '2,1',
+      '-2,-1', '-1,-1', '1,-1', '2,-1'
+    ]);
+
+    // 8 Town Places placed cleanly beside the horizontal streets so Left/Right & Next To are 100% clear!
+    const PLACES = [
+      {
+        id: 'coffee_shop',
+        name: 'the coffee shop',
+        title: 'The Coffee Shop ☕',
+        emoji: '☕',
+        signText: '☕ COFFEE SHOP',
+        color: 0xfef3c7,
+        roofColor: 0x92400e,
+        gx: -2, gz: -2,        // Building sits North of (-2, -1)
+        stopTile: '-2,-1',     // Stop right in front of it!
+        neighbor: 'the park',
+        q: 'Excuse me, where is the coffee shop?',
+        oromoQ: '🇪🇹 Dhiifama, manni bunaa eessa jira?',
+        cleanDirections: 'Go straight. Turn left. Go straight. Stop! The coffee shop is on the right, next to the park.',
+        mysteryAudio: 'Go straight three times to North Avenue. Turn left. Go straight to the end. Stop!',
+        oromoAns: '🇪🇹 Qajeelaa deemi. Gara bitaatti gori. Manni bunaa paarkii bira jira!'
+      },
+      {
+        id: 'park',
+        name: 'the park',
+        title: 'The Park 🌳',
+        emoji: '🌳',
+        signText: '🌳 THE PARK',
+        color: 0x86efac,
+        roofColor: 0x15803d,
+        gx: -1, gz: -2,
+        stopTile: '-1,-1',
+        neighbor: 'the coffee shop',
+        q: 'Excuse me, where is the park?',
+        oromoQ: '🇪🇹 Dhiifama, paarkiin eessa jira?',
+        cleanDirections: 'Go straight. Turn left on North Avenue. Stop! The park is on the right, next to the coffee shop.',
+        mysteryAudio: 'Drive straight to North Avenue. Turn left. Go one block and stop!',
+        oromoAns: '🇪🇹 Qajeelaa deemi. Gara bitaatti gori. Paarkiin mana bunaa bira jira!'
+      },
+      {
+        id: 'bank',
+        name: 'the bank',
+        title: 'The Bank 🏦',
+        emoji: '🏦',
+        signText: '🏦 THE BANK',
+        color: 0xfef08a,
+        roofColor: 0xa16207,
+        gx: 1, gz: -2,
+        stopTile: '1,-1',
+        neighbor: 'the hospital',
+        q: 'Excuse me, where is the bank?',
+        oromoQ: '🇪🇹 Dhiifama, baankiin eessa jira?',
+        cleanDirections: 'Go straight. Turn right on North Avenue. Stop! The bank is on the left, next to the hospital.',
+        mysteryAudio: 'Drive straight to North Avenue. Turn right. Go one block and stop!',
+        oromoAns: '🇪🇹 Qajeelaa deemi. Gara mirgaatti gori. Baankiin hospitaala bira jira!'
+      },
+      {
+        id: 'hospital',
+        name: 'the hospital',
+        title: 'The Hospital 🏥',
+        emoji: '🏥',
+        signText: '🏥 HOSPITAL',
+        color: 0xe0f2fe,
+        roofColor: 0x0284c7,
+        gx: 2, gz: -2,
+        stopTile: '2,-1',
+        neighbor: 'the bank',
+        q: 'Excuse me, where is the hospital?',
+        oromoQ: '🇪🇹 Dhiifama, hospitaalli eessa jira?',
+        cleanDirections: 'Go straight. Turn right. Go straight. Stop! The hospital is on the left, next to the bank.',
+        mysteryAudio: 'Drive straight to North Avenue. Turn right. Go all the way to the end and stop!',
+        oromoAns: '🇪🇹 Qajeelaa deemi. Gara mirgaatti gori. Hospitaalli baankii bira jira!'
+      },
+      {
+        id: 'market',
+        name: 'the market',
+        title: 'The Market 🧺',
+        emoji: '🧺',
+        signText: '🧺 THE MARKET',
+        color: 0xffedd5,
+        roofColor: 0xea580c,
+        gx: -2, gz: 2,
+        stopTile: '-2,1',
+        neighbor: 'the gym',
+        q: 'Excuse me, where is the market?',
+        oromoQ: '🇪🇹 Dhiifama, gabaan eessa jira?',
+        cleanDirections: 'Go straight. Turn left on Main Street. Go straight. Stop! The market is on the left, next to the gym.',
+        mysteryAudio: 'Go straight one block to Main Street. Turn left. Go to the end and stop!',
+        oromoAns: '🇪🇹 Qajeelaa deemi. Gara bitaatti gori. Gabaan jiimii bira jira!'
+      },
+      {
+        id: 'gym',
+        name: 'the gym',
+        title: 'The Gym 💪',
+        emoji: '💪',
+        signText: '💪 THE GYM',
+        color: 0xede9fe,
+        roofColor: 0x7c3aed,
+        gx: -1, gz: 2,
+        stopTile: '-1,1',
+        neighbor: 'the market',
+        q: 'Excuse me, where is the gym?',
+        oromoQ: '🇪🇹 Dhiifama, jiimiin eessa jira?',
+        cleanDirections: 'Go straight. Turn left on Main Street. Stop! The gym is on the left, next to the market.',
+        mysteryAudio: 'Go straight one block to Main Street. Turn left. Go one step and stop!',
+        oromoAns: '🇪🇹 Qajeelaa deemi. Gara bitaatti gori. Jiimiin gabaa bira jira!'
+      },
+      {
+        id: 'restaurant',
+        name: 'the restaurant',
+        title: 'The Restaurant 🍽️',
+        emoji: '🍽️',
+        signText: '🍽️ RESTAURANT',
+        color: 0xffe4e6,
+        roofColor: 0xe11d48,
+        gx: 1, gz: 2,
+        stopTile: '1,1',
+        neighbor: 'the cinema',
+        q: 'Excuse me, where is the restaurant?',
+        oromoQ: '🇪🇹 Dhiifama, manni nyaataa eessa jira?',
+        cleanDirections: 'Go straight. Turn right on Main Street. Stop! The restaurant is on the right, next to the cinema.',
+        mysteryAudio: 'Go straight one block to Main Street. Turn right. Go one step and stop!',
+        oromoAns: '🇪🇹 Qajeelaa deemi. Gara mirgaatti gori. Manni nyaataa siinimaa bira jira!'
+      },
+      {
+        id: 'cinema',
+        name: 'the cinema',
+        title: 'The Cinema 🎬',
+        emoji: '🎬',
+        signText: '🎬 THE CINEMA',
+        color: 0xe0e7ff,
+        roofColor: 0x4338ca,
+        gx: 2, gz: 2,
+        stopTile: '2,1',
+        neighbor: 'the restaurant',
+        q: 'Excuse me, where is the cinema?',
+        oromoQ: '🇪🇹 Dhiifama, siinimaan eessa jira?',
+        cleanDirections: 'Go straight. Turn right on Main Street. Go straight. Stop! The cinema is on the right, next to the restaurant.',
+        mysteryAudio: 'Go straight one block to Main Street. Turn right. Go to the end and stop!',
+        oromoAns: '🇪🇹 Qajeelaa deemi. Gara mirgaatti gori. Siinimaan mana nyaataa bira jira!'
+      }
+    ];
+
+    /* ================= THREE.JS SCENE SETUP ================= */
+    const wrap = document.getElementById('canvas-wrap');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xbae6fd);
+    scene.fog = new THREE.Fog(0xbae6fd, 75, 165);
+
+    const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.5, 250);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    wrap.appendChild(renderer.domElement);
+
+    // Warm Daylight Lighting
+    const hemi = new THREE.HemisphereLight(0xffffff, 0x86efac, 0.95);
+    scene.add(hemi);
+    const sun = new THREE.DirectionalLight(0xfffbeb, 1.15);
+    sun.position.set(28, 48, 32);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.camera.left = -55;
+    sun.shadow.camera.right = 55;
+    sun.shadow.camera.top = 55;
+    sun.shadow.camera.bottom = -55;
+    scene.add(sun);
+
+    // Grass Ground
+    const ground = new THREE.Mesh(
+      new THREE.PlaneGeometry(220, 220),
+      new THREE.MeshLambertMaterial({ color: 0x86efac })
+    );
+    ground.rotation.x = -Math.PI / 2;
+    ground.receiveShadow = true;
+    scene.add(ground);
+
+    // Helper: Crisp Canvas Billboard Sprite
+    function makeTextSprite(text, bgHex = '#1e293b', borderHex = '#fde047', textHex = '#ffffff', widthWorld = 10.5) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 512;
+      canvas.height = 144;
+      const ctx = canvas.getContext('2d');
+
+      ctx.fillStyle = bgHex;
+      ctx.strokeStyle = borderHex;
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.roundRect(10, 10, 492, 124, 34);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = textHex;
+      ctx.font = '900 44px "Outfit", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 256, 74);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      const mat = new THREE.SpriteMaterial({ map: tex, transparent: true });
+      const sprite = new THREE.Sprite(mat);
+      sprite.scale.set(widthWorld, widthWorld * (144 / 512), 1);
+      return sprite;
+    }
+
+    // Build Roads
+    const roadMat = new THREE.MeshLambertMaterial({ color: 0x334155 });
+    const curbMat = new THREE.MeshLambertMaterial({ color: 0xe2e8f0 });
+    const dashMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+
+    ROAD_TILES.forEach(key => {
+      const [gx, gz] = key.split(',').map(Number);
+      const wx = gx * TILE;
+      const wz = gz * TILE;
+
+      const curb = new THREE.Mesh(new THREE.BoxGeometry(TILE + 1.2, 0.16, TILE + 1.2), curbMat);
+      curb.position.set(wx, 0.08, wz);
+      curb.receiveShadow = true;
+      scene.add(curb);
+
+      const road = new THREE.Mesh(new THREE.BoxGeometry(TILE, 0.22, TILE), roadMat);
+      road.position.set(wx, 0.12, wz);
+      road.receiveShadow = true;
+      scene.add(road);
+
+      // Center dashes
+      const dash = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.25, 3.2), dashMat);
+      dash.position.set(wx, 0.14, wz);
+      if (gz === 1 || gz === -1) {
+        if (gx !== 0) dash.rotation.y = Math.PI / 2;
+      }
+      scene.add(dash);
+    });
+
+    // Street Name Ground Banners
+    const startSign = makeTextSprite('⬆️ START • KING ROAD', '#15803d', '#ffffff', '#ffffff', 9.5);
+    startSign.position.set(0, 3.2, 2 * TILE + 5.2);
+    scene.add(startSign);
+
+    const mainStSign = makeTextSprite('🛣️ MAIN STREET', '#1e3a8a', '#93c5fd', '#ffffff', 7.5);
+    mainStSign.position.set(0, 5.8, 1 * TILE);
+    scene.add(mainStSign);
+
+    const northAveSign = makeTextSprite('🛣️ NORTH AVENUE', '#0f766e', '#5eead4', '#ffffff', 8);
+    northAveSign.position.set(0, 5.8, -1 * TILE);
+    scene.add(northAveSign);
+
+    // Build 8 Town Places
+    function createTree(x, z, scale = 1) {
+      const g = new THREE.Group();
+      const trunk = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.35 * scale, 0.5 * scale, 2.2 * scale, 8),
+        new THREE.MeshLambertMaterial({ color: 0x78350f })
+      );
+      trunk.position.y = 1.1 * scale;
+      const leaves = new THREE.Mesh(
+        new THREE.DodecahedronGeometry(1.9 * scale),
+        new THREE.MeshLambertMaterial({ color: 0x16a34a })
+      );
+      leaves.position.y = 3.1 * scale;
+      leaves.castShadow = true;
+      g.add(trunk, leaves);
+      g.position.set(x, 0, z);
+      scene.add(g);
+    }
+
+    PLACES.forEach(p => {
+      const wx = p.gx * TILE;
+      const wz = p.gz * TILE;
+      const group = new THREE.Group();
+      group.position.set(wx, 0, wz);
+
+      if (p.id === 'park') {
+        // Lush 3D Park Plaza with Fountain & Trees
+        const pad = new THREE.Mesh(
+          new THREE.BoxGeometry(11, 0.3, 10),
+          new THREE.MeshLambertMaterial({ color: 0x4ade80 })
+        );
+        pad.position.y = 0.15;
+        group.add(pad);
+
+        const fountain = new THREE.Mesh(
+          new THREE.CylinderGeometry(2.1, 2.4, 1.0, 16),
+          new THREE.MeshLambertMaterial({ color: 0x38bdf8 })
+        );
+        fountain.position.y = 0.65;
+        group.add(fountain);
+
+        [[-3.5, -2.5], [3.5, -2.5], [-3.5, 2.5], [3.5, 2.5]].forEach(([tx, tz]) => {
+          createTree(wx + tx, wz + tz, 1.05);
+        });
+      } else {
+        // Stylized 3D Building
+        const body = new THREE.Mesh(
+          new THREE.BoxGeometry(10.2, 6.8, 9.2),
+          new THREE.MeshLambertMaterial({ color: p.color })
+        );
+        body.position.y = 3.4;
+        body.castShadow = true;
+        body.receiveShadow = true;
+        group.add(body);
+
+        const roof = new THREE.Mesh(
+          new THREE.BoxGeometry(11.0, 1.1, 10.0),
+          new THREE.MeshLambertMaterial({ color: p.roofColor })
+        );
+        roof.position.y = 7.25;
+        roof.castShadow = true;
+        group.add(roof);
+
+        // Door facing the street (North buildings face South +Z; South buildings face North -Z)
+        const doorZ = p.gz < 0 ? 4.65 : -4.65;
+        const door = new THREE.Mesh(
+          new THREE.BoxGeometry(2.2, 3.2, 0.2),
+          new THREE.MeshLambertMaterial({ color: p.roofColor })
+        );
+        door.position.set(0, 1.6, doorZ);
+        group.add(door);
+
+        // Windows
+        [-2.8, 2.8].forEach(winX => {
+          const win = new THREE.Mesh(
+            new THREE.BoxGeometry(2.1, 1.9, 0.22),
+            new THREE.MeshBasicMaterial({ color: 0xbae6fd })
+          );
+          win.position.set(winX, 4.4, doorZ);
+          group.add(win);
+        });
+      }
+
+      // Big Floating Sign Above Every Place
+      const sign = makeTextSprite(p.signText, '#0f172a', '#fde047', '#fef08a', 11.2);
+      sign.position.set(0, 9.8, 0);
+      group.add(sign);
+
+      scene.add(group);
+    });
+
+    // Decorative background trees
+    [[-38, -28], [38, -28], [-38, 0], [38, 0], [-38, 28], [38, 28], [-16, 0], [16, 0]].forEach(([x, z]) => {
+      createTree(x, z, 1.15);
+    });
+
+    /* ================= TARGET DROP-OFF BEACON ================= */
+    const beaconGroup = new THREE.Group();
+    const beaconRing = new THREE.Mesh(
+      new THREE.RingGeometry(2.6, 3.6, 32),
+      new THREE.MeshBasicMaterial({ color: 0x22c55e, side: THREE.DoubleSide, transparent: true, opacity: 0.9 })
+    );
+    beaconRing.rotation.x = -Math.PI / 2;
+    beaconRing.position.y = 0.28;
+
+    const beaconBeam = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.2, 2.2, 14, 20, 1, true),
+      new THREE.MeshBasicMaterial({ color: 0x4ade80, transparent: true, opacity: 0.24, side: THREE.DoubleSide })
+    );
+    beaconBeam.position.y = 7;
+
+    const beaconLabel = makeTextSprite('🛑 STOP HERE!', '#15803d', '#bbf7d0', '#ffffff', 7.5);
+    beaconLabel.position.y = 5.4;
+    beaconGroup.add(beaconRing, beaconBeam, beaconLabel);
+    scene.add(beaconGroup);
+
+    /* ================= ABDI'S 3D YELLOW & ETHIOPIAN-STRIPED TAXI ================= */
+    const taxi = new THREE.Group();
+
+    const chassis = new THREE.Mesh(
+      new THREE.BoxGeometry(3.2, 1.2, 5.4),
+      new THREE.MeshLambertMaterial({ color: 0xfacc15 })
+    );
+    chassis.position.y = 0.95;
+    chassis.castShadow = true;
+    taxi.add(chassis);
+
+    // Ethiopian Green-Yellow-Red side stripe
+    const greenStripe = new THREE.Mesh(
+      new THREE.BoxGeometry(3.26, 0.22, 5.2),
+      new THREE.MeshBasicMaterial({ color: 0x16a34a })
+    );
+    greenStripe.position.y = 1.1;
+    taxi.add(greenStripe);
+
+    const redStripe = new THREE.Mesh(
+      new THREE.BoxGeometry(3.26, 0.18, 5.2),
+      new THREE.MeshBasicMaterial({ color: 0xdc2626 })
+    );
+    redStripe.position.y = 0.72;
+    taxi.add(redStripe);
+
+    const cabin = new THREE.Mesh(
+      new THREE.BoxGeometry(2.7, 1.15, 2.9),
+      new THREE.MeshLambertMaterial({ color: 0xfffbeb })
+    );
+    cabin.position.set(0, 2.05, 0.2);
+    cabin.castShadow = true;
+    taxi.add(cabin);
+
+    const taxiTopSign = new THREE.Mesh(
+      new THREE.BoxGeometry(1.3, 0.42, 0.6),
+      new THREE.MeshBasicMaterial({ color: 0x15803d })
+    );
+    taxiTopSign.position.set(0, 2.82, 0.1);
+    taxi.add(taxiTopSign);
+
+    // Headlights (-Z is front of taxi!)
+    [-1.05, 1.05].forEach(hx => {
+      const hl = new THREE.Mesh(
+        new THREE.SphereGeometry(0.28, 12, 12),
+        new THREE.MeshBasicMaterial({ color: 0xfef08a })
+      );
+      hl.position.set(hx, 1.0, -2.72);
+      taxi.add(hl);
+    });
+
+    // Wheels
+    const wheelGeo = new THREE.CylinderGeometry(0.55, 0.55, 0.45, 16);
+    wheelGeo.rotateZ(Math.PI / 2);
+    const wheelMat = new THREE.MeshLambertMaterial({ color: 0x0f172a });
+    [[-1.65, -1.65], [1.65, -1.65], [-1.65, 1.65], [1.65, 1.65]].forEach(([wx, wz]) => {
+      const w = new THREE.Mesh(wheelGeo, wheelMat);
+      w.position.set(wx, 0.55, wz);
+      taxi.add(w);
+    });
+
+    scene.add(taxi);
+
+    /* ================= TAXI STATE & DIRECTIONS ENGINE =================
+       dirIndex: 0 = North (0, -1), 1 = East (+1, 0), 2 = South (0, +1), 3 = West (-1, 0)
+    */
+    const DIR_VECTORS = [
+      { dx: 0, dz: -1, yaw: 0, label: 'North ⬆️' },
+      { dx: 1, dz: 0, yaw: -Math.PI / 2, label: 'East ➡️' },
+      { dx: 0, dz: 1, yaw: Math.PI, label: 'South ⬇️' },
+      { dx: -1, dz: 0, yaw: Math.PI / 2, label: 'West ⬅️' }
+    ];
+
+    let gx = 0;
+    let gz = 2;
+    let dirIdx = 0;
+    let targetYaw = 0;
+    let currentYaw = 0;
+    let targetPos = new THREE.Vector3(0, 0, 2 * TILE);
+
+    let gameMode = 0; // 0 = Guided, 1 = Mystery Audio, 2 = Free Sandbox
+    let cameraMode = 0; // 0 = 3D Chase Cam (Behind Taxi!), 1 = 3D Bird Cam
+    let missionIdx = 0;
+    let spokenSteps = [];
+
+    function currentMission() {
+      return PLACES[missionIdx % PLACES.length];
+    }
+
+    function resetTaxiPosition() {
+      gx = 0;
+      gz = 2;
+      dirIdx = 0;
+      targetYaw = 0;
+      currentYaw = 0;
+      targetPos.set(gx * TILE, 0, gz * TILE);
+      taxi.position.copy(targetPos);
+      taxi.rotation.y = 0;
+      spokenSteps = [];
+      updateSensorHUD();
+      document.getElementById('route-history').textContent = '🗣️ Say as you drive: Tap ⬆️ Go straight to start!';
+    }
+
+    function updateMissionUI() {
+      const m = currentMission();
+      const iconEl = document.getElementById('mission-icon');
+      const badgeEl = document.getElementById('mission-badge');
+      const promptEl = document.getElementById('mission-prompt');
+      const oromoEl = document.getElementById('mission-oromo');
+
+      if (gameMode === 0) {
+        iconEl.textContent = m.emoji;
+        badgeEl.textContent = `🎯 Passenger ${(missionIdx % PLACES.length) + 1} / ${PLACES.length}`;
+        promptEl.textContent = `"${m.q}"`;
+        oromoEl.textContent = m.oromoQ;
+        const [bx, bz] = m.stopTile.split(',').map(Number);
+        beaconGroup.position.set(bx * TILE, 0, bz * TILE);
+        beaconGroup.visible = true;
+      } else if (gameMode === 1) {
+        iconEl.textContent = '🎧';
+        badgeEl.textContent = `👂 Mystery Audio ${(missionIdx % PLACES.length) + 1} / ${PLACES.length}`;
+        promptEl.textContent = `Listen & Follow: "${m.mysteryAudio}"`;
+        oromoEl.textContent = `🇪🇹 Dhaggeeffadhuu konkolaachisi!`;
+        beaconGroup.visible = false;
+      } else {
+        iconEl.textContent = '🚕';
+        badgeEl.textContent = '🎮 Free Drive Sandbox';
+        promptEl.textContent = 'Drive anywhere! Ask Abdi: "Where am I? Is it on the left or right?"';
+        oromoEl.textContent = '🇪🇹 Bakka feete konkolaachisi!';
+        beaconGroup.visible = false;
+      }
+
+      oromoEl.classList.toggle('hidden', !showOromo);
+      resetTaxiPosition();
+    }
+
+    // Compute what place is currently on the Taxi's LEFT or RIGHT!
+    function getSidePlaces() {
+      const leftVec = DIR_VECTORS[(dirIdx + 3) % 4];
+      const rightVec = DIR_VECTORS[(dirIdx + 1) % 4];
+      const leftKey = `${gx + leftVec.dx},${gz + leftVec.dz}`;
+      const rightKey = `${gx + rightVec.dx},${gz + rightVec.dz}`;
+
+      const onLeft = PLACES.find(p => `${p.gx},${p.gz}` === leftKey);
+      const onRight = PLACES.find(p => `${p.gx},${p.gz}` === rightKey);
+      return { onLeft, onRight };
+    }
+
+    function getStreetName() {
+      if (gz === 1 && gx !== 0) return 'Main Street';
+      if (gz === -1 && gx !== 0) return 'North Avenue';
+      if (gx === 0 && gz === 1) return 'Main St Crossing';
+      if (gx === 0 && gz === -1) return 'North Ave Crossing';
+      return 'King Road';
+    }
+
+    function updateSensorHUD() {
+      document.getElementById('live-street-badge').textContent = `📍 ${getStreetName()} (${DIR_VECTORS[dirIdx].label})`;
+      const { onLeft, onRight } = getSidePlaces();
+      const sensor = document.getElementById('nearby-sensor');
+
+      if (onLeft && onRight) {
+        sensor.innerHTML = `👈 Left: <strong>${onLeft.title}</strong> &nbsp;|&nbsp; 👉 Right: <strong>${onRight.title}</strong>`;
+      } else if (onLeft) {
+        sensor.innerHTML = `👈 <strong>${onLeft.title}</strong> is <u>on the left</u> (next to ${onLeft.neighbor})! Tap 🛑 <strong>Stop!</strong>`;
+      } else if (onRight) {
+        sensor.innerHTML = `👉 <strong>${onRight.title}</strong> is <u>on the right</u> (next to ${onRight.neighbor})! Tap 🛑 <strong>Stop!</strong>`;
+      } else {
+        const aheadVec = DIR_VECTORS[dirIdx];
+        const canAhead = ROAD_TILES.has(`${gx + aheadVec.dx},${gz + aheadVec.dz}`);
+        sensor.textContent = canAhead
+          ? '🛣️ Clear road ahead — tap ⬆️ Go straight, ⬅️ Turn left, or ➡️ Turn right!'
+          : '⚠️ End of street ahead — tap ⬅️ Turn left or ➡️ Turn right!';
+      }
+    }
+
+    function recordStep(stepWord) {
+      spokenSteps.push(stepWord);
+      const recent = spokenSteps.slice(-5).join(' ➔ ');
+      document.getElementById('route-history').textContent = `🗣️ Your Route: ${recent}`;
+    }
+
+    function moveStraight() {
+      const vec = DIR_VECTORS[dirIdx];
+      const nx = gx + vec.dx;
+      const nz = gz + vec.dz;
+      if (!ROAD_TILES.has(`${nx},${nz}`)) {
+        playTone(200, 0.2, 'sawtooth');
+        speak('End of the road! Turn left or turn right.');
+        document.getElementById('nearby-sensor').innerHTML = '🚧 <strong>End of the road!</strong> Tap ⬅️ <strong>Turn left</strong> or ➡️ <strong>Turn right</strong>.';
+        return;
+      }
+      gx = nx;
+      gz = nz;
+      targetPos.set(gx * TILE, 0, gz * TILE);
+      playTone(540, 0.1);
+      speak('Go straight.');
+      recordStep('Go straight');
+      updateSensorHUD();
+      addXP(2);
+    }
+
+    function turnLeft() {
+      dirIdx = (dirIdx + 3) % 4;
+      targetYaw += Math.PI / 2;
+      playTone(620, 0.1);
+      speak('Turn left.');
+      recordStep('Turn left');
+      updateSensorHUD();
+      addXP(2);
+    }
+
+    function turnRight() {
+      dirIdx = (dirIdx + 1) % 4;
+      targetYaw -= Math.PI / 2;
+      playTone(660, 0.1);
+      speak('Turn right.');
+      recordStep('Turn right');
+      updateSensorHUD();
+      addXP(2);
+    }
+
+    function pressStop() {
+      const key = `${gx},${gz}`;
+      const { onLeft, onRight } = getSidePlaces();
+      const m = currentMission();
+
+      if (gameMode === 2) {
+        // Free Sandbox Stop: Read out whatever is beside the taxi!
+        const found = onLeft || onRight;
+        if (found) {
+          const sidePhrase = onLeft ? 'on the left' : 'on the right';
+          const msg = `Stop! ${found.title.replace(/ [^\w]+$/, '')} is ${sidePhrase}. It is next to ${found.neighbor}.`;
+          speak(msg);
+          document.getElementById('nearby-sensor').innerHTML = `✅ <strong>"${msg}"</strong>`;
+        } else {
+          speak('Stop!');
+        }
+        return;
+      }
+
+      if (key === m.stopTile) {
+        // WIN!
+        playTone(784, 0.15);
+        setTimeout(() => playTone(1046, 0.25), 130);
+        if (typeof confetti === 'function') {
+          confetti({ particleCount: 65, spread: 70, origin: { y: 0.65 } });
+        }
+        fareScore += 100;
+        localStorage.setItem('abdi_taxi_fare', String(fareScore));
+        document.getElementById('fare-score').textContent = fareScore;
+        addXP(25);
+
+        const sideText = onLeft && onLeft.id === m.id
+          ? 'on the left'
+          : (onRight && onRight.id === m.id ? 'on the right' : 'right here');
+
+        const cleanSpeech = `Go straight and turn! Stop. ${m.title.replace(/ [^\w]+$/, '')} is ${sideText}. It is next to ${m.neighbor}.`;
+        document.getElementById('win-emoji').textContent = `${m.emoji}🚕`;
+        document.getElementById('win-title').textContent = m.title;
+        document.getElementById('win-clean-speech').textContent = `"${m.cleanDirections}"`;
+        document.getElementById('win-oromo-speech').textContent = m.oromoAns;
+        document.getElementById('win-modal').classList.remove('hidden');
+        speak(`Great job Abdi! ${m.cleanDirections}`);
+      } else {
+        playTone(260, 0.2, 'sawtooth');
+        const nearby = onLeft || onRight;
+        if (nearby) {
+          speak(`Stop! That is ${nearby.name}. Keep going to ${m.name}!`);
+          document.getElementById('nearby-sensor').innerHTML = `🧐 That is <strong>${nearby.title}</strong>! Keep driving to <strong>${m.title}</strong>.`;
+        } else {
+          speak(`Keep driving to ${m.name}!`);
+          document.getElementById('nearby-sensor').innerHTML = `🚕 Not there yet! Drive to <strong>${m.title}</strong>.`;
+        }
+      }
+    }
+
+    /* ================= BUTTON & KEYBOARD EVENTS ================= */
+    document.getElementById('btn-straight').addEventListener('click', moveStraight);
+    document.getElementById('btn-left').addEventListener('click', turnLeft);
+    document.getElementById('btn-right').addEventListener('click', turnRight);
+    document.getElementById('btn-stop').addEventListener('click', pressStop);
+    document.getElementById('reset-taxi-btn').addEventListener('click', resetTaxiPosition);
+
+    document.getElementById('speak-mission-btn').addEventListener('click', () => {
+      const m = currentMission();
+      speak(gameMode === 1 ? m.mysteryAudio : m.q);
+    });
+
+    document.getElementById('mode-btn').addEventListener('click', () => {
+      gameMode = (gameMode + 1) % 3;
+      const labels = ['🎯 Mode 1: Guided', '👂 Mode 2: Mystery', '🎮 Mode 3: Sandbox'];
+      document.getElementById('mode-btn').textContent = labels[gameMode];
+      updateMissionUI();
+      const m = currentMission();
+      if (gameMode === 0) speak(m.q);
+      if (gameMode === 1) speak(m.mysteryAudio);
+    });
+
+    document.getElementById('cam-btn').addEventListener('click', () => {
+      cameraMode = (cameraMode + 1) % 2;
+      document.getElementById('cam-btn').textContent = cameraMode === 0 ? '🎥 Chase Cam' : '🗺️ Bird Cam';
+    });
+
+    document.getElementById('speed-btn').addEventListener('click', () => {
+      isSlow = !isSlow;
+      document.getElementById('speed-btn').textContent = isSlow ? '🐢 Slow' : '🔊 Normal';
+      speak(isSlow ? 'Slow voice' : 'Normal voice');
+    });
+
+    document.getElementById('oromo-btn').addEventListener('click', () => {
+      showOromo = !showOromo;
+      document.getElementById('mission-oromo').classList.toggle('hidden', !showOromo);
+    });
+
+    document.getElementById('win-listen-btn').addEventListener('click', () => {
+      speak(currentMission().cleanDirections);
+    });
+
+    document.getElementById('win-next-btn').addEventListener('click', () => {
+      document.getElementById('win-modal').classList.add('hidden');
+      missionIdx = (missionIdx + 1) % PLACES.length;
+      updateMissionUI();
+      const m = currentMission();
+      speak(gameMode === 1 ? m.mysteryAudio : m.q);
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (!document.getElementById('win-modal').classList.contains('hidden')) return;
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') moveStraight();
+      else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') turnLeft();
+      else if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') turnRight();
+      else if (e.key === ' ' || e.key === 'Enter' || e.key === 's' || e.key === 'S') pressStop();
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    /* ================= ANIMATION LOOP ================= */
+    const clock = new THREE.Clock();
+    const desiredCamPos = new THREE.Vector3();
+    const desiredLookAt = new THREE.Vector3();
+    const currentLookAt = new THREE.Vector3(0, 2, 10);
+
+    updateMissionUI();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+      const elapsed = clock.getElapsedTime();
+
+      // Smoothly interpolate taxi position & rotation
+      taxi.position.lerp(targetPos, 1 - Math.pow(0.0015, dt));
+      currentYaw += (targetYaw - currentYaw) * (1 - Math.pow(0.001, dt));
+      taxi.rotation.y = currentYaw;
+
+      // Pulse beacon
+      if (beaconGroup.visible) {
+        const s = 1 + Math.sin(elapsed * 4) * 0.12;
+        beaconRing.scale.set(s, s, 1);
+      }
+
+      // Camera Follow
+      if (cameraMode === 0) {
+        // 3D Chase Cam Behind Taxi — Left is ALWAYS Left, Right is ALWAYS Right!
+        const backOffset = new THREE.Vector3(0, 10.5, 14.5).applyAxisAngle(new THREE.Vector3(0, 1, 0), currentYaw);
+        desiredCamPos.copy(taxi.position).add(backOffset);
+        const aheadOffset = new THREE.Vector3(0, 2.2, -9).applyAxisAngle(new THREE.Vector3(0, 1, 0), currentYaw);
+        desiredLookAt.copy(taxi.position).add(aheadOffset);
+      } else {
+        // High Bird's-Eye Overview Cam
+        desiredCamPos.set(0, 62, 34);
+        desiredLookAt.set(0, 0, 2);
+      }
+
+      camera.position.lerp(desiredCamPos, 1 - Math.pow(0.004, dt));
+      currentLookAt.lerp(desiredLookAt, 1 - Math.pow(0.004, dt));
+      camera.lookAt(currentLookAt);
+
+      renderer.render(scene, camera);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
