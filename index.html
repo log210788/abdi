@@ -541,41 +541,783 @@
       studentName: "Abdi",
       lessonNumber: "Latest Lesson",
       lessonDate: "December 8, 2026",
-      lessonSubtitle: "Krisp AI Synced Transcript • 1 Turns • 1 Key Vocabulary Items",
+      lessonSubtitle: "Krisp AI Synced Transcript • 85 Turns • 5 Key Vocabulary Items",
       l1FlagAndLabel: "🌍 Context Note:",
       heroHeadingHtml: `Welcome, Abdi — Your <span class="text-autumn-700 italic font-semibold">Peaceful Sanctuary</span> for English Reflection`,
-      heroIntroText: "Here is your tidy transcript from December 8, 2026 with exact timestamps and 1 flagged B2–C2 vocabulary items ready for review.",
-      defaultSpotlightKey: "perspective"
+      heroIntroText: "Here is your tidy transcript from December 8, 2026 with exact timestamps and 5 flagged B2–C2 vocabulary items ready for review.",
+      defaultSpotlightKey: "actually"
     };
 
     const VOCAB_DB = {
-    "perspective":  {
-                        "word":  "perspective",
-                        "ipa":  "/pəˈspek.tɪv/",
-                        "pos":  "noun",
-                        "level":  "B2",
-                        "cat":  "abstract",
-                        "def":  "A particular way of viewing or thinking about a situation.",
-                        "quote":  "Lesson excerpt",
-                        "es":  "perspective",
-                        "turnId":  "turn-1",
-                        "time":  "00:00"
-                    }
+    "actually":  {
+                     "word":  "actually",
+                     "ipa":  "/ˈæk.tʃu.ə.li/",
+                     "pos":  "adverb",
+                     "level":  "B2",
+                     "cat":  "abstract",
+                     "def":  "In fact or really—often used to clarify or gently correct.",
+                     "quote":  "Abdi (03:02): \"White. No, no, I actually don\u0027t think so. I actually think markets can exist within the context of socialism. I don\u0027t even think markets are...\"",
+                     "es":  "actually",
+                     "turnId":  "turn-34",
+                     "time":  "03:02"
+                 },
+    "understand":  {
+                       "word":  "understand",
+                       "ipa":  "/ˌʌn.dəˈstænd/",
+                       "pos":  "verb",
+                       "level":  "B2",
+                       "cat":  "abstract",
+                       "def":  "To grasp the meaning, reason, or feeling of something.",
+                       "quote":  "Aidan (02:45): \"Is it socialist? The economic system is partly based on market reforms, but it\u0027s amazing that communists really, really understand spectrums...\"",
+                       "es":  "understand",
+                       "turnId":  "turn-31",
+                       "time":  "02:45"
+                   },
+    "clarify":  {
+                    "word":  "clarify",
+                    "ipa":  "/ˈklær.ɪ.faɪ/",
+                    "pos":  "verb",
+                    "level":  "B2",
+                    "cat":  "abstract",
+                    "def":  "To make an idea or statement clearer and easier to understand.",
+                    "quote":  "Speaker 4 (04:41): \"I just wanted to clarify some things, because we\u0027re talking about what the economies are, and I think people are choosing black or white, bu...\"",
+                    "es":  "clarify",
+                    "turnId":  "turn-49",
+                    "time":  "04:41"
+                },
+    "make-sense":  {
+                       "word":  "make sense",
+                       "ipa":  "/meɪk sens/",
+                       "pos":  "idiom",
+                       "level":  "B2",
+                       "cat":  "idioms",
+                       "def":  "To be logical, clear, and easy to understand.",
+                       "quote":  "Aidan (06:52): \"Productivity. But if it doesn\u0027t make sense for the employer to employ them because financially it doesn\u0027t make sense, in that case, why woul...\"",
+                       "es":  "make sense",
+                       "turnId":  "turn-84",
+                       "time":  "06:52"
+                   },
+    "catch-up":  {
+                     "word":  "catch up",
+                     "ipa":  "/kætʃ ʌp/",
+                     "pos":  "phrasal verb",
+                     "level":  "B2",
+                     "cat":  "idioms",
+                     "def":  "To talk with someone to learn the latest news, or finish overdue work.",
+                     "quote":  "Aidan (03:48): \"People there. The average life expectancy in India in 1947 at the time of partition was like 32, if I remember correctly. Now it\u0027s in its 70...\"",
+                     "es":  "catch up",
+                     "turnId":  "turn-35",
+                     "time":  "03:48"
+                 }
 };
-    const TRANSCRIPT_TURNS = {
-    "id":  "turn-1",
-    "chapterId":  "chap-4",
-    "chapterTitle":  "Chapter IV • Wrap-Up \u0026 Next Steps (00:00)",
-    "speaker":  "Speaker 1",
-    "time":  "00:00",
-    "html":  "Problem with the student."
-};
-    const STUDENT_STRENGTHS = {
-    "time":  "🕒 00:00",
-    "phrase":  "Active Participation",
-    "desc":  "Engaged actively throughout the session.",
-    "quote":  "Abdi participated in today\u0027s lesson."
-};
+    const TRANSCRIPT_TURNS = [
+    {
+        "id":  "turn-1",
+        "chapterId":  "chap-1",
+        "chapterTitle":  "Chapter I • Opening \u0026 Warm-Up (00:00)",
+        "speaker":  "Speaker 1",
+        "time":  "00:00",
+        "html":  "Problem with the student."
+    },
+    {
+        "id":  "turn-2",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "00:00",
+        "html":  "Did you do this?"
+    },
+    {
+        "id":  "turn-3",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Abdi",
+        "time":  "00:03",
+        "html":  "Victor, did you do this?"
+    },
+    {
+        "id":  "turn-4",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 1",
+        "time":  "00:06",
+        "html":  "Anthony, Victor! There is a greater plan."
+    },
+    {
+        "id":  "turn-5",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "00:45",
+        "html":  "Adopted communism, starved millions of people to death, killed off everyone who opposed the system, the economy was down the shit, they realized that this was a problem, and they started adopting some market reforms, alongside being let into the World Trade Organization by Western nations, and that has helped them, and Western technology innovated and created in the West helped them to get wealthier. However, they also remain a tyrannical society at the same time."
+    },
+    {
+        "id":  "turn-6",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Abdi",
+        "time":  "01:12",
+        "html":  "So they\u0027re not communist. So all of the points about them being, have suppressing freedom of speech, you can\u0027t claim that that\u0027s as a result of communism. I can."
+    },
+    {
+        "id":  "turn-7",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "01:21",
+        "html":  "No."
+    },
+    {
+        "id":  "turn-8",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Abdi",
+        "time":  "01:21",
+        "html":  "Because you\u0027re saying it\u0027s capitalism. Are you saying they\u0027re a capitalist."
+    },
+    {
+        "id":  "turn-9",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "01:24",
+        "html":  "System? I\u0027m saying."
+    },
+    {
+        "id":  "turn-10",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Abdi",
+        "time":  "01:25",
+        "html":  "They have. Is their system of economy."
+    },
+    {
+        "id":  "turn-11",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "01:27",
+        "html":  "It\u0027s. I am saying."
+    },
+    {
+        "id":  "turn-12",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Abdi",
+        "time":  "01:28",
+        "html":  "I\u0027ll tell you what it\u0027s technically considered."
+    },
+    {
+        "id":  "turn-13",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "01:29",
+        "html":  "You just asked me a question and you keep talking. Yeah, yeah. Right? So they have introduced some market reforms in order to get the economy growing."
+    },
+    {
+        "id":  "turn-14",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Abdi",
+        "time":  "01:37",
+        "html":  "Can you answer my question? Are they a socialist? Are they a socialist economy."
+    },
+    {
+        "id":  "turn-15",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "01:41",
+        "html":  "Or a capitalist economy? They\u0027re a communist country that has introduced some market reforms."
+    },
+    {
+        "id":  "turn-16",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Abdi",
+        "time":  "01:45",
+        "html":  "Okay, okay. So their elimination of poverty can be done with an economic or communist."
+    },
+    {
+        "id":  "turn-17",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "01:49",
+        "html":  "System. Their elimination of."
+    },
+    {
+        "id":  "turn-18",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Abdi",
+        "time":  "01:49",
+        "html":  "Poverty. Okay, so you can\u0027t say that that\u0027s because of capitalism. I would."
+    },
+    {
+        "id":  "turn-19",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "01:53",
+        "html":  "Agree with that. The elimination of. Okay, if you just want."
+    },
+    {
+        "id":  "turn-20",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Abdi",
+        "time":  "01:55",
+        "html":  "To talk, you\u0027re welcome. I\u0027m sorry, I\u0027m sorry. I\u0027m interrupting. You\u0027re right. You were."
+    },
+    {
+        "id":  "turn-21",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "01:58",
+        "html":  "Interrupting a lot. Okay, go for it. Go for it. So what\u0027s your question?"
+    },
+    {
+        "id":  "turn-22",
+        "chapterId":  "chap-2",
+        "chapterTitle":  "Chapter II • Core Discussion (02:00)",
+        "speaker":  "Abdi",
+        "time":  "02:00",
+        "html":  "My question is, are they a socialist or capitalist system of economics? Because it seems very clear and concrete they\u0027re a communist system. Whenever they do suppression of civil liberties, and I\u0027m against that, unlike maybe some of the people in the circle. I don\u0027t want to have some disagreements or whatever. But I enjoy civil liberties. I enjoy democracy. I want those things. I think that a socialist system in the context of America."
+    },
+    {
+        "id":  "turn-23",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "02:22",
+        "html":  "Do you have a question?"
+    },
+    {
+        "id":  "turn-24",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Abdi",
+        "time":  "02:23",
+        "html":  "You just want to keep talking. No, I\u0027m leading towards the question. Okay, fine. Are they a socialist system or a."
+    },
+    {
+        "id":  "turn-25",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "02:29",
+        "html":  "Capitalist system? You just asked the same question you\u0027ve asked."
+    },
+    {
+        "id":  "turn-26",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Abdi",
+        "time":  "02:30",
+        "html":  "Me. Yeah, because you\u0027re."
+    },
+    {
+        "id":  "turn-27",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "02:31",
+        "html":  "Not answering clearly. Well, I\u0027m letting you finish your point, but then you ask a question and you keep talking. So let\u0027s try again. Just ask the."
+    },
+    {
+        "id":  "turn-28",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Abdi",
+        "time":  "02:36",
+        "html":  "Question. Okay, are they a socialist? Are they more socialist or."
+    },
+    {
+        "id":  "turn-29",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "02:40",
+        "html":  "More capitalist? They are a communist country that has introduced some market."
+    },
+    {
+        "id":  "turn-30",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Abdi",
+        "time":  "02:43",
+        "html":  "Reform. Their economic system."
+    },
+    {
+        "id":  "turn-31",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "02:45",
+        "html":  "Is it socialist? The economic system is partly based on market reforms, but it\u0027s amazing that communists really, really \u003cspan class=\"vocab-mark\" data-vkey=\"understand\" onclick=\"inspectVocab(\u0027understand\u0027)\"\u003eunderstand\u003c/span\u003e spectrums very well when it comes to everything."
+    },
+    {
+        "id":  "turn-32",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Abdi",
+        "time":  "02:55",
+        "html":  "Except this. Okay, here, here, here. Let me just say this."
+    },
+    {
+        "id":  "turn-33",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "02:58",
+        "html":  "Everyone is on an LGBTQ spectrum, but these things are black and."
+    },
+    {
+        "id":  "turn-34",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Abdi",
+        "time":  "03:02",
+        "html":  "White. No, no, I \u003cspan class=\"vocab-mark\" data-vkey=\"actually\" onclick=\"inspectVocab(\u0027actually\u0027)\"\u003eactually\u003c/span\u003e don\u0027t think so. I \u003cspan class=\"vocab-mark\" data-vkey=\"actually\" onclick=\"inspectVocab(\u0027actually\u0027)\"\u003eactually\u003c/span\u003e think markets can exist within the context of socialism. I don\u0027t even think markets are necessarily contradictory to the idea of socialism. Markets predate capitalism. I think that, again, a socialist system within the context of America, I would agree with you that there are \u003cspan class=\"vocab-mark\" data-vkey=\"actually\" onclick=\"inspectVocab(\u0027actually\u0027)\"\u003eactually\u003c/span\u003e mechanistic issues in just having an entirely centrally planned economy, hence why China began to adopt that. And the only reason why foreign investment led to the kind of wealth creation, wealth growth, and elimination of poverty is because they built up the public infrastructure to do that, right? We can look to their neighbors in the south, right? India has a very liberalized economy. Bangladesh has a very liberalized economy. When they\u0027re being exploited by Western corporations, and you\u0027re paid for low wages, that\u0027s not \u003cspan class=\"vocab-mark\" data-vkey=\"actually\" onclick=\"inspectVocab(\u0027actually\u0027)\"\u003eactually\u003c/span\u003e leading to a rise in the living standards of the conditions of the."
+    },
+    {
+        "id":  "turn-35",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "03:48",
+        "html":  "People there. The average life expectancy in India in 1947 at the time of partition was like 32, if I remember correctly. Now it\u0027s in its 70s. India is rapidly getting richer, and the reason over the past 30 years, listen, I let you talk for a long time. The reason both India and China are rapidly able to lift people out of poverty is they have like a billion people in poverty. So the fact that you\u0027re starting from a very low base and you are able to \u003cspan class=\"vocab-mark\" data-vkey=\"catch-up\" onclick=\"inspectVocab(\u0027catch-up\u0027)\"\u003ecatch up\u003c/span\u003e using Western technological innovations is not evidence that you have a much superior economic system. Wait."
+    },
+    {
+        "id":  "turn-36",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Abdi",
+        "time":  "04:18",
+        "html":  "Wait, wait. It\u0027s."
+    },
+    {
+        "id":  "turn-37",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "04:18",
+        "html":  "Evidence of the fact that."
+    },
+    {
+        "id":  "turn-38",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Abdi",
+        "time":  "04:19",
+        "html":  "You are poor."
+    },
+    {
+        "id":  "turn-39",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "04:20",
+        "html":  "And you\u0027re catching up."
+    },
+    {
+        "id":  "turn-40",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Abdi",
+        "time":  "04:22",
+        "html":  "Did you finish your point? Ish."
+    },
+    {
+        "id":  "turn-41",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "04:24",
+        "html":  "Sorry."
+    },
+    {
+        "id":  "turn-42",
+        "chapterId":  "chap-3",
+        "chapterTitle":  "Chapter III • Deep Dive \u0026 Vocabulary (04:25)",
+        "speaker":  "Abdi",
+        "time":  "04:25",
+        "html":  "You\u0027ve been voted out."
+    },
+    {
+        "id":  "turn-43",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "04:25",
+        "html":  "By the majority. Thanks."
+    },
+    {
+        "id":  "turn-44",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Abdi",
+        "time":  "04:31",
+        "html":  "Three, two, one."
+    },
+    {
+        "id":  "turn-45",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "04:35",
+        "html":  "That was easy. Hey. How\u0027s it going? Aidan."
+    },
+    {
+        "id":  "turn-46",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "04:37",
+        "html":  "Nice to meet you. Nice to meet you."
+    },
+    {
+        "id":  "turn-47",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "04:38",
+        "html":  "Aidan. Let\u0027s talk about China just a little bit more, and then."
+    },
+    {
+        "id":  "turn-48",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "04:40",
+        "html":  "We can get back to you. You guys love China."
+    },
+    {
+        "id":  "turn-49",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "04:41",
+        "html":  "I just wanted to \u003cspan class=\"vocab-mark\" data-vkey=\"clarify\" onclick=\"inspectVocab(\u0027clarify\u0027)\"\u003eclarify\u003c/span\u003e some things, because we\u0027re talking about what the economies are, and I think people are choosing black or white, but it\u0027s a socialist market economy that uses special economic zones to test different means of."
+    },
+    {
+        "id":  "turn-50",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "04:51",
+        "html":  "Capitalism. So it\u0027s not communist?"
+    },
+    {
+        "id":  "turn-51",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "04:53",
+        "html":  "I don\u0027t, it\u0027s under a communist party, but it\u0027s."
+    },
+    {
+        "id":  "turn-52",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "04:55",
+        "html":  "A socialist market economy. So it\u0027s not communist?"
+    },
+    {
+        "id":  "turn-53",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "04:57",
+        "html":  "It\u0027s under a communist party, it\u0027s a socialist market."
+    },
+    {
+        "id":  "turn-54",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "04:59",
+        "html":  "Economy, that\u0027s your answer. Well, I\u0027m just turning to the previous guy\u0027s question on you. Is it communist or not? We don\u0027t need to clip from it. I want to."
+    },
+    {
+        "id":  "turn-55",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "05:03",
+        "html":  "Talk about the."
+    },
+    {
+        "id":  "turn-56",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "05:04",
+        "html":  "Productive mechanism. We\u0027re not clip farming. We\u0027re talking about the productive."
+    },
+    {
+        "id":  "turn-57",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "05:07",
+        "html":  "Mechanisms that."
+    },
+    {
+        "id":  "turn-58",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "05:07",
+        "html":  "We\u0027re here to discuss communism. Is it communist or not? It\u0027s not a communist. It\u0027s not a communist. It\u0027s a communist party. Let\u0027s forget about China. What\u0027s your point about communism?"
+    },
+    {
+        "id":  "turn-59",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "05:15",
+        "html":  "No, we."
+    },
+    {
+        "id":  "turn-60",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "05:15",
+        "html":  "Don\u0027t need to drop that. We\u0027re going to drop the."
+    },
+    {
+        "id":  "turn-61",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "05:17",
+        "html":  "Claim. Would you like me to talk?"
+    },
+    {
+        "id":  "turn-62",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "05:18",
+        "html":  "I would like you to talk about the claim, right? Because you guys all come up here and."
+    },
+    {
+        "id":  "turn-63",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "05:22",
+        "html":  "Sidetrack this conversation. Forces of China are."
+    },
+    {
+        "id":  "turn-64",
+        "chapterId":  "chap-4",
+        "chapterTitle":  "Chapter IV • Wrap-Up \u0026 Next Steps (05:25)",
+        "speaker":  "Aidan",
+        "time":  "05:25",
+        "html":  "You just said China is not communist, so let\u0027s not talk about it. We\u0027re here to argue. Let\u0027s."
+    },
+    {
+        "id":  "turn-65",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "05:28",
+        "html":  "Go back to hierarchy. Can I ask you a question? Yes. So you\u0027re opposed to."
+    },
+    {
+        "id":  "turn-66",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "05:31",
+        "html":  "Authoritarianism. Tyranny. Sure, I\u0027m authoritarian. Yeah, yeah, yeah. That\u0027s fair. That\u0027s fair. I\u0027m beyond comment for a reason."
+    },
+    {
+        "id":  "turn-67",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "05:36",
+        "html":  "All right. So I\u0027ll ask you, why does democracy stop at the factory doors? Why must democracy stop at the workplace? If you\u0027re for democracy, which America intrinsically is, if you would like to say that America is one of the most democratic nations on earth, and that\u0027s how we founded this country, why would you not want to extend democracy within the workplace? I myself am a socialist. I would like to see more democracy within the workplace."
+    },
+    {
+        "id":  "turn-68",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "05:56",
+        "html":  "What do you mean by democracy within the workplace?"
+    },
+    {
+        "id":  "turn-69",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "05:59",
+        "html":  "Cooperatives, more discussions. You don\u0027t get to choose who your boss is. I\u0027m not against discussions. You don\u0027t."
+    },
+    {
+        "id":  "turn-70",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "06:02",
+        "html":  "Get to fire your boss. No, you don\u0027t, because they\u0027re the ones that created the business."
+    },
+    {
+        "id":  "turn-71",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "06:05",
+        "html":  "That you work in. No, they\u0027re not. Those are the owners of the company. Your manager is different."
+    },
+    {
+        "id":  "turn-72",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "06:10",
+        "html":  "Not necessarily. I run a small business. I\u0027m both a manager and they."
+    },
+    {
+        "id":  "turn-73",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "06:14",
+        "html":  "Own. I think small businesses are irrelevant in this conversation."
+    },
+    {
+        "id":  "turn-74",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "06:16",
+        "html":  "Why? They employ most people."
+    },
+    {
+        "id":  "turn-75",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "06:18",
+        "html":  "Because they\u0027re not the holders of most capital in this country."
+    },
+    {
+        "id":  "turn-76",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "06:20",
+        "html":  "Most people, I don\u0027t know about the U.S. My concern is not with."
+    },
+    {
+        "id":  "turn-77",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "06:23",
+        "html":  "The country. My concern is not with the mom and pop shop down the road. My concern."
+    },
+    {
+        "id":  "turn-78",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "06:26",
+        "html":  "Is with the mass companies."
+    },
+    {
+        "id":  "turn-79",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "06:28",
+        "html":  "That are holding mom and pop shops. Not the mass of corporations."
+    },
+    {
+        "id":  "turn-80",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "06:32",
+        "html":  "In this country. In my country."
+    },
+    {
+        "id":  "turn-81",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "06:33",
+        "html":  "Do you want to know why they\u0027re not employing the most people? Because they\u0027re laying people off. These massive corporations are laying people off across the country. You have Boeing and different types of companies that are."
+    },
+    {
+        "id":  "turn-82",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "06:41",
+        "html":  "Laying. You\u0027re against people being laid off from jobs that their companies can\u0027t afford to pay them to do. You want the business to go bankrupt as."
+    },
+    {
+        "id":  "turn-83",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "06:47",
+        "html":  "Well. No, I want more people to have an access to work there. And with the introduction of."
+    },
+    {
+        "id":  "turn-84",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Aidan",
+        "time":  "06:52",
+        "html":  "Productivity. But if it doesn\u0027t \u003cspan class=\"vocab-mark\" data-vkey=\"make-sense\" onclick=\"inspectVocab(\u0027make-sense\u0027)\"\u003emake sense\u003c/span\u003e for the employer to employ them because financially it doesn\u0027t \u003cspan class=\"vocab-mark\" data-vkey=\"make-sense\" onclick=\"inspectVocab(\u0027make-sense\u0027)\"\u003emake sense\u003c/span\u003e, in that case, why would you want to force a business."
+    },
+    {
+        "id":  "turn-85",
+        "chapterId":  "",
+        "chapterTitle":  "",
+        "speaker":  "Speaker 4",
+        "time":  "06:59",
+        "html":  "To employ people? With the introduction of productivity within the workplace, which you talked about, with machinery and technology."
+    }
+];
+    const STUDENT_STRENGTHS = [
+    {
+        "time":  "🕒 01:12",
+        "phrase":  "Natural Spoken Fluency",
+        "desc":  "Expressed ideas clearly in real-time conversation at 01:12.",
+        "quote":  "Abdi: \"So they\u0027re not communist. So all of the points about them being, have suppressing freedom of speech, you can\u0027t claim that that\u0027s a...\""
+    },
+    {
+        "time":  "🕒 01:37",
+        "phrase":  "Natural Spoken Fluency",
+        "desc":  "Expressed ideas clearly in real-time conversation at 01:37.",
+        "quote":  "Abdi: \"Can you answer my question? Are they a socialist? Are they a socialist economy.\""
+    },
+    {
+        "time":  "🕒 02:23",
+        "phrase":  "Natural Spoken Fluency",
+        "desc":  "Expressed ideas clearly in real-time conversation at 02:23.",
+        "quote":  "Abdi: \"You just want to keep talking. No, I\u0027m leading towards the question. Okay, fine. Are they a socialist system or a.\""
+    },
+    {
+        "time":  "🕒 03:02",
+        "phrase":  "Natural Spoken Fluency",
+        "desc":  "Expressed ideas clearly in real-time conversation at 03:02.",
+        "quote":  "Abdi: \"White. No, no, I actually don\u0027t think so. I actually think markets can exist within the context of socialism. I don\u0027t even think m...\""
+    }
+];
     const GENTLE_POLISHES = [
     {
         "topic":  "Natural Connectors",
@@ -601,7 +1343,7 @@
     "meta":  "12-08-2026",
     "badge":  "Lesson Overview",
     "title":  "Full Session Transcript \u0026 Vocabulary",
-    "desc":  "Complete speaker-labeled transcript synced from Krisp AI with 1 speaking turns and 1 highlighted B2–C2 vocabulary items.",
+    "desc":  "Complete speaker-labeled transcript synced from Krisp AI with 85 speaking turns and 5 highlighted B2–C2 vocabulary items.",
     "quote":  "\"Practice reviewing 5 highlighted words from today\u0027s conversation before our next class.\"",
     "tags":  [
                  "transcript",
@@ -609,16 +1351,48 @@
                  "fluency"
              ]
 };
-    const QUIZ_QUESTIONS = {
-    "q":  "1. Which word or phrase from today\u0027s lesson means: \"A particular way of viewing or thinking about a situation.\"?",
-    "options":  [
-                    "perspective",
-                    "perspective",
-                    "resilience"
-                ],
-    "correct":  0,
-    "explain":  "\u0027perspective\u0027 (B2) — A particular way of viewing or thinking about a situation."
-};
+    const QUIZ_QUESTIONS = [
+    {
+        "q":  "1. Which word or phrase from today\u0027s lesson means: \"In fact or really—often used to clarify or gently correct.\"?",
+        "options":  [
+                        "actually",
+                        "understand",
+                        "clarify"
+                    ],
+        "correct":  0,
+        "explain":  "\u0027actually\u0027 (B2) — In fact or really—often used to clarify or gently correct."
+    },
+    {
+        "q":  "2. Which word or phrase from today\u0027s lesson means: \"To grasp the meaning, reason, or feeling of something.\"?",
+        "options":  [
+                        "understand",
+                        "clarify",
+                        "make sense"
+                    ],
+        "correct":  0,
+        "explain":  "\u0027understand\u0027 (B2) — To grasp the meaning, reason, or feeling of something."
+    },
+    {
+        "q":  "3. Which word or phrase from today\u0027s lesson means: \"To make an idea or statement clearer and easier to understand.\"?",
+        "options":  [
+                        "clarify",
+                        "make sense",
+                        "catch up"
+                    ],
+        "correct":  0,
+        "explain":  "\u0027clarify\u0027 (B2) — To make an idea or statement clearer and easier to understand."
+    },
+    {
+        "q":  "4. Which word or phrase from today\u0027s lesson means: \"To be logical, clear, and easy to understand.\"?",
+        "options":  [
+                        "make sense",
+                        "catch up",
+                        "resilience"
+                    ],
+        "correct":  0,
+        "explain":  "\u0027make sense\u0027 (B2) — To be logical, clear, and easy to understand."
+    }
+];
     const FLASHCARD_KEYS = Object.keys(VOCAB_DB).slice(0, 12);
 
     // CORE APPLICATION ENGINE
