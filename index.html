@@ -540,294 +540,42 @@
     const LESSON_CONFIG = {
       studentName: "Abdi",
       lessonNumber: "Latest Lesson",
-      lessonDate: "December 1, 2026",
-      lessonSubtitle: "Krisp AI Synced Transcript • 29 Turns • 2 Key Vocabulary Items",
+      lessonDate: "December 8, 2026",
+      lessonSubtitle: "Krisp AI Synced Transcript • 1 Turns • 1 Key Vocabulary Items",
       l1FlagAndLabel: "🌍 Context Note:",
       heroHeadingHtml: `Welcome, Abdi — Your <span class="text-autumn-700 italic font-semibold">Peaceful Sanctuary</span> for English Reflection`,
-      heroIntroText: "Here is your tidy transcript from December 1, 2026 with exact timestamps and 2 flagged B2–C2 vocabulary items ready for review.",
-      defaultSpotlightKey: "understand"
+      heroIntroText: "Here is your tidy transcript from December 8, 2026 with exact timestamps and 1 flagged B2–C2 vocabulary items ready for review.",
+      defaultSpotlightKey: "perspective"
     };
 
     const VOCAB_DB = {
-    "understand":  {
-                       "word":  "understand",
-                       "ipa":  "/ˌʌn.dəˈstænd/",
-                       "pos":  "verb",
-                       "level":  "B2",
-                       "cat":  "abstract",
-                       "def":  "To grasp the meaning, reason, or feeling of something.",
-                       "quote":  "Louie (03:40): \"We went to a park. I went to a park. Okay, I understand, I went to a park. Okay, very good. And is the park near or far? Is it near or far?\"",
-                       "es":  "understand",
-                       "turnId":  "turn-19",
-                       "time":  "03:40"
-                   },
-    "neighborhood":  {
-                         "word":  "neighborhood",
-                         "ipa":  "/ˈneɪ.bə.hʊd/",
-                         "pos":  "noun",
-                         "level":  "B2",
-                         "cat":  "travel",
-                         "def":  "A local area or community within a town or city.",
-                         "quote":  "Abdi (04:20): \"Going to a restaurant. Your neighborhood. I go.\"",
-                         "es":  "neighborhood",
-                         "turnId":  "turn-24",
-                         "time":  "04:20"
-                     }
+    "perspective":  {
+                        "word":  "perspective",
+                        "ipa":  "/pəˈspek.tɪv/",
+                        "pos":  "noun",
+                        "level":  "B2",
+                        "cat":  "abstract",
+                        "def":  "A particular way of viewing or thinking about a situation.",
+                        "quote":  "Lesson excerpt",
+                        "es":  "perspective",
+                        "turnId":  "turn-1",
+                        "time":  "00:00"
+                    }
 };
-    const TRANSCRIPT_TURNS = [
-    {
-        "id":  "turn-1",
-        "chapterId":  "chap-1",
-        "chapterTitle":  "Chapter I • Opening \u0026 Warm-Up (00:00)",
-        "speaker":  "Louie",
-        "time":  "00:00",
-        "html":  "Hi, Abby, how are you doing today?"
-    },
-    {
-        "id":  "turn-2",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Abdi",
-        "time":  "00:01",
-        "html":  "He. I found a gift."
-    },
-    {
-        "id":  "turn-3",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "00:04",
-        "html":  "Good. And what time is it update? What time is it? What you what did you do today..."
-    },
-    {
-        "id":  "turn-4",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Abdi",
-        "time":  "00:24",
-        "html":  "Okay, yeah, I\u0027m quicking c..."
-    },
-    {
-        "id":  "turn-5",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "00:33",
-        "html":  "What did you eat today? Abby, what did you eat?"
-    },
-    {
-        "id":  "turn-6",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Abdi",
-        "time":  "00:39",
-        "html":  "I\u0027m eating a potato and a bread."
-    },
-    {
-        "id":  "turn-7",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "00:51",
-        "html":  "Ate potato and bread I ate potato and bread. Okay. Very good. I ate chicken today. I ate chicken today, Micken chicken crazy, and, did you exercise today? Did you exercise... Did you go to the gym, did you exercise?"
-    },
-    {
-        "id":  "turn-8",
-        "chapterId":  "chap-2",
-        "chapterTitle":  "Chapter II • Core Discussion (01:23)",
-        "speaker":  "Abdi",
-        "time":  "01:23",
-        "html":  "Not going to the gym."
-    },
-    {
-        "id":  "turn-9",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "01:27",
-        "html":  "No, what did you do today? Did you watch TV? Did you watch YouTube? What did you do today? Yeah, me too. Toom, did you play any games today? No, okay, very good. What did you do yesterday? What did you do yesterday?"
-    },
-    {
-        "id":  "turn-10",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Abdi",
-        "time":  "02:01",
-        "html":  "Yesterday I went outside parking."
-    },
-    {
-        "id":  "turn-11",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "02:07",
-        "html":  "I went outside walking."
-    },
-    {
-        "id":  "turn-12",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Abdi",
-        "time":  "02:08",
-        "html":  "Yeah, they are working."
-    },
-    {
-        "id":  "turn-13",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "02:09",
-        "html":  "You went... Outside walking? Yesterday I went for a walk. Yesterday I went for a walk. Yes, let me show it. So here we go. Okay, that, what did you do? Okay, what did you do yesterday? And we say... So question k what did you do yesterday? I wa..."
-    },
-    {
-        "id":  "turn-14",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Abdi",
-        "time":  "03:13",
-        "html":  "I am going and parking."
-    },
-    {
-        "id":  "turn-15",
-        "chapterId":  "chap-3",
-        "chapterTitle":  "Chapter III • Deep Dive \u0026 Vocabulary (03:19)",
-        "speaker":  "Louie",
-        "time":  "03:19",
-        "html":  "Parking you went to a party... You went..."
-    },
-    {
-        "id":  "turn-16",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Abdi",
-        "time":  "03:29",
-        "html":  "Yeah..."
-    },
-    {
-        "id":  "turn-17",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "03:30",
-        "html":  "Parking like parking a car."
-    },
-    {
-        "id":  "turn-18",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Abdi",
-        "time":  "03:36",
-        "html":  "But not in the car."
-    },
-    {
-        "id":  "turn-19",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "03:40",
-        "html":  "We went to a park. I went to a park. Okay, I \u003cspan class=\"vocab-mark\" data-vkey=\"understand\" onclick=\"inspectVocab(\u0027understand\u0027)\"\u003eunderstand\u003c/span\u003e, I went to a park. Okay, very good. And is the park near or far? Is it near or far?"
-    },
-    {
-        "id":  "turn-20",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Abdi",
-        "time":  "03:59",
-        "html":  "We are after going to a restaurant yesterday."
-    },
-    {
-        "id":  "turn-21",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "04:04",
-        "html":  "You went to a restaurant as well? Okay, and what did you eat at the restaurant? What did you eat at the restaurant?"
-    },
-    {
-        "id":  "turn-22",
-        "chapterId":  "chap-4",
-        "chapterTitle":  "Chapter IV • Wrap-Up \u0026 Next Steps (04:11)",
-        "speaker":  "Abdi",
-        "time":  "04:11",
-        "html":  "Yeah, yesterday and the Ethiopian Inchinghiopia."
-    },
-    {
-        "id":  "turn-23",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "04:19",
-        "html":  "Okay, Ethiopian..."
-    },
-    {
-        "id":  "turn-24",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Abdi",
-        "time":  "04:20",
-        "html":  "Going to a restaurant. Your \u003cspan class=\"vocab-mark\" data-vkey=\"neighborhood\" onclick=\"inspectVocab(\u0027neighborhood\u0027)\"\u003eneighborhood\u003c/span\u003e. I go."
-    },
-    {
-        "id":  "turn-25",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "04:21",
-        "html":  "Nice. And what will you do tomorrow what will you do tomorrow?"
-    },
-    {
-        "id":  "turn-26",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Abdi",
-        "time":  "04:37",
-        "html":  "I don\u0027t know. Going outside?"
-    },
-    {
-        "id":  "turn-27",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "04:44",
-        "html":  "Okay, fair, further, okay, direction, here we go. One second, let me just keep this. Two. Why are you not coming up? Two okay, one second is of the file talking. The candy goes straight. Okay, I\u0027ll do it this way. Okay, so... This is go straight, okay, go straight, forward, go straight... Okay, go straight. Next we have turn left. So this is left, turn left, next we have turn right..."
-    },
-    {
-        "id":  "turn-28",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Abdi",
-        "time":  "06:58",
-        "html":  "Show. For me."
-    },
-    {
-        "id":  "turn-29",
-        "chapterId":  "",
-        "chapterTitle":  "",
-        "speaker":  "Louie",
-        "time":  "06:59",
-        "html":  "Okay? This one. Can you see? Well, let\u0027s see what it is set better. So this is turn right. Maybe I can get better. Maybe it doesn\u0027t get better. I\u0027mions, diions, one second. Maybe I can get it bigger up. One. Second out, please. Let\u0027s check my connection. I need to disconnect. I\u0027m just going to turn back on one second to do two."
-    }
-];
-    const STUDENT_STRENGTHS = [
-    {
-        "time":  "🕒 03:59",
-        "phrase":  "Natural Spoken Fluency",
-        "desc":  "Expressed ideas clearly in real-time conversation at 03:59.",
-        "quote":  "Abdi: \"We are after going to a restaurant yesterday.\""
-    },
-    {
-        "time":  "🕒 04:11",
-        "phrase":  "Natural Spoken Fluency",
-        "desc":  "Expressed ideas clearly in real-time conversation at 04:11.",
-        "quote":  "Abdi: \"Yeah, yesterday and the Ethiopian Inchinghiopia.\""
-    },
-    {
-        "time":  "🕒 04:20",
-        "phrase":  "Natural Spoken Fluency",
-        "desc":  "Expressed ideas clearly in real-time conversation at 04:20.",
-        "quote":  "Abdi: \"Going to a restaurant. Your neighborhood. I go.\""
-    }
-];
+    const TRANSCRIPT_TURNS = {
+    "id":  "turn-1",
+    "chapterId":  "chap-4",
+    "chapterTitle":  "Chapter IV • Wrap-Up \u0026 Next Steps (00:00)",
+    "speaker":  "Speaker 1",
+    "time":  "00:00",
+    "html":  "Problem with the student."
+};
+    const STUDENT_STRENGTHS = {
+    "time":  "🕒 00:00",
+    "phrase":  "Active Participation",
+    "desc":  "Engaged actively throughout the session.",
+    "quote":  "Abdi participated in today\u0027s lesson."
+};
     const GENTLE_POLISHES = [
     {
         "topic":  "Natural Connectors",
@@ -850,10 +598,10 @@
     "note":  "Automated speech-to-text transcript synced from Krisp AI."
 };
     const CULTURAL_PLACES = {
-    "meta":  "12-01-2026",
+    "meta":  "12-08-2026",
     "badge":  "Lesson Overview",
     "title":  "Full Session Transcript \u0026 Vocabulary",
-    "desc":  "Complete speaker-labeled transcript synced from Krisp AI with 29 speaking turns and 2 highlighted B2–C2 vocabulary items.",
+    "desc":  "Complete speaker-labeled transcript synced from Krisp AI with 1 speaking turns and 1 highlighted B2–C2 vocabulary items.",
     "quote":  "\"Practice reviewing 5 highlighted words from today\u0027s conversation before our next class.\"",
     "tags":  [
                  "transcript",
@@ -861,28 +609,16 @@
                  "fluency"
              ]
 };
-    const QUIZ_QUESTIONS = [
-    {
-        "q":  "1. Which word or phrase from today\u0027s lesson means: \"To grasp the meaning, reason, or feeling of something.\"?",
-        "options":  [
-                        "understand",
-                        "neighborhood",
-                        "resilience"
-                    ],
-        "correct":  0,
-        "explain":  "\u0027understand\u0027 (B2) — To grasp the meaning, reason, or feeling of something."
-    },
-    {
-        "q":  "2. Which word or phrase from today\u0027s lesson means: \"A local area or community within a town or city.\"?",
-        "options":  [
-                        "neighborhood",
-                        "perspective",
-                        "resilience"
-                    ],
-        "correct":  0,
-        "explain":  "\u0027neighborhood\u0027 (B2) — A local area or community within a town or city."
-    }
-];
+    const QUIZ_QUESTIONS = {
+    "q":  "1. Which word or phrase from today\u0027s lesson means: \"A particular way of viewing or thinking about a situation.\"?",
+    "options":  [
+                    "perspective",
+                    "perspective",
+                    "resilience"
+                ],
+    "correct":  0,
+    "explain":  "\u0027perspective\u0027 (B2) — A particular way of viewing or thinking about a situation."
+};
     const FLASHCARD_KEYS = Object.keys(VOCAB_DB).slice(0, 12);
 
     // CORE APPLICATION ENGINE

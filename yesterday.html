@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en" class="min-h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
+  <meta name="theme-color" content="#15803d">
+  <title>Lesson 9: Yesterday &amp; Today (Simple Past) • English with Abdi (Ethiopia 🇪🇹)</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --card-bg: #ffffff;
+      --card-border: #d6e2d8;
+      --page-bg: #eaf3ec;
+      --text-main: #1c241e;
+    }
+
+    body {
+      background-color: var(--page-bg);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    @media (min-width: 768px) {
+      body {
+        background-image: linear-gradient(rgba(234, 243, 236, 0.84), rgba(234, 243, 236, 0.84)), url('images/ghibli/bg.webp');
+        background-size: cover;
+        background-position: center top;
+        background-repeat: no-repeat;
+      }
+    }
+
+    .font-display { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; }
+
+    .solid-card {
+      background-color: var(--card-bg);
+      border: 2px solid var(--card-border);
+      box-shadow: 0 4px 14px rgba(21, 56, 32, 0.08);
+      border-radius: 1.25rem;
+    }
+
+    .btn-tap {
+      transition: transform 0.12s ease;
+      touch-action: manipulation;
+    }
+    .btn-tap:active { transform: scale(0.96); }
+
+    .tab-pill {
+      transition: all 0.15s ease;
+      touch-action: manipulation;
+      white-space: nowrap;
+    }
+    .tab-pill.active {
+      background-color: #15803d;
+      color: #ffffff;
+      border-color: #166534;
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25);
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .speak-glow {
+      animation: pulseGlow 1.1s ease-in-out infinite;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.35); }
+      50% { box-shadow: 0 0 0 8px rgba(21, 128, 61, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <!-- Top Bar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b-2 border-emerald-200 shadow-sm">
+    <div class="max-w-3xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="text-2xl shrink-0">⏪</span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Lesson 9</span>
+            <span class="text-[11px] font-bold text-slate-500">🇪🇹 Afaan Oromoo</span>
+          </div>
+          <h1 class="font-display font-extrabold text-base sm:text-lg text-slate-900 truncate">Yesterday &amp; Today</h1>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="toggle-oromo-btn" onclick="toggleOromo()" class="btn-tap px-2.5 py-1.5 rounded-xl border-2 border-amber-300 bg-amber-50 text-amber-900 text-xs font-extrabold">
+          🇪🇹 Oromoo: <span id="oromo-state">ON</span>
+        </button>
+        <div class="px-2.5 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1">
+          <span>⭐</span><span id="xp-count">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-3xl mx-auto px-3 pb-2.5 flex gap-2 overflow-x-auto no-scrollbar">
+      <button onclick="switchTab('verbs')" id="tab-verbs" class="tab-pill active px-3.5 py-2 rounded-xl border-2 border-emerald-200 bg-white text-slate-700 text-xs sm:text-sm font-extrabold">
+        1. Yesterday ⏪
+      </button>
+      <button onclick="switchTab('didnt')" id="tab-didnt" class="tab-pill px-3.5 py-2 rounded-xl border-2 border-emerald-200 bg-white text-slate-700 text-xs sm:text-sm font-extrabold">
+        2. Didn't ❌
+      </button>
+      <button onclick="switchTab('speak')" id="tab-speak" class="tab-pill px-3.5 py-2 rounded-xl border-2 border-emerald-200 bg-white text-slate-700 text-xs sm:text-sm font-extrabold">
+        3. Speak 🗣️
+      </button>
+      <button onclick="switchTab('build')" id="tab-build" class="tab-pill px-3.5 py-2 rounded-xl border-2 border-emerald-200 bg-white text-slate-700 text-xs sm:text-sm font-extrabold">
+        4. Build 🧱
+      </button>
+      <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-pill px-3.5 py-2 rounded-xl border-2 border-emerald-200 bg-white text-slate-700 text-xs sm:text-sm font-extrabold">
+        5. Quiz 🌟
+      </button>
+    </nav>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-3 pt-4 space-y-4">
+
+    <!-- Quick Link to Lesson 8 Warm-Up -->
+    <div class="solid-card p-3 bg-emerald-50/90 border-emerald-300 flex items-center justify-between gap-3">
+      <div class="text-xs sm:text-sm">
+        <span class="font-extrabold text-emerald-900">🧭 Quick Warm-Up:</span>
+        <span class="text-slate-700">Go straight • Turn left • Turn right • Stop</span>
+      </div>
+      <a href="directions.html" class="btn-tap shrink-0 px-3 py-1.5 rounded-xl bg-white border-2 border-emerald-300 text-emerald-800 text-xs font-extrabold hover:bg-emerald-100">
+        Lesson 8 🧭
+      </a>
+    </div>
+
+    <!-- TAB 1: YESTERDAY VERBS -->
+    <section id="panel-verbs" class="space-y-4">
+      <div class="solid-card p-4">
+        <h2 class="font-display font-extrabold text-xl text-slate-900">Today vs. Yesterday ⏪</h2>
+        <p class="text-sm text-slate-600 mt-1">Tap <b>🐢 Slow</b>, listen, and say the sentence <b>twice</b>!</p>
+        <p class="oromo-text text-xs font-bold text-amber-800 mt-1">🇪🇹 Kaleessaa fi har'a: Waan darbe dubbachuuf jecha kana fayyadami.</p>
+      </div>
+
+      <div id="verbs-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+      <!-- Contrast Card -->
+      <div class="solid-card p-4 bg-amber-50 border-amber-300">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-amber-800">⚠️ Golden Rule</div>
+        <div class="mt-2 space-y-1.5 text-sm font-bold">
+          <div class="text-rose-700">❌ Yesterday, I <u>am eating</u> bread.</div>
+          <div class="text-emerald-800">✅ Yesterday, I <b>ate</b> bread.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: DIDN'T & QUESTIONS -->
+    <section id="panel-didnt" class="hidden space-y-4">
+      <div class="solid-card p-4">
+        <h2 class="font-display font-extrabold text-xl text-slate-900">Saying NO About Yesterday ❌</h2>
+        <p class="text-sm text-slate-600 mt-1">Use <b>didn't + normal verb</b> (do NOT change the verb!).</p>
+        <div class="mt-3 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-sm font-bold space-y-1">
+          <div class="text-emerald-900">✅ I <b>didn't go</b> to the gym.</div>
+          <div class="text-rose-700">❌ I didn't <s>went</s> to the gym.</div>
+        </div>
+      </div>
+
+      <div id="didnt-cards" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 3: SPEAK & CLEAN UPGRADES -->
+    <section id="panel-speak" class="hidden space-y-4">
+      <div class="solid-card p-4">
+        <h2 class="font-display font-extrabold text-xl text-slate-900">5 Clean Upgrades ✨</h2>
+        <p class="text-sm text-slate-600 mt-1">Tap <b>🐢 Slow</b> and repeat each clean English sentence <b>twice</b>.</p>
+      </div>
+
+      <div id="upgrades-list" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 4: SENTENCE BUILDER -->
+    <section id="panel-build" class="hidden space-y-4">
+      <div class="solid-card p-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display font-extrabold text-xl text-slate-900">Build the Sentence 🧱</h2>
+          <span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800" id="build-progress">1 / 6</span>
+        </div>
+        <p class="text-sm text-slate-600 mt-1">Tap the words in the right order!</p>
+        <p class="oromo-text text-xs font-bold text-amber-800 mt-1" id="build-oromo"></p>
+      </div>
+
+      <div class="solid-card p-4 space-y-4">
+        <div id="build-prompt" class="text-base font-extrabold text-slate-800"></div>
+
+        <!-- Answer Drop Zone -->
+        <div id="build-answer" class="min-h-[64px] p-3 rounded-xl border-2 border-dashed border-emerald-300 bg-emerald-50/50 flex flex-wrap gap-2 items-center"></div>
+
+        <!-- Word Bank -->
+        <div id="build-bank" class="flex flex-wrap gap-2"></div>
+
+        <div id="build-feedback" class="hidden p-3 rounded-xl text-sm font-extrabold"></div>
+
+        <div class="flex flex-wrap gap-2 pt-1">
+          <button onclick="clearBuild()" class="btn-tap px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-slate-700 text-sm font-extrabold">
+            Clear 🔄
+          </button>
+          <button onclick="checkBuild()" class="btn-tap px-5 py-2.5 rounded-xl bg-emerald-700 text-white text-sm font-extrabold">
+            Check ✅
+          </button>
+          <button onclick="nextBuild()" id="build-next-btn" class="hidden btn-tap px-5 py-2.5 rounded-xl bg-amber-500 text-white text-sm font-extrabold">
+            Next ➡️
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: QUIZ -->
+    <section id="panel-quiz" class="hidden space-y-4">
+      <div class="solid-card p-4 flex items-center justify-between">
+        <div>
+          <h2 class="font-display font-extrabold text-xl text-slate-900">Lesson 9 Quiz 🌟</h2>
+          <p class="text-sm text-slate-600">Pick the clean past sentence, then say it aloud!</p>
+        </div>
+        <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800" id="quiz-progress">1 / 6</span>
+      </div>
+
+      <div class="solid-card p-4 space-y-4">
+        <div id="quiz-question" class="text-lg font-extrabold text-slate-900"></div>
+        <p id="quiz-oromo" class="oromo-text text-xs font-bold text-amber-800"></p>
+        <div id="quiz-options" class="space-y-2.5"></div>
+        <div id="quiz-feedback" class="hidden p-3 rounded-xl text-sm font-extrabold"></div>
+        <button onclick="nextQuiz()" id="quiz-next-btn" class="hidden btn-tap w-full py-3 rounded-xl bg-emerald-700 text-white font-extrabold text-base">
+          Next Question ➡️
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    let xp = 0;
+    let showOromo = true;
+
+    function addXP(points) {
+      xp += points;
+      document.getElementById('xp-count').textContent = xp;
+    }
+
+    function speakText(text, rate = 1.0) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = rate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleOromo() {
+      showOromo = !showOromo;
+      document.getElementById('oromo-state').textContent = showOromo ? 'ON' : 'OFF';
+      document.querySelectorAll('.oromo-text').forEach(el => {
+        el.style.display = showOromo ? '' : 'none';
+      });
+    }
+
+    function switchTab(tabId) {
+      ['verbs', 'didnt', 'speak', 'build', 'quiz'].forEach(id => {
+        document.getElementById('panel-' + id).classList.toggle('hidden', id !== tabId);
+        document.getElementById('tab-' + id).classList.toggle('active', id === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Data: Tab 1 (6 Core Past Verbs)
+    const pastVerbs = [
+      { emoji: '🌳', present: 'go', past: 'went', sentence: 'Yesterday, I went to the park.', oromo: 'Kaleessa gara paarkii dhaqe.' },
+      { emoji: '🥔', present: 'eat', past: 'ate', sentence: 'Today, I ate potato and bread.', oromo: 'Har\'a mosee fi daabboo nyaadhe.' },
+      { emoji: '☕', present: 'drink', past: 'drank', sentence: 'I drank coffee this morning.', oromo: 'Ganama kana buna dhuge.' },
+      { emoji: '📱', present: 'watch', past: 'watched', sentence: 'I watched my phone.', oromo: 'Bilbila koo ilaale.' },
+      { emoji: '⚽', present: 'play', past: 'played', sentence: 'I played football yesterday.', oromo: 'Kaleessa kubbaa miilaa taphadhe.' },
+      { emoji: '🏠', present: 'stay', past: 'stayed', sentence: 'I stayed at home.', oromo: 'Mana keessa ture.' }
+    ];
+
+    function renderVerbs() {
+      const grid = document.getElementById('verbs-grid');
+      grid.innerHTML = pastVerbs.map(v => `
+        <div class="solid-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-3xl">${v.emoji}</span>
+            <div class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900">
+              ${v.present} ➡️ <span class="text-emerald-700">${v.past}</span>
+            </div>
+          </div>
+          <div class="text-base font-extrabold text-slate-900">${v.sentence}</div>
+          <div class="oromo-text text-xs font-bold text-amber-800">🇪🇹 ${v.oromo}</div>
+          <div class="flex gap-2 pt-1">
+            <button onclick="speakText('${v.sentence.replace(/'/g, "\\'")}', 0.72); addXP(2);" class="btn-tap flex-1 py-2 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold">
+              🐢 Slow
+            </button>
+            <button onclick="speakText('${v.sentence.replace(/'/g, "\\'")}', 0.98); addXP(2);" class="btn-tap flex-1 py-2 rounded-xl bg-emerald-700 text-white text-xs font-extrabold">
+              🔊 Normal
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Data: Tab 2 (Didn't & Questions)
+    const didntItems = [
+      {
+        q: 'Did you go to the gym?',
+        yes: 'Yes, I did. I went to the gym.',
+        no: "No, I didn't. I didn't go to the gym.",
+        oromo: 'Gara jiimii dhaqxee?'
+      },
+      {
+        q: 'Did you eat chicken today?',
+        yes: 'Yes, I did. I ate chicken.',
+        no: "No, I didn't. I didn't eat chicken.",
+        oromo: 'Har\'a foon lukkuu nyaattee?'
+      },
+      {
+        q: 'Did you watch TV yesterday?',
+        yes: 'Yes, I did. I watched TV.',
+        no: "No, I didn't. I didn't watch TV.",
+        oromo: 'Kaleessa TV ilaaltee?'
+      },
+      {
+        q: 'Did you play football?',
+        yes: 'Yes, I did. I played football.',
+        no: "No, I didn't. I didn't play football.",
+        oromo: 'Kubbaa miilaa taphattee?'
+      }
+    ];
+
+    function renderDidnt() {
+      const container = document.getElementById('didnt-cards');
+      container.innerHTML = didntItems.map(item => `
+        <div class="solid-card p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="text-base font-extrabold text-slate-900">❓ ${item.q}</div>
+            <button onclick="speakText('${item.q.replace(/'/g, "\\'")}', 0.85)" class="btn-tap px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-extrabold">🔊</button>
+          </div>
+          <div class="oromo-text text-xs font-bold text-amber-800">🇪🇹 ${item.oromo}</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button onclick="speakText('${item.yes.replace(/'/g, "\\'")}', 0.8); addXP(3);" class="btn-tap text-left p-3 rounded-xl bg-emerald-50 border-2 border-emerald-200 text-emerald-900 text-xs sm:text-sm font-bold">
+              ✅ ${item.yes}
+            </button>
+            <button onclick="speakText('${item.no.replace(/'/g, "\\'")}', 0.8); addXP(3);" class="btn-tap text-left p-3 rounded-xl bg-rose-50 border-2 border-rose-200 text-rose-900 text-xs sm:text-sm font-bold">
+              ❌ ${item.no}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Data: Tab 3 (5 Clean Upgrades from Dec 1)
+    const cleanUpgrades = [
+      { old: "I'm eating a potato and a bread.", clean: 'I ate potato and bread.', oromo: 'Mosee fi daabboo nyaadhe.' },
+      { old: 'Not going to the gym.', clean: "No, I didn't. I didn't go to the gym.", oromo: 'Lakki, gara jiimii hin dhaqne.' },
+      { old: 'Yesterday I went outside parking.', clean: 'Yesterday, I went to the park.', oromo: 'Kaleessa gara paarkii dhaqe.' },
+      { old: 'We are after going to a restaurant yesterday.', clean: 'Yesterday, I went to a restaurant.', oromo: 'Kaleessa gara mana nyaataa dhaqe.' },
+      { old: 'Going to a restaurant. Your neighborhood.', clean: 'I went to a restaurant in my neighborhood.', oromo: 'Mana nyaataa naannoo koo jiru dhaqe.' }
+    ];
+
+    function renderUpgrades() {
+      const list = document.getElementById('upgrades-list');
+      list.innerHTML = cleanUpgrades.map((u, idx) => `
+        <div class="solid-card p-4 space-y-2.5">
+          <div class="text-xs font-extrabold text-slate-400">UPGRADE #${idx + 1}</div>
+          <div class="text-sm font-bold text-rose-700 line-through">❌ ${u.old}</div>
+          <div class="text-base font-extrabold text-emerald-800">✅ ${u.clean}</div>
+          <div class="oromo-text text-xs font-bold text-amber-800">🇪🇹 ${u.oromo}</div>
+          <div class="flex gap-2 pt-1">
+            <button onclick="speakText('${u.clean.replace(/'/g, "\\'")}', 0.72); addXP(3);" class="btn-tap px-4 py-2 rounded-xl bg-amber-100 border border-amber-300 text-amber-900 text-xs font-extrabold">
+              🐢 Slow
+            </button>
+            <button onclick="speakText('${u.clean.replace(/'/g, "\\'")}', 0.95); addXP(3);" class="btn-tap px-4 py-2 rounded-xl bg-emerald-700 text-white text-xs font-extrabold">
+              🔊 Normal
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Data: Tab 4 (Sentence Builder)
+    const buildChallenges = [
+      { prompt: 'Say you went to the park yesterday:', words: ['Yesterday,', 'I', 'went', 'to', 'the', 'park.'], oromo: 'Kaleessa gara paarkii dhaqe.' },
+      { prompt: 'Say you ate potato and bread:', words: ['I', 'ate', 'potato', 'and', 'bread.'], oromo: 'Mosee fi daabboo nyaadhe.' },
+      { prompt: 'Say you did NOT go to the gym:', words: ['I', "didn't", 'go', 'to', 'the', 'gym.'], oromo: 'Gara jiimii hin dhaqne.' },
+      { prompt: 'Say you drank coffee:', words: ['I', 'drank', 'coffee', 'this', 'morning.'], oromo: 'Ganama kana buna dhuge.' },
+      { prompt: 'Say you stayed at home:', words: ['Yesterday,', 'I', 'stayed', 'at', 'home.'], oromo: 'Kaleessa mana keessa ture.' },
+      { prompt: 'Say you went to a restaurant:', words: ['I', 'went', 'to', 'a', 'restaurant.'], oromo: 'Gara mana nyaataa dhaqe.' }
+    ];
+
+    let buildIdx = 0;
+    let selectedWords = [];
+    let shuffledBank = [];
+
+    function initBuild() {
+      const item = buildChallenges[buildIdx];
+      document.getElementById('build-progress').textContent = `${buildIdx + 1} / ${buildChallenges.length}`;
+      document.getElementById('build-prompt').textContent = item.prompt;
+      document.getElementById('build-oromo').textContent = '🇪🇹 ' + item.oromo;
+      selectedWords = [];
+      shuffledBank = item.words.map((w, i) => ({ word: w, id: i, used: false })).sort(() => Math.random() - 0.5);
+      document.getElementById('build-feedback').classList.add('hidden');
+      document.getElementById('build-next-btn').classList.add('hidden');
+      renderBuildUI();
+    }
+
+    function renderBuildUI() {
+      const ans = document.getElementById('build-answer');
+      ans.innerHTML = selectedWords.length === 0
+        ? '<span class="text-xs font-bold text-slate-400">Tap words below...</span>'
+        : selectedWords.map((item, idx) => `
+          <button onclick="removeBuildWord(${idx})" class="btn-tap px-3 py-1.5 rounded-xl bg-emerald-700 text-white text-sm font-extrabold">
+            ${item.word}
+          </button>
+        `).join('');
+
+      const bank = document.getElementById('build-bank');
+      bank.innerHTML = shuffledBank.map((item, idx) => `
+        <button onclick="pickBuildWord(${idx})" ${item.used ? 'disabled' : ''} class="btn-tap px-3.5 py-2 rounded-xl border-2 border-emerald-200 bg-white text-slate-800 text-sm font-extrabold ${item.used ? 'opacity-30' : ''}">
+          ${item.word}
+        </button>
+      `).join('');
+    }
+
+    function pickBuildWord(bankIdx) {
+      if (shuffledBank[bankIdx].used) return;
+      shuffledBank[bankIdx].used = true;
+      selectedWords.push(shuffledBank[bankIdx]);
+      renderBuildUI();
+    }
+
+    function removeBuildWord(ansIdx) {
+      const removed = selectedWords.splice(ansIdx, 1)[0];
+      const bankItem = shuffledBank.find(b => b.id === removed.id);
+      if (bankItem) bankItem.used = false;
+      renderBuildUI();
+    }
+
+    function clearBuild() {
+      selectedWords = [];
+      shuffledBank.forEach(b => b.used = false);
+      document.getElementById('build-feedback').classList.add('hidden');
+      renderBuildUI();
+    }
+
+    function checkBuild() {
+      const target = buildChallenges[buildIdx].words.join(' ');
+      const attempt = selectedWords.map(s => s.word).join(' ');
+      const fb = document.getElementById('build-feedback');
+      fb.classList.remove('hidden');
+
+      if (attempt === target) {
+        fb.className = 'p-3 rounded-xl text-sm font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300';
+        fb.textContent = '🎉 Great job! Say it aloud twice: "' + target + '"';
+        speakText(target, 0.85);
+        addXP(10);
+        document.getElementById('build-next-btn').classList.remove('hidden');
+        if (typeof confetti === 'function') confetti({ particleCount: 40, spread: 55, origin: { y: 0.7 } });
+      } else {
+        fb.className = 'p-3 rounded-xl text-sm font-extrabold bg-rose-100 text-rose-900 border border-rose-300';
+        fb.textContent = 'Not quite! Tap Clear and try again.';
+      }
+    }
+
+    function nextBuild() {
+      buildIdx = (buildIdx + 1) % buildChallenges.length;
+      initBuild();
+    }
+
+    // Data: Tab 5 (Quiz)
+    const quizQuestions = [
+      {
+        q: 'What did you eat today?',
+        oromo: 'Har\'a maal nyaatte?',
+        options: ["I'm eating potato and bread.", 'I ate potato and bread.'],
+        correct: 1
+      },
+      {
+        q: 'Did you go to the gym?',
+        oromo: 'Gara jiimii dhaqxee?',
+        options: ["No, I didn't. I didn't go to the gym.", 'Not going to the gym.'],
+        correct: 0
+      },
+      {
+        q: 'What did you do yesterday?',
+        oromo: 'Kaleessa maal hojjette?',
+        options: ['Yesterday, I went to the park.', 'Yesterday I went outside parking.'],
+        correct: 0
+      },
+      {
+        q: 'Did you drink coffee this morning?',
+        oromo: 'Ganama kana buna dhugdee?',
+        options: ['Yes, I did. I drank coffee.', 'Yes, I do. I drinking coffee.'],
+        correct: 0
+      },
+      {
+        q: 'Choose the clean sentence:',
+        oromo: 'Hima sirrii filadhu:',
+        options: ["I didn't went to the market.", "I didn't go to the market."],
+        correct: 1
+      },
+      {
+        q: 'What did you do at home?',
+        oromo: 'Mana keessatti maal hojjette?',
+        options: ['I watched my phone.', 'I watching my phone yesterday.'],
+        correct: 0
+      }
+    ];
+
+    let quizIdx = 0;
+    let quizAnswered = false;
+
+    function initQuiz() {
+      quizAnswered = false;
+      const item = quizQuestions[quizIdx];
+      document.getElementById('quiz-progress').textContent = `${quizIdx + 1} / ${quizQuestions.length}`;
+      document.getElementById('quiz-question').textContent = item.q;
+      document.getElementById('quiz-oromo').textContent = '🇪🇹 ' + item.oromo;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const opts = document.getElementById('quiz-options');
+      opts.innerHTML = item.options.map((opt, idx) => `
+        <button onclick="answerQuiz(${idx})" class="btn-tap w-full text-left p-4 rounded-xl border-2 border-emerald-200 bg-white text-slate-900 font-extrabold text-sm sm:text-base hover:bg-emerald-50">
+          ${idx === 0 ? 'A.' : 'B.'} ${opt}
+        </button>
+      `).join('');
+    }
+
+    function answerQuiz(choiceIdx) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+      const item = quizQuestions[quizIdx];
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+
+      if (choiceIdx === item.correct) {
+        fb.className = 'p-3 rounded-xl text-sm font-extrabold bg-emerald-100 text-emerald-900 border border-emerald-300';
+        fb.textContent = '🌟 Clean English! Say it twice!';
+        speakText(item.options[item.correct], 0.85);
+        addXP(10);
+        if (typeof confetti === 'function') confetti({ particleCount: 45, spread: 60, origin: { y: 0.7 } });
+      } else {
+        fb.className = 'p-3 rounded-xl text-sm font-extrabold bg-rose-100 text-rose-900 border border-rose-300';
+        fb.textContent = 'Good try! The clean sentence is: "' + item.options[item.correct] + '"';
+        speakText(item.options[item.correct], 0.8);
+      }
+      document.getElementById('quiz-next-btn').classList.remove('hidden');
+    }
+
+    function nextQuiz() {
+      quizIdx = (quizIdx + 1) % quizQuestions.length;
+      initQuiz();
+    }
+
+    // Initialize
+    renderVerbs();
+    renderDidnt();
+    renderUpgrades();
+    initBuild();
+    initQuiz();
+  </script>
+</body>
+</html>
