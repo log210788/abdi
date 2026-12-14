@@ -1,0 +1,476 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Town Grid Map — Abdi's Directions Practice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+    }
+    .grid-board {
+      position: relative;
+      width: 100%;
+      max-width: 960px;
+      aspect-ratio: 16 / 10;
+      background: #dcfce7;
+      border-radius: 20px;
+      border: 4px solid #334155;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+      user-select: none;
+    }
+    .road-h {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 11%;
+      background: #475569;
+      border-top: 3px solid #cbd5e1;
+      border-bottom: 3px solid #cbd5e1;
+    }
+    .road-h::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      border-top: 3px dashed #f8fafc;
+      opacity: 0.7;
+    }
+    .road-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 7.5%;
+      background: #475569;
+      border-left: 3px solid #cbd5e1;
+      border-right: 3px solid #cbd5e1;
+    }
+    .road-v::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      border-left: 3px dashed #f8fafc;
+      opacity: 0.7;
+    }
+    .intersection {
+      position: absolute;
+      width: 7.5%;
+      height: 11%;
+      background: #475569;
+      z-index: 2;
+      cursor: pointer;
+    }
+    .intersection:hover {
+      background: #64748b;
+    }
+    .building-card {
+      position: absolute;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.2);
+      border: 3px solid rgba(255,255,255,0.9);
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      z-index: 5;
+    }
+    .building-card:hover {
+      transform: scale(1.05);
+      z-index: 15;
+    }
+    .building-card.selected {
+      ring: 4px solid #facc15;
+      box-shadow: 0 0 0 4px #facc15, 0 10px 25px rgba(250, 204, 21, 0.5);
+      transform: scale(1.06);
+      z-index: 16;
+    }
+    .walker {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      margin-top: -22px;
+      z-index: 30;
+      transition: left 0.25s ease, top 0.25s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+    @media print {
+      body { background: #fff; color: #000; }
+      .no-print { display: none !important; }
+      .grid-board { box-shadow: none; max-width: 100%; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="no-print h-16 bg-slate-900 border-b border-slate-800 px-4 sm:px-6 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-sky-500 text-slate-950 font-extrabold text-lg">🗺️</span>
+      <div>
+        <h1 class="text-sm sm:text-base font-bold text-white leading-tight">Town Grid Map — Abdi's Practice</h1>
+        <p class="text-xs text-slate-400">Move the walker, ask "Where is...?", &amp; practice prepositions</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <a href="abdi-directions-lesson.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+        🖼️ Signage Slides
+      </a>
+      <a href="grid-game.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white transition">
+        🎲 Grid Game
+      </a>
+      <a href="canvas.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
+        🧩 Canvas &amp; Oromo
+      </a>
+      <button onclick="clearPath()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+        🧹 Clear Path
+      </button>
+      <button onclick="resetWalker()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+        ↺ Reset Start
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-5 p-4 sm:p-6 max-w-[1440px] w-full mx-auto">
+
+    <!-- Left: Interactive Grid Map -->
+    <div class="flex-1 w-full flex flex-col items-center justify-center">
+      <!-- Coordinate Header (A - E) -->
+      <div class="w-full max-w-[960px] grid grid-cols-5 text-center text-xs font-extrabold text-slate-400 mb-1.5 px-6">
+        <span>Col 1 (A)</span>
+        <span>Col 2 (B)</span>
+        <span>Col 3 (C)</span>
+        <span>Col 4 (D)</span>
+        <span>Col 5 (E)</span>
+      </div>
+
+      <div id="grid-board" class="grid-board">
+        <!-- Horizontal Roads (Rows: 12%, 44%, 76%) -->
+        <div class="road-h" style="top: 12%;"></div>
+        <div class="road-h" style="top: 44%;"></div>
+        <div class="road-h" style="top: 76%;"></div>
+
+        <!-- Vertical Roads (Cols: 8%, 28%, 48%, 68%, 86%) -->
+        <div class="road-v" style="left: 8%;"></div>
+        <div class="road-v" style="left: 28%;"></div>
+        <div class="road-v" style="left: 48%;"></div>
+        <div class="road-v" style="left: 68%;"></div>
+        <div class="road-v" style="left: 86%;"></div>
+
+        <!-- Street Name Labels -->
+        <div class="absolute top-[14.5%] left-[17%] z-10 px-2 py-0.5 rounded bg-slate-900/80 text-[10px] font-bold text-amber-300 tracking-wider">NORTH STREET</div>
+        <div class="absolute top-[46.5%] left-[36%] z-10 px-2 py-0.5 rounded bg-slate-900/80 text-[10px] font-bold text-amber-300 tracking-wider">MAIN STREET</div>
+        <div class="absolute top-[78.5%] left-[56%] z-10 px-2 py-0.5 rounded bg-slate-900/80 text-[10px] font-bold text-amber-300 tracking-wider">SOUTH STREET</div>
+
+        <div class="absolute top-[28%] left-[5.5%] z-10 -rotate-90 px-2 py-0.5 rounded bg-slate-900/80 text-[10px] font-bold text-sky-300 tracking-wider">OAK AVE</div>
+        <div class="absolute top-[60%] left-[45.5%] z-10 -rotate-90 px-2 py-0.5 rounded bg-slate-900/80 text-[10px] font-bold text-sky-300 tracking-wider">PARK AVE</div>
+
+        <!-- START OF THE ROAD marker at bottom-left (col 0, row 2) -->
+        <div class="absolute left-[1.2%] top-[76.5%] z-20 px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-extrabold shadow border border-white">
+          ▶ START
+        </div>
+
+        <!-- END OF THE ROAD (Dead-end barrier) at top-right (col 4, row 0) -->
+        <div class="absolute left-[93.8%] top-[12.5%] z-20 px-1.5 py-1 rounded-lg bg-red-600 text-white text-[10px] font-extrabold shadow border border-white text-center leading-tight">
+          ⛔<br>END
+        </div>
+
+        <!-- SVG Layer for Dotted Breadcrumb Path -->
+        <svg id="path-svg" viewBox="0 0 1000 625" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none z-20"></svg>
+
+        <!-- Buildings Container -->
+        <div id="buildings-layer"></div>
+
+        <!-- Intersections Container -->
+        <div id="intersections-layer"></div>
+
+        <!-- Walker Token -->
+        <div id="walker" class="walker">
+          <div class="w-11 h-11 rounded-full bg-amber-400 border-4 border-white shadow-xl flex items-center justify-center relative">
+            <svg viewBox="0 0 24 24" class="w-6 h-6 text-slate-950 fill-current">
+              <path d="M12 2L4 20l8-4 8 4L12 2z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Quick Legend -->
+      <div class="w-full max-w-[960px] mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 px-2">
+        <span>💡 <strong>Click any building</strong> to highlight it for <em>"Where is...?"</em> • <strong>Click any intersection</strong> to jump there</span>
+        <span id="walker-status" class="font-mono text-emerald-400 font-semibold">Position: (Col 1, South St) • Facing: UP ↑</span>
+      </div>
+    </div>
+
+    <!-- Right: Teacher & Student Control Panel -->
+    <aside class="no-print w-full lg:w-80 shrink-0 flex flex-col gap-4">
+
+      <!-- Movement Controls -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-extrabold text-white uppercase tracking-wider">🎮 Move Walker</h2>
+          <span class="text-[11px] text-slate-400">Arrow Keys / WASD</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div></div>
+          <button onclick="moveForward()" class="py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow transition active:scale-95">
+            ↑ Go Forward
+          </button>
+          <div></div>
+
+          <button onclick="turnLeft()" class="py-2.5 px-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow transition active:scale-95">
+            ↶ Turn Left
+          </button>
+          <button onclick="turnAround()" class="py-2.5 px-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shadow transition active:scale-95">
+            ↻ Turn Around
+          </button>
+          <button onclick="turnRight()" class="py-2.5 px-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow transition active:scale-95">
+            ↷ Turn Right
+          </button>
+
+          <div></div>
+          <button onclick="moveBackward()" class="py-2.5 px-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs shadow transition active:scale-95">
+            ↓ Go Backwards
+          </button>
+          <div></div>
+        </div>
+      </div>
+
+      <!-- Selected Place Info -->
+      <div id="selected-box" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg">
+        <h2 class="text-sm font-extrabold text-amber-300 uppercase tracking-wider mb-1">📍 Selected Place</h2>
+        <p id="selected-info" class="text-sm text-slate-300">Click any building on the map to see spatial clues (<em>next to, in between, opposite, nearby, far away</em>).</p>
+      </div>
+
+      <!-- Practice Missions -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg flex-1">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-sm font-extrabold text-white uppercase tracking-wider">🎯 Practice Missions</h2>
+          <button onclick="nextMission()" class="text-xs font-bold text-sky-400 hover:text-sky-300">Next →</button>
+        </div>
+        <div id="mission-card" class="bg-slate-800/80 border border-slate-700 rounded-xl p-3.5 text-sm text-slate-200 leading-relaxed"></div>
+        <div class="mt-3 flex flex-wrap gap-1.5">
+          <button onclick="setMission(0)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 border border-slate-700">1. Next to</button>
+          <button onclick="setMission(1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 border border-slate-700">2. In between</button>
+          <button onclick="setMission(2)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 border border-slate-700">3. Opposite</button>
+          <button onclick="setMission(3)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 border border-slate-700">4. End of road</button>
+          <button onclick="setMission(4)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-300 border border-slate-700">5. Far away</button>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <script>
+    // Grid intersection centers (percentage of board)
+    const colsX = [11.75, 31.75, 51.75, 71.75, 89.75]; // 5 vertical roads
+    const rowsY = [17.5, 49.5, 81.5]; // 3 horizontal roads
+    const colNames = ['Oak Ave (Col 1)', 'Col 2', 'Park Ave (Col 3)', 'Col 4', 'Col 5'];
+    const rowNames = ['North St', 'Main St', 'South St'];
+
+    // Buildings placed cleanly inside the city blocks between roads
+    const buildings = [
+      // Top Block Row (between North St 12-23% and Main St 44-55%)
+      { id: 'bank', name: 'Bank', emoji: '🏦', x: 16.5, y: 25, w: 10.5, h: 16.5, bg: 'bg-slate-200 text-slate-900',
+        clues: 'Next to the Bakery (on the left) • Opposite the Bus Stop' },
+      { id: 'bakery', name: 'Bakery', emoji: '🥐', x: 36.5, y: 25, w: 10.5, h: 16.5, bg: 'bg-amber-200 text-amber-950',
+        clues: 'In between the Bank and the Park • On the corner of Park Ave & Main St' },
+      { id: 'park', name: 'Park', emoji: '🌳', x: 56.5, y: 25, w: 10.5, h: 16.5, bg: 'bg-emerald-200 text-emerald-950',
+        clues: 'Next to the Bakery • Opposite the School' },
+      { id: 'station', name: 'Train Station', emoji: '🚆', x: 76.2, y: 25, w: 9.2, h: 16.5, bg: 'bg-rose-200 text-rose-950',
+        clues: 'Far away from Start! • Near the End of the Road (North St)' },
+
+      // Middle Block Row (between Main St 44-55% and South St 76-87%)
+      { id: 'bus', name: 'Bus Stop', emoji: '🚌', x: 16.5, y: 57, w: 10.5, h: 16.5, bg: 'bg-sky-200 text-sky-950',
+        clues: 'Nearby from Start! • Opposite the Bank • On the corner' },
+      { id: 'cafe', name: 'Café', emoji: '☕', x: 36.5, y: 57, w: 10.5, h: 16.5, bg: 'bg-orange-200 text-orange-950',
+        clues: 'Opposite the Library • Next to the Bookshop' },
+      { id: 'bookshop', name: 'Bookshop', emoji: '📚', x: 56.5, y: 57, w: 5.0, h: 16.5, bg: 'bg-indigo-200 text-indigo-950',
+        clues: 'In between the Café and the Cinema!' },
+      { id: 'cinema', name: 'Cinema', emoji: '🎬', x: 62.0, y: 57, w: 5.0, h: 16.5, bg: 'bg-purple-200 text-purple-950',
+        clues: 'Next to the Bookshop • On the corner' },
+      { id: 'school', name: 'School', emoji: '🏫', x: 76.2, y: 57, w: 9.2, h: 16.5, bg: 'bg-yellow-200 text-yellow-950',
+        clues: 'Opposite the Park • Far away from Start' },
+
+      // Top Edge Row (above North St 0-11%)
+      { id: 'library', name: 'Library', emoji: '🏛️', x: 36.5, y: 1.5, w: 10.5, h: 9.2, bg: 'bg-blue-200 text-blue-950',
+        clues: 'Opposite the Bakery (across North St)' },
+      { id: 'hospital', name: 'Hospital', emoji: '🏥', x: 56.5, y: 1.5, w: 10.5, h: 9.2, bg: 'bg-red-200 text-red-950',
+        clues: 'Next to the Library • Opposite the Park' },
+
+      // Bottom Edge Row (below South St 88-99%)
+      { id: 'supermarket', name: 'Supermarket', emoji: '🛒', x: 16.5, y: 89, w: 10.5, h: 9.5, bg: 'bg-teal-200 text-teal-950',
+        clues: 'Nearby from Start • Right-hand side if walking East on South St' },
+      { id: 'postoffice', name: 'Post Office', emoji: '📮', x: 36.5, y: 89, w: 10.5, h: 9.5, bg: 'bg-pink-200 text-pink-950',
+        clues: 'Next to the Supermarket • Opposite the Café' }
+    ];
+
+    const missions = [
+      {
+        title: 'Mission 1: "Next to" & "Nearby"',
+        text: 'Ask Abdi: <em>"Where is the Bus Stop?"</em><br>Walk from <strong>Start</strong> to the <strong>Bus Stop</strong>. Notice it is <strong>nearby</strong> and <strong>on the corner</strong>!'
+      },
+      {
+        title: 'Mission 2: "In between"',
+        text: 'Ask Abdi: <em>"What is in between the Café and the Cinema?"</em><br>Guide the walker along <strong>Main Street</strong> to find the <strong>Bookshop</strong>!'
+      },
+      {
+        title: 'Mission 3: "Opposite"',
+        text: 'Stand on <strong>North Street</strong> by the <strong>Bakery</strong>. Ask: <em>"What is opposite the Bakery?"</em> (The <strong>Library</strong>!)'
+      },
+      {
+        title: 'Mission 4: "End of the road"',
+        text: 'Walk to <strong>North Street</strong> and <strong>keep going</strong> past the Library and Hospital until you hit the <strong>End of the road</strong> (⛔)!'
+      },
+      {
+        title: 'Mission 5: "Far away"',
+        text: 'From <strong>Start</strong>, the <strong>Train Station</strong> is <strong>far away</strong>. Practice giving step-by-step directions: <em>"Go forward, turn right, go past..."</em>'
+      }
+    ];
+
+    // Walker state: grid (col 0..4, row 0..2), dir: 0=UP, 1=RIGHT, 2=DOWN, 3=LEFT
+    let walker = { col: 0, row: 2, dir: 0 };
+    let pathHistory = [{ col: 0, row: 2 }];
+    let currentMission = 0;
+    let selectedId = null;
+
+    function initMap() {
+      const bLayer = document.getElementById('buildings-layer');
+      bLayer.innerHTML = buildings.map(b => `
+        <div id="bld-${b.id}" onclick="selectBuilding('${b.id}')"
+          class="building-card ${b.bg}"
+          style="left:${b.x}%; top:${b.y}%; width:${b.w}%; height:${b.h}%;">
+          <span class="text-lg sm:text-2xl leading-none">${b.emoji}</span>
+          <span class="text-[10px] sm:text-xs font-extrabold leading-tight mt-0.5">${b.name}</span>
+        </div>
+      `).join('');
+
+      const iLayer = document.getElementById('intersections-layer');
+      let iHtml = '';
+      for (let r = 0; r < rowsY.length; r++) {
+        for (let c = 0; c < colsX.length; c++) {
+          iHtml += `<div onclick="jumpTo(${c}, ${r})" class="intersection" style="left:${colsX[c] - 3.75}%; top:${rowsY[r] - 5.5}%;" title="Jump to ${colNames[c]}, ${rowNames[r]}"></div>`;
+        }
+      }
+      iLayer.innerHTML = iHtml;
+
+      setMission(0);
+      renderWalker();
+    }
+
+    function selectBuilding(id) {
+      if (selectedId) {
+        document.getElementById('bld-' + selectedId)?.classList.remove('selected');
+      }
+      selectedId = id;
+      const b = buildings.find(x => x.id === id);
+      document.getElementById('bld-' + id)?.classList.add('selected');
+      document.getElementById('selected-info').innerHTML = `
+        <div class="text-base font-extrabold text-white mb-1">${b.emoji} ${b.name}</div>
+        <div class="text-xs text-slate-300 leading-relaxed">${b.clues}</div>
+      `;
+    }
+
+    function renderWalker() {
+      const el = document.getElementById('walker');
+      el.style.left = colsX[walker.col] + '%';
+      el.style.top = rowsY[walker.row] + '%';
+      el.style.transform = `rotate(${walker.dir * 90}deg)`;
+
+      const dirLabels = ['UP ↑', 'RIGHT →', 'DOWN ↓', 'LEFT ←'];
+      document.getElementById('walker-status').textContent =
+        `Position: (${colNames[walker.col]}, ${rowNames[walker.row]}) • Facing: ${dirLabels[walker.dir]}`;
+
+      // Draw SVG path
+      const svg = document.getElementById('path-svg');
+      if (pathHistory.length > 1) {
+        const pts = pathHistory.map(p => `${colsX[p.col] * 10},${rowsY[p.row] * 6.25}`).join(' ');
+        svg.innerHTML = `<polyline points="${pts}" fill="none" stroke="#facc15" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 12" />`;
+      } else {
+        svg.innerHTML = '';
+      }
+    }
+
+    function moveStep(delta) {
+      const dirs = [
+        { dc: 0, dr: -1 }, // UP
+        { dc: 1, dr: 0 },  // RIGHT
+        { dc: 0, dr: 1 },  // DOWN
+        { dc: -1, dr: 0 }  // LEFT
+      ];
+      const d = dirs[walker.dir];
+      const nc = walker.col + d.dc * delta;
+      const nr = walker.row + d.dr * delta;
+      if (nc >= 0 && nc < colsX.length && nr >= 0 && nr < rowsY.length) {
+        walker.col = nc;
+        walker.row = nr;
+        pathHistory.push({ col: nc, row: nr });
+        renderWalker();
+      }
+    }
+
+    function moveForward() { moveStep(1); }
+    function moveBackward() { moveStep(-1); }
+    function turnLeft() { walker.dir = (walker.dir + 3) % 4; renderWalker(); }
+    function turnRight() { walker.dir = (walker.dir + 1) % 4; renderWalker(); }
+    function turnAround() { walker.dir = (walker.dir + 2) % 4; renderWalker(); }
+
+    function jumpTo(c, r) {
+      walker.col = c;
+      walker.row = r;
+      pathHistory.push({ col: c, row: r });
+      renderWalker();
+    }
+
+    function clearPath() {
+      pathHistory = [{ col: walker.col, row: walker.row }];
+      renderWalker();
+    }
+
+    function resetWalker() {
+      walker = { col: 0, row: 2, dir: 0 };
+      pathHistory = [{ col: 0, row: 2 }];
+      renderWalker();
+    }
+
+    function setMission(idx) {
+      currentMission = idx;
+      const m = missions[idx];
+      document.getElementById('mission-card').innerHTML = `
+        <div class="font-extrabold text-emerald-300 mb-1">${m.title}</div>
+        <p>${m.text}</p>
+      `;
+    }
+
+    function nextMission() {
+      setMission((currentMission + 1) % missions.length);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' || e.key.toLowerCase() === 'w') { e.preventDefault(); moveForward(); }
+      else if (e.key === 'ArrowDown' || e.key.toLowerCase() === 's') { e.preventDefault(); moveBackward(); }
+      else if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') { e.preventDefault(); turnLeft(); }
+      else if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') { e.preventDefault(); turnRight(); }
+    });
+
+    initMap();
+  </script>
+</body>
+</html>
