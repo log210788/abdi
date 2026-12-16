@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%">
+  <defs>
+    <filter id="bShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0f172a" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- Grass Town Base -->
+  <rect width="900" height="560" rx="28" fill="#dcfce7" stroke="#16a34a" stroke-width="6"/>
+
+  <!-- Horizontal Main Street -->
+  <rect x="20" y="218" width="860" height="92" rx="12" fill="#334155"/>
+  <line x1="36" y1="264" x2="864" y2="264" stroke="#facc15" stroke-width="5" stroke-dasharray="22 16"/>
+  <text x="155" y="256" font-family="'Outfit',sans-serif" font-size="16" font-weight="800" fill="#fde047" letter-spacing="2">MAIN STREET</text>
+  <text x="745" y="256" font-family="'Outfit',sans-serif" font-size="16" font-weight="800" fill="#fde047" letter-spacing="2">MAIN STREET</text>
+
+  <!-- Vertical Center Road (King Road) -->
+  <rect x="404" y="20" width="92" height="520" rx="12" fill="#334155"/>
+  <line x1="450" y1="36" x2="450" y2="500" stroke="#ffffff" stroke-width="5" stroke-dasharray="20 16"/>
+
+  <!-- Intersection Box -->
+  <rect x="404" y="218" width="92" height="92" fill="#475569"/>
+
+  <!-- TOP ROW BUILDINGS (North of Main Street) -->
+  <!-- 1. Coffee Shop (Top Left) -->
+  <g filter="url(#bShadow)" transform="translate(42, 42)">
+    <rect width="166" height="148" rx="20" fill="#fffbeb" stroke="#b45309" stroke-width="5"/>
+    <rect x="14" y="14" width="138" height="36" rx="10" fill="#78350f"/>
+    <text x="83" y="38" font-family="'Outfit',sans-serif" font-size="17" font-weight="800" text-anchor="middle" fill="#fde68a">☕ COFFEE SHOP</text>
+    <text x="83" y="96" font-size="42" text-anchor="middle">☕</text>
+    <text x="83" y="132" font-family="'Plus Jakarta Sans',sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#78350f">Manna Bunaa</text>
+  </g>
+
+  <!-- 2. Park (Top Left-Center, NEXT TO Coffee Shop!) -->
+  <g filter="url(#bShadow)" transform="translate(224, 42)">
+    <rect width="162" height="148" rx="20" fill="#bbf7d0" stroke="#15803d" stroke-width="5"/>
+    <rect x="14" y="14" width="134" height="36" rx="10" fill="#14532d"/>
+    <text x="81" y="38" font-family="'Outfit',sans-serif" font-size="18" font-weight="800" text-anchor="middle" fill="#bbf7d0">🌳 THE PARK</text>
+    <text x="81" y="96" font-size="42" text-anchor="middle">🌳</text>
+    <text x="81" y="132" font-family="'Plus Jakarta Sans',sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#14532d">Paarkii</text>
+  </g>
+
+  <!-- 3. Bank (Top Right-Center, NEXT TO Hospital!) -->
+  <g filter="url(#bShadow)" transform="translate(514, 42)">
+    <rect width="162" height="148" rx="20" fill="#fef9c3" stroke="#a16207" stroke-width="5"/>
+    <rect x="14" y="14" width="134" height="36" rx="10" fill="#713f12"/>
+    <text x="81" y="38" font-family="'Outfit',sans-serif" font-size="18" font-weight="800" text-anchor="middle" fill="#fef08a">🏦 THE BANK</text>
+    <text x="81" y="96" font-size="42" text-anchor="middle">🏦</text>
+    <text x="81" y="132" font-family="'Plus Jakarta Sans',sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#713f12">Baankii</text>
+  </g>
+
+  <!-- 4. Hospital (Top Right) -->
+  <g filter="url(#bShadow)" transform="translate(692, 42)">
+    <rect width="166" height="148" rx="20" fill="#f0f9ff" stroke="#0284c7" stroke-width="5"/>
+    <rect x="14" y="14" width="138" height="36" rx="10" fill="#0c4a6e"/>
+    <text x="83" y="38" font-family="'Outfit',sans-serif" font-size="17" font-weight="800" text-anchor="middle" fill="#bae6fd">🏥 HOSPITAL</text>
+    <text x="83" y="96" font-size="42" text-anchor="middle">🏥</text>
+    <text x="83" y="132" font-family="'Plus Jakarta Sans',sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#0c4a6e">Hospitaala</text>
+  </g>
+
+  <!-- BOTTOM ROW BUILDINGS (South of Main Street) -->
+  <!-- 5. Market (Bottom Left) -->
+  <g filter="url(#bShadow)" transform="translate(42, 338)">
+    <rect width="166" height="148" rx="20" fill="#ffedd5" stroke="#ea580c" stroke-width="5"/>
+    <rect x="14" y="14" width="138" height="36" rx="10" fill="#9a3412"/>
+    <text x="83" y="38" font-family="'Outfit',sans-serif" font-size="17" font-weight="800" text-anchor="middle" fill="#fed7aa">🧺 THE MARKET</text>
+    <text x="83" y="96" font-size="42" text-anchor="middle">🧺</text>
+    <text x="83" y="132" font-family="'Plus Jakarta Sans',sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#9a3412">Gabaa</text>
+  </g>
+
+  <!-- 6. Gym (Bottom Left-Center, NEXT TO Market!) -->
+  <g filter="url(#bShadow)" transform="translate(224, 338)">
+    <rect width="162" height="148" rx="20" fill="#ede9fe" stroke="#7c3aed" stroke-width="5"/>
+    <rect x="14" y="14" width="134" height="36" rx="10" fill="#4c1d95"/>
+    <text x="81" y="38" font-family="'Outfit',sans-serif" font-size="18" font-weight="800" text-anchor="middle" fill="#ddd6fe">💪 THE GYM</text>
+    <text x="81" y="96" font-size="42" text-anchor="middle">💪</text>
+    <text x="81" y="132" font-family="'Plus Jakarta Sans',sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#4c1d95">Jiimii</text>
+  </g>
+
+  <!-- 7. Restaurant (Bottom Right-Center, NEXT TO Cinema!) -->
+  <g filter="url(#bShadow)" transform="translate(514, 338)">
+    <rect width="162" height="148" rx="20" fill="#ffe4e6" stroke="#e11d48" stroke-width="5"/>
+    <rect x="14" y="14" width="134" height="36" rx="10" fill="#881337"/>
+    <text x="81" y="38" font-family="'Outfit',sans-serif" font-size="16" font-weight="800" text-anchor="middle" fill="#fecdd3">🍽️ RESTAURANT</text>
+    <text x="81" y="96" font-size="42" text-anchor="middle">🍽️</text>
+    <text x="81" y="132" font-family="'Plus Jakarta Sans',sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#881337">Mana Nyaataa</text>
+  </g>
+
+  <!-- 8. Cinema (Bottom Right) -->
+  <g filter="url(#bShadow)" transform="translate(692, 338)">
+    <rect width="166" height="148" rx="20" fill="#e0e7ff" stroke="#4338ca" stroke-width="5"/>
+    <rect x="14" y="14" width="138" height="36" rx="10" fill="#1e1b4b"/>
+    <text x="83" y="38" font-family="'Outfit',sans-serif" font-size="17" font-weight="800" text-anchor="middle" fill="#c7d2fe">🎬 THE CINEMA</text>
+    <text x="83" y="96" font-size="42" text-anchor="middle">🎬</text>
+    <text x="83" y="132" font-family="'Plus Jakarta Sans',sans-serif" font-size="13" font-weight="800" text-anchor="middle" fill="#1e1b4b">Siinimaa</text>
+  </g>
+
+  <!-- START HERE BADGE AT BOTTOM OF KING ROAD -->
+  <g filter="url(#bShadow)">
+    <rect x="355" y="486" width="190" height="54" rx="27" fill="#16a34a" stroke="#ffffff" stroke-width="5"/>
+    <text x="450" y="520" font-family="'Outfit',sans-serif" font-size="20" font-weight="900" text-anchor="middle" fill="#ffffff">⬆️ START HERE 🚕</text>
+  </g>
+</svg>

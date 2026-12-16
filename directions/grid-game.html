@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Say How to Get There! — Abdi's Grid Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+    }
+    .grid-board {
+      position: relative;
+      width: 100%;
+      max-width: 920px;
+      aspect-ratio: 16 / 10;
+      background: #dcfce7;
+      border-radius: 20px;
+      border: 4px solid #334155;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+      user-select: none;
+    }
+    .river-strip {
+      position: absolute;
+      left: 59.5%;
+      top: 0;
+      bottom: 0;
+      width: 5.5%;
+      background: #38bdf8;
+      border-left: 3px solid #7dd3fc;
+      border-right: 3px solid #7dd3fc;
+      z-index: 1;
+    }
+    .road-h {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 11%;
+      background: #475569;
+      border-top: 3px solid #cbd5e1;
+      border-bottom: 3px solid #cbd5e1;
+      z-index: 2;
+    }
+    .road-h::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      border-top: 3px dashed #f8fafc;
+      opacity: 0.7;
+    }
+    .road-v {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 7.5%;
+      background: #475569;
+      border-left: 3px solid #cbd5e1;
+      border-right: 3px solid #cbd5e1;
+      z-index: 2;
+    }
+    .road-v::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      border-left: 3px dashed #f8fafc;
+      opacity: 0.7;
+    }
+    .building-card {
+      position: absolute;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22);
+      border: 3px solid rgba(255,255,255,0.95);
+      z-index: 6;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .building-card.target-glow {
+      box-shadow: 0 0 0 5px #facc15, 0 0 25px rgba(250, 204, 21, 0.85);
+      transform: scale(1.06);
+      z-index: 15;
+      animation: pulseTarget 1.5s infinite;
+    }
+    @keyframes pulseTarget {
+      0%, 100% { box-shadow: 0 0 0 4px #facc15, 0 0 18px rgba(250, 204, 21, 0.8); }
+      50% { box-shadow: 0 0 0 7px #fde047, 0 0 32px rgba(250, 204, 21, 1); }
+    }
+    .walker {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      margin-left: -22px;
+      margin-top: -22px;
+      z-index: 30;
+      transition: left 0.25s ease, top 0.25s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="h-16 bg-slate-900 border-b border-slate-800 px-4 sm:px-6 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-lg">🎲</span>
+      <div>
+        <h1 class="text-sm sm:text-base font-bold text-white leading-tight">Say How to Get There! — Abdi's Grid Game</h1>
+        <p class="text-xs text-slate-400">Speak the directions aloud &amp; test your path on the town grid</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="px-3 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-extrabold">
+        ⭐ Score: <span id="score-val">0</span>
+      </div>
+      <a href="abdi-directions-lesson.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition">
+        🖼️ Slides
+      </a>
+      <a href="canvas.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
+        🧩 Canvas
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1440px] w-full mx-auto p-4 sm:p-5 flex flex-col gap-5">
+
+    <!-- Top Row: Grid Map + Game Controls -->
+    <div class="flex flex-col lg:flex-row items-center lg:items-stretch justify-center gap-5">
+
+      <!-- Left: Interactive Town Grid -->
+      <div class="flex-1 w-full flex flex-col items-center justify-center">
+        <div class="grid-board">
+          <!-- Blue River -->
+          <div class="river-strip"></div>
+
+          <!-- Horizontal Roads -->
+          <div class="road-h" style="top: 12%;"></div>
+          <div class="road-h" style="top: 44%;"></div>
+          <div class="road-h" style="top: 76%;"></div>
+
+          <!-- Vertical Roads -->
+          <div class="road-v" style="left: 8%;"></div>
+          <div class="road-v" style="left: 28%;"></div>
+          <div class="road-v" style="left: 48%;"></div>
+          <div class="road-v" style="left: 68%;"></div>
+          <div class="road-v" style="left: 86%;"></div>
+
+          <!-- Road Features: Bridges, Traffic Lights, Roundabout, Crosswalk -->
+          <div class="absolute left-[58.5%] top-[10.5%] z-10 px-1.5 py-0.5 rounded bg-red-600 text-white text-[9px] font-extrabold border border-white shadow">🌉 BRIDGE</div>
+          <div class="absolute left-[58.5%] top-[42.5%] z-10 px-1.5 py-0.5 rounded bg-red-600 text-white text-[9px] font-extrabold border border-white shadow">🌉 BRIDGE</div>
+          <div class="absolute left-[29.5%] top-[46.5%] z-10 px-1.5 py-0.5 rounded bg-slate-900 text-amber-300 text-[9px] font-extrabold border border-amber-400 shadow">🚦 LIGHTS</div>
+          <div class="absolute left-[47.5%] top-[13%] z-10 px-1.5 py-0.5 rounded bg-blue-600 text-white text-[9px] font-extrabold border border-white shadow">🔄 ROUNDABOUT</div>
+          <div class="absolute left-[18%] top-[78%] z-10 px-1.5 py-0.5 rounded bg-white text-slate-900 text-[9px] font-extrabold border border-slate-700 shadow">🚸 CROSSWALK</div>
+
+          <!-- Start & End -->
+          <div class="absolute left-[1%] top-[76.5%] z-10 px-2 py-1 rounded-lg bg-emerald-600 text-white text-[10px] font-extrabold border border-white shadow">▶ START</div>
+          <div class="absolute left-[93.8%] top-[12.5%] z-10 px-1.5 py-1 rounded-lg bg-red-600 text-white text-[10px] font-extrabold border border-white shadow text-center leading-tight">⛔<br>END</div>
+
+          <!-- SVG Breadcrumb Path -->
+          <svg id="path-svg" viewBox="0 0 1000 625" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none z-20"></svg>
+
+          <!-- Landmarks -->
+          <div id="buildings-layer"></div>
+
+          <!-- Walker -->
+          <div id="walker" class="walker">
+            <div class="w-11 h-11 rounded-full bg-amber-400 border-4 border-white shadow-xl flex items-center justify-center">
+              <svg viewBox="0 0 24 24" class="w-6 h-6 text-slate-950 fill-current"><path d="M12 2L4 20l8-4 8 4L12 2z"/></svg>
+            </div>
+          </div>
+        </div>
+        <p class="text-xs text-slate-400 mt-2">Use the buttons on the right (or <strong>WASD / Arrow Keys</strong>) as Abdi speaks the directions aloud!</p>
+      </div>
+
+      <!-- Right: Mission & Controls -->
+      <aside class="w-full lg:w-88 shrink-0 flex flex-col gap-3.5 max-w-md lg:max-w-[350px]">
+
+        <!-- Current Mission Card -->
+        <div class="bg-slate-900 border-2 border-amber-400/70 rounded-2xl p-4 shadow-lg">
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">🎯 Current Challenge</span>
+            <button onclick="newMission()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700">
+              🎲 New Place
+            </button>
+          </div>
+          <p id="mission-prompt" class="text-base font-extrabold text-white"></p>
+          <p id="mission-oromo" class="text-xs font-semibold text-emerald-400 mt-1"></p>
+          <div id="feedback-box" class="hidden mt-3 p-2.5 rounded-xl text-xs font-bold"></div>
+        </div>
+
+        <!-- Movement Controls -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg">
+          <div class="grid grid-cols-3 gap-2">
+            <div></div>
+            <button onclick="moveForward()" class="py-2.5 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow active:scale-95">↑ Go Forward</button>
+            <div></div>
+
+            <button onclick="turnLeft()" class="py-2.5 px-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow active:scale-95">↶ Turn Left</button>
+            <button onclick="turnAround()" class="py-2.5 px-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shadow active:scale-95">↻ Turn Around</button>
+            <button onclick="turnRight()" class="py-2.5 px-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow active:scale-95">↷ Turn Right</button>
+
+            <button onclick="resetRound()" class="py-2.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700">↺ Restart</button>
+            <button onclick="moveBackward()" class="py-2.5 px-2 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs shadow active:scale-95">↓ Backwards</button>
+            <button onclick="checkArrival()" class="py-2.5 px-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-extrabold text-xs shadow active:scale-95">🛑 Stop Here!</button>
+          </div>
+        </div>
+
+        <!-- Spoken Route Log -->
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg flex-1">
+          <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">🗣️ Your Spoken Directions Log</h2>
+          <div id="route-log" class="text-xs text-slate-300 space-y-1 max-h-32 overflow-y-auto font-medium">
+            <span class="text-slate-500 italic">Move to start recording your directions...</span>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+
+    <!-- Bottom Row: Visual Vocabulary Cards (Bridge, Road, Traffic Lights, Bus, Crosswalk, Roundabout) -->
+    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">🚦 Road, Bridge &amp; Transport Vocabulary (Picture Cards)</h2>
+          <p class="text-xs text-slate-400">Use these words when explaining how to get there!</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
+        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+          <img src="images/21-bridge.jpg" alt="Bridge" class="w-full h-24 object-cover" />
+          <div class="p-2.5">
+            <div class="text-sm font-extrabold text-white">Bridge</div>
+            <div class="text-xs font-bold text-emerald-400">Riqicha</div>
+          </div>
+        </div>
+        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+          <img src="images/22-road.jpg" alt="Road" class="w-full h-24 object-cover" />
+          <div class="p-2.5">
+            <div class="text-sm font-extrabold text-white">Road</div>
+            <div class="text-xs font-bold text-emerald-400">Daandii</div>
+          </div>
+        </div>
+        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+          <img src="images/23-traffic-lights.jpg" alt="Traffic Lights" class="w-full h-24 object-cover" />
+          <div class="p-2.5">
+            <div class="text-sm font-extrabold text-white">Traffic Lights</div>
+            <div class="text-xs font-bold text-emerald-400">Ibsaa tiraafikaa</div>
+          </div>
+        </div>
+        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+          <img src="images/24-bus.jpg" alt="Bus" class="w-full h-24 object-cover" />
+          <div class="p-2.5">
+            <div class="text-sm font-extrabold text-white">Bus</div>
+            <div class="text-xs font-bold text-emerald-400">Baasii</div>
+          </div>
+        </div>
+        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+          <img src="images/25-crosswalk.jpg" alt="Crosswalk" class="w-full h-24 object-cover" />
+          <div class="p-2.5">
+            <div class="text-sm font-extrabold text-white">Crosswalk</div>
+            <div class="text-xs font-bold text-emerald-400">Bakka qaxxaamuraa</div>
+          </div>
+        </div>
+        <div class="rounded-xl overflow-hidden bg-slate-950 border border-slate-800">
+          <img src="images/26-roundabout.jpg" alt="Roundabout" class="w-full h-24 object-cover" />
+          <div class="p-2.5">
+            <div class="text-sm font-extrabold text-white">Roundabout</div>
+            <div class="text-xs font-bold text-emerald-400">Marfata daandii</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const colsX = [11.75, 31.75, 51.75, 71.75, 89.75];
+    const rowsY = [17.5, 49.5, 81.5];
+
+    // Each building has valid adjacent intersection coordinates (col, row)
+    const targets = [
+      { id: 'bus', name: 'Bus Stop', emoji: '🚌', om: 'Buufata baasii', x: 16.5, y: 57, w: 10.5, h: 16.5, bg: 'bg-sky-200 text-sky-950', validSpots: [[0,1],[1,1],[0,2],[1,2]] },
+      { id: 'bank', name: 'Bank', emoji: '🏦', om: 'Baankii', x: 16.5, y: 25, w: 10.5, h: 16.5, bg: 'bg-slate-200 text-slate-900', validSpots: [[0,0],[1,0],[0,1],[1,1]] },
+      { id: 'bakery', name: 'Bakery', emoji: '🥐', om: 'Mana daabboo', x: 36.5, y: 25, w: 10.5, h: 16.5, bg: 'bg-amber-200 text-amber-950', validSpots: [[1,0],[2,0],[1,1],[2,1]] },
+      { id: 'cafe', name: 'Café', emoji: '☕', om: 'Kaafee', x: 36.5, y: 57, w: 10.5, h: 16.5, bg: 'bg-orange-200 text-orange-950', validSpots: [[1,1],[2,1],[1,2],[2,2]] },
+      { id: 'library', name: 'Library', emoji: '🏛️', om: 'Mana kitaabaa', x: 36.5, y: 1.5, w: 10.5, h: 9.2, bg: 'bg-blue-200 text-blue-950', validSpots: [[1,0],[2,0]] },
+      { id: 'park', name: 'Park', emoji: '🌳', om: 'Paarkii', x: 66.0, y: 25, w: 10.0, h: 16.5, bg: 'bg-emerald-200 text-emerald-950', validSpots: [[2,0],[3,0],[2,1],[3,1]] },
+      { id: 'school', name: 'School', emoji: '🏫', om: 'Mana barumsaa', x: 76.2, y: 57, w: 9.2, h: 16.5, bg: 'bg-yellow-200 text-yellow-950', validSpots: [[3,1],[4,1],[3,2],[4,2]] },
+      { id: 'station', name: 'Train Station', emoji: '🚆', om: 'Buufata baaburaa', x: 76.2, y: 25, w: 9.2, h: 16.5, bg: 'bg-rose-200 text-rose-950', validSpots: [[3,0],[4,0],[3,1],[4,1]] }
+    ];
+
+    let walker = { col: 0, row: 2, dir: 0 };
+    let pathHistory = [{ col: 0, row: 2 }];
+    let spokenSteps = [];
+    let currentTarget = targets[2];
+    let score = 0;
+
+    function initGame() {
+      const bLayer = document.getElementById('buildings-layer');
+      bLayer.innerHTML = targets.map(b => `
+        <div id="bld-${b.id}" class="building-card ${b.bg}" style="left:${b.x}%; top:${b.y}%; width:${b.w}%; height:${b.h}%;">
+          <span class="text-lg sm:text-2xl leading-none">${b.emoji}</span>
+          <span class="text-[10px] sm:text-xs font-extrabold leading-tight mt-0.5">${b.name}</span>
+        </div>
+      `).join('');
+      newMission();
+    }
+
+    function newMission() {
+      const prevId = currentTarget?.id;
+      const pool = targets.filter(t => t.id !== prevId);
+      currentTarget = pool[Math.floor(Math.random() * pool.length)];
+
+      targets.forEach(t => document.getElementById('bld-' + t.id).classList.remove('target-glow'));
+      document.getElementById('bld-' + currentTarget.id).classList.add('target-glow');
+
+      document.getElementById('mission-prompt').textContent = `Get to the ${currentTarget.emoji} ${currentTarget.name}!`;
+      document.getElementById('mission-oromo').textContent = `Oromo: "Dhiifama, ${currentTarget.om} eessa jira?"`;
+      document.getElementById('feedback-box').classList.add('hidden');
+      resetRound();
+    }
+
+    function resetRound() {
+      walker = { col: 0, row: 2, dir: 0 };
+      pathHistory = [{ col: 0, row: 2 }];
+      spokenSteps = [];
+      document.getElementById('feedback-box').classList.add('hidden');
+      renderWalker();
+      renderLog();
+    }
+
+    function renderWalker() {
+      const el = document.getElementById('walker');
+      el.style.left = colsX[walker.col] + '%';
+      el.style.top = rowsY[walker.row] + '%';
+      el.style.transform = `rotate(${walker.dir * 90}deg)`;
+
+      const svg = document.getElementById('path-svg');
+      if (pathHistory.length > 1) {
+        const pts = pathHistory.map(p => `${colsX[p.col] * 10},${rowsY[p.row] * 6.25}`).join(' ');
+        svg.innerHTML = `<polyline points="${pts}" fill="none" stroke="#facc15" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="12 12" />`;
+      } else {
+        svg.innerHTML = '';
+      }
+    }
+
+    function renderLog() {
+      const logEl = document.getElementById('route-log');
+      if (spokenSteps.length === 0) {
+        logEl.innerHTML = '<span class="text-slate-500 italic">Move to start recording your directions...</span>';
+      } else {
+        logEl.innerHTML = spokenSteps.map((s, i) => `<div><strong>${i + 1}.</strong> ${s}</div>`).join('');
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+    }
+
+    function moveStep(delta, label) {
+      const dirs = [{ dc: 0, dr: -1 }, { dc: 1, dr: 0 }, { dc: 0, dr: 1 }, { dc: -1, dr: 0 }];
+      const d = dirs[walker.dir];
+      const nc = walker.col + d.dc * delta;
+      const nr = walker.row + d.dr * delta;
+      if (nc >= 0 && nc < colsX.length && nr >= 0 && nr < rowsY.length) {
+        walker.col = nc;
+        walker.row = nr;
+        pathHistory.push({ col: nc, row: nr });
+        spokenSteps.push(label);
+        renderWalker();
+        renderLog();
+      }
+    }
+
+    function moveForward() { moveStep(1, 'Go forward'); }
+    function moveBackward() { moveStep(-1, 'Go backwards'); }
+    function turnLeft() { walker.dir = (walker.dir + 3) % 4; spokenSteps.push('Turn left'); renderWalker(); renderLog(); }
+    function turnRight() { walker.dir = (walker.dir + 1) % 4; spokenSteps.push('Turn right'); renderWalker(); renderLog(); }
+    function turnAround() { walker.dir = (walker.dir + 2) % 4; spokenSteps.push('Turn around'); renderWalker(); renderLog(); }
+
+    function checkArrival() {
+      const fb = document.getElementById('feedback-box');
+      const arrived = currentTarget.validSpots.some(([c, r]) => c === walker.col && r === walker.row);
+      fb.classList.remove('hidden', 'bg-emerald-500/20', 'text-emerald-300', 'bg-rose-500/20', 'text-rose-300');
+      if (arrived) {
+        score++;
+        document.getElementById('score-val').textContent = score;
+        spokenSteps.push(`Stop at the ${currentTarget.name}!`);
+        renderLog();
+        fb.classList.add('bg-emerald-500/20', 'text-emerald-300');
+        fb.innerHTML = `🎉 Great job, Abdi! You arrived at the ${currentTarget.name}! Click <strong>New Place</strong> for the next round.`;
+      } else {
+        fb.classList.add('bg-rose-500/20', 'text-rose-300');
+        fb.innerHTML = `Not quite at the ${currentTarget.name} yet! Keep going or turn around.`;
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' || e.key.toLowerCase() === 'w') { e.preventDefault(); moveForward(); }
+      else if (e.key === 'ArrowDown' || e.key.toLowerCase() === 's') { e.preventDefault(); moveBackward(); }
+      else if (e.key === 'ArrowLeft' || e.key.toLowerCase() === 'a') { e.preventDefault(); turnLeft(); }
+      else if (e.key === 'ArrowRight' || e.key.toLowerCase() === 'd') { e.preventDefault(); turnRight(); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); checkArrival(); }
+    });
+
+    initGame();
+  </script>
+</body>
+</html>

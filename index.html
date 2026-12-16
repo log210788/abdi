@@ -1,1039 +1,154 @@
 <!DOCTYPE html>
-<html lang="en" class="min-h-full">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-  <meta name="theme-color" content="#15803d">
-  <title>Lesson 6: Places &amp; Does He/She? • English with Abdi (Ethiopia 🇪🇹)</title>
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Font Awesome 6 Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-  <!-- Canvas Confetti -->
-  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-
-  <style>
-    :root {
-      --card-bg: #ffffff;
-      --card-border: #d6e2d8;
-      --page-bg: #eaf3ec;
-      --text-main: #1c241e;
-    }
-
-    body {
-      background-color: var(--page-bg);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-      -webkit-tap-highlight-color: transparent;
-      overflow-x: hidden;
-    }
-
-    @media (min-width: 768px) {
-      body {
-        background-image: linear-gradient(rgba(234, 243, 236, 0.72), rgba(234, 243, 236, 0.72)), url('images/ghibli/bg.webp');
-        background-size: cover;
-        background-position: center top;
-        background-repeat: no-repeat;
-      }
-    }
-
-    .font-display { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; }
-
-    /* 100% Solid, High-Contrast Mobile Cards */
-    .solid-card {
-      background-color: var(--card-bg);
-      border: 2px solid var(--card-border);
-      box-shadow: 0 4px 14px rgba(21, 56, 32, 0.08);
-      border-radius: 1.25rem;
-    }
-
-    .btn-tap {
-      transition: transform 0.12s ease;
-      touch-action: manipulation;
-    }
-    .btn-tap:active { transform: scale(0.97); }
-
-    .l6-tab-active {
-      background-color: #15803d !important;
-      color: #ffffff !important;
-      border-color: #166534 !important;
-      box-shadow: 0 3px 8px rgba(21, 128, 61, 0.28);
-    }
-
-    .word-chip {
-      user-select: none;
-      touch-action: manipulation;
-      transition: transform 0.12s ease, opacity 0.12s ease;
-    }
-    .word-chip:active { transform: scale(0.95); }
-    .chip-used { opacity: 0.3; pointer-events: none; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15803d">
+<title>English with Abdi (Ethiopia 🇪🇹) • Teacher Lewis</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --green:#15803d; --green-dark:#14532d; --green-soft:#dcfce7; --page-bg:#eaf3ec; --card-border:#d6e2d8; --text:#1c241e; --mute:#57655b; --amber:#fbbf24; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; }
+  body { background:var(--page-bg); color:var(--text); font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif; font-size:19px; line-height:1.35; -webkit-tap-highlight-color:transparent; overflow-x:hidden; }
+  h1, h2, .display { font-family:'Outfit','Plus Jakarta Sans',sans-serif; }
+  a { color:inherit; text-decoration:none; }
+  button { font:inherit; color:inherit; cursor:pointer; touch-action:manipulation; }
+  .wrap { max-width:640px; margin:0 auto; padding:12px 12px 40px; }
+  header.top { position:sticky; top:0; z-index:10; background:rgba(234,243,236,.94); backdrop-filter:blur(8px); border-bottom:2px solid var(--card-border); }
+  header.top .in { max-width:640px; margin:0 auto; padding:10px 12px; display:flex; align-items:center; gap:10px; }
+  .logo { width:44px; height:44px; border-radius:14px; background:var(--green); color:#fff; display:grid; place-items:center; font-size:24px; flex-shrink:0; }
+  .brand h1 { font-size:20px; margin:0; font-weight:800; color:#052e16; }
+  .brand p { font-size:14px; margin:0; color:var(--mute); font-weight:700; }
+  .jump { margin-left:auto; display:flex; gap:6px; }
+  .jump a { min-width:48px; height:48px; border-radius:14px; border:2px solid #99f6e4; background:#f0fdfa; display:grid; place-items:center; font-size:22px; }
+  h2 { font-size:22px; margin:22px 4px 10px; font-weight:800; color:#052e16; display:flex; align-items:center; gap:8px; }
+  .hello { background:linear-gradient(135deg,#15803d,#166534); color:#fff; border-radius:22px; padding:18px; box-shadow:0 6px 18px rgba(21,128,61,.3); }
+  .hello .big { font-family:'Outfit'; font-size:28px; font-weight:900; margin:0 0 4px; }
+  .hello p { margin:0; font-weight:700; opacity:.95; font-size:17px; }
+  .tile { display:flex; align-items:center; gap:12px; background:#fff; border:2px solid var(--card-border); border-radius:20px; padding:14px; margin-bottom:10px; min-height:72px; box-shadow:0 4px 14px rgba(21,56,32,.08); }
+  .tile .ti { font-size:30px; width:48px; text-align:center; flex-shrink:0; }
+  .tile b { display:block; font-size:19px; font-weight:800; }
+  .tile small { display:block; color:var(--mute); font-weight:700; font-size:15px; }
+  .tile.hero { border-color:var(--green); background:var(--green-soft); }
+  .tile.hero b { color:var(--green-dark); }
+  .go { margin-left:auto; font-size:30px; color:var(--green); font-weight:800; padding-left:6px; }
+  .row { display:flex; align-items:center; gap:12px; background:#fff; border:2px solid var(--card-border); border-radius:18px; padding:10px 12px; margin-bottom:8px; min-height:60px; }
+  .row .num { width:40px; height:40px; border-radius:12px; background:var(--green-soft); color:var(--green-dark); display:grid; place-items:center; font-family:'Outfit'; font-weight:900; font-size:20px; flex-shrink:0; }
+  .row b { font-size:18px; font-weight:800; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .mini { background:#fff; border:2px solid var(--card-border); border-radius:18px; padding:12px; min-height:92px; display:flex; flex-direction:column; justify-content:center; gap:4px; }
+  .mini span { font-size:28px; }
+  .mini b { font-size:16px; font-weight:800; line-height:1.2; }
+  /* transcripts */
+  .chips { display:flex; gap:8px; overflow-x:auto; padding:2px 2px 8px; scrollbar-width:none; }
+  .chips::-webkit-scrollbar { display:none; }
+  .chip { flex-shrink:0; min-height:52px; border-radius:16px; border:2px solid var(--card-border); background:#fff; padding:6px 12px; text-align:left; }
+  .chip b { display:block; font-size:16px; font-weight:800; }
+  .chip small { display:block; font-size:13px; color:var(--mute); font-weight:700; }
+  .chip.on { background:var(--green); border-color:var(--green-dark); color:#fff; }
+  .chip.on small { color:#dcfce7; }
+  .tools { display:flex; gap:8px; margin:4px 0 10px; }
+  .tools input { flex:1; min-width:0; height:52px; border-radius:16px; border:2px solid var(--card-border); padding:0 14px; font:inherit; font-size:17px; background:#fff; }
+  .tgl { height:52px; border-radius:16px; border:2px solid var(--card-border); background:#fff; padding:0 12px; font-weight:800; font-size:15px; white-space:nowrap; }
+  .tgl.on { background:var(--green); color:#fff; border-color:var(--green-dark); }
+  .chat { background:#fff; border:2px solid var(--card-border); border-radius:22px; padding:12px 10px; }
+  .msg { display:flex; flex-direction:column; margin:8px 0; max-width:86%; }
+  .msg.L { align-items:flex-start; }
+  .msg.A { align-items:flex-end; margin-left:auto; }
+  .who { font-size:13px; font-weight:800; color:var(--mute); margin:0 8px 2px; }
+  .bub { border-radius:18px; padding:10px 12px; font-size:18px; font-weight:600; line-height:1.4; position:relative; }
+  .L .bub { background:#f1f5f2; border:2px solid #e2e8e4; border-top-left-radius:6px; }
+  .A .bub { background:var(--green-soft); border:2px solid #86efac; border-top-right-radius:6px; }
+  .bub button.say { border:0; background:transparent; font-size:18px; padding:0 0 0 6px; vertical-align:middle; }
+  .note { text-align:center; color:var(--mute); font-weight:800; font-size:14px; margin:14px 0; }
+  mark { background:#fde68a; border-radius:4px; padding:0 2px; }
+  .more { display:block; width:100%; min-height:56px; margin-top:10px; border-radius:16px; border:2px solid var(--green); background:var(--green-soft); color:var(--green-dark); font-weight:800; font-size:18px; }
+  .empty { text-align:center; color:var(--mute); font-weight:700; padding:20px; }
+  footer { text-align:center; color:var(--mute); font-size:14px; font-weight:700; margin-top:28px; }
+</style>
 </head>
+<body>
+<header class="top"><div class="in">
+  <div class="logo">🇪🇹</div>
+  <div class="brand"><h1>English with Abdi</h1><p>Teacher Lewis • Preply</p></div>
+  <nav class="jump"><a href="#now" aria-label="Now">⭐</a><a href="#lessons" aria-label="Lessons">📚</a><a href="#talk" aria-label="Transcripts">💬</a></nav>
+</div></header>
 
-<body class="min-h-screen flex flex-col antialiased selection:bg-emerald-200">
+<main class="wrap">
+  <section class="hello">
+    <div class="big">Hello Abdi! 👋</div>
+    <p>Now: <b>Directions</b> — go straight, turn left, turn right. Tap the green card to practise on your phone.</p>
+  </section>
 
-  <!-- CLEAN PHONE-FIRST TOP BAR -->
-  <header class="sticky top-0 z-40 bg-white border-b-2 border-emerald-100 px-3 py-2.5 shadow-sm">
-    <div class="max-w-2xl mx-auto space-y-2">
-      <div class="flex items-center justify-between gap-2">
-        <!-- Brand -->
-        <div class="flex items-center gap-2 min-w-0">
-          <div class="w-9 h-9 rounded-xl bg-emerald-700 text-white flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-location-dot text-sm"></i>
-          </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <h1 class="font-display font-extrabold text-base text-emerald-950 truncate">Abdi • Lesson 6</h1>
-              <span class="text-xs">🇪🇹</span>
-            </div>
-            <p class="text-[11px] text-stone-600 font-semibold truncate">Places I Go &amp; Does He/She?</p>
-          </div>
-        </div>
+  <h2 id="now">⭐ Practise now</h2>
+  <a class="tile hero" href="directions_mobile.html"><span class="ti">📱</span><span><b>Directions on your phone</b><small>Walk • Listen • Quiz</small></span><span class="go">›</span></a><a class="tile" href="directions.html"><span class="ti">🗺️</span><span><b>Lesson 8: Directions</b><small>Words, pictures &amp; town games</small></span><span class="go">›</span></a><a class="tile" href="direction_flashcards.html"><span class="ti">🃏</span><span><b>Direction flashcards</b><small>Left, right, straight…</small></span><span class="go">›</span></a><a class="tile" href="taxi_town_3d.html"><span class="ti">🚕</span><span><b>Taxi Town 3D</b><small>Drive with directions</small></span><span class="go">›</span></a>
 
-        <!-- Simple Action Buttons -->
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" id="speed-toggle-btn" onclick="toggleSpeed()" class="btn-tap px-2.5 py-2 rounded-xl bg-teal-50 border border-teal-300 text-teal-900 text-xs font-extrabold flex items-center gap-1" title="Voice speed">
-            <span id="speed-icon">🐢</span>
-            <span id="speed-label">Slow</span>
-          </button>
+  <h2 id="lessons">📚 My lessons</h2>
+  <a class="row" href="yesterday.html"><span class="num">9</span><b>Yesterday &amp; today (past simple)</b><span class="go">›</span></a><a class="row" href="directions.html"><span class="num">8</span><b>Asking &amp; giving directions</b><span class="go">›</span></a><a class="row" href="questions_and_revision.html"><span class="num">7</span><b>4 big questions &amp; revision</b><span class="go">›</span></a><a class="row" href="places_and_does.html"><span class="num">6</span><b>Places &amp; Does he/she?</b><span class="go">›</span></a><a class="row" href="yes_no_routines.html"><span class="num">5</span><b>Yes &amp; no (don't / doesn't)</b><span class="go">›</span></a><a class="row" href="weekly_routines.html"><span class="num">4</span><b>He/she routines &amp; days</b><span class="go">›</span></a><a class="row" href="daily_routines.html"><span class="num">3</span><b>Time &amp; daily routines</b><span class="go">›</span></a><a class="row" href="verb_practice.html"><span class="num">✦</span><b>Verbs: I vs he vs she</b><span class="go">›</span></a>
 
-          <button type="button" onclick="openPreplyModalL6()" class="btn-tap px-2.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold flex items-center gap-1 shadow-xs" title="Send to Teacher">
-            <i class="fa-solid fa-paper-plane text-[11px]"></i>
-            <span>Send</span>
-          </button>
+  <h2>🎮 Games &amp; books</h2>
+  <div class="grid"><a class="mini" href="memory-places.html"><span>🧠</span><b>Places memory game</b></a><a class="mini" href="jeopardy.html"><span>🏆</span><b>A1 revision Jeopardy</b></a><a class="mini" href="games_3d.html"><span>🎮</span><b>3D game arcade</b></a><a class="mini" href="countries_game.html"><span>🌍</span><b>Countries &amp; flags</b></a><a class="mini" href="jobs_flashcards.html"><span>👷</span><b>Jobs flashcards</b></a><a class="mini" href="animal_flashcards.html"><span>🐾</span><b>Animal flashcards</b></a><a class="mini" href="course.html"><span>📘</span><b>Practice book (Unit 1)</b></a><a class="mini" href="homework.html"><span>📝</span><b>Homework book</b></a></div>
 
-          <div class="px-2.5 py-2 rounded-xl bg-amber-100 border border-amber-300 text-amber-950 text-xs font-extrabold flex items-center gap-1">
-            <span>⭐</span>
-            <span id="global-xp">0</span>
-          </div>
-
-          <button type="button" onclick="toggleOlderLessons()" class="btn-tap w-9 h-9 rounded-xl bg-stone-100 border border-stone-300 text-stone-700 text-xs font-bold flex items-center justify-center" title="Older Lessons (1-5)" aria-label="Older Lessons">
-            <i class="fa-solid fa-book"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Collapsible Older Lessons Drawer (Hidden by default so screen stays calm!) -->
-      <div id="older-lessons-drawer" class="hidden pt-1.5 border-t border-stone-200 flex items-center gap-1.5 flex-wrap text-xs font-bold">
-        <span class="text-stone-500 text-[11px] mr-1">Older:</span>
-        <a href="yes_no_routines.html" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 border border-emerald-400 text-emerald-950">L5 Yes/No</a>
-        <a href="weekly_routines.html" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 border border-indigo-300 text-indigo-900">L4 Week</a>
-        <a href="daily_routines.html" class="px-2.5 py-1.5 rounded-lg bg-amber-50 border border-amber-300 text-amber-900">L3 Time</a>
-        <a href="jobs_flashcards.html" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-900">L2 Jobs</a>
-        <a href="lesson-01.html" class="px-2.5 py-1.5 rounded-lg bg-stone-100 border border-stone-300 text-stone-800">L1 Homework</a>
-        <a href="verb_practice.html" class="px-2.5 py-1.5 rounded-lg bg-teal-50 border border-teal-300 text-teal-900">Verbs</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- 5 BIG PHONE TABS -->
-  <nav class="bg-white border-b-2 border-stone-200 px-2.5 py-2">
-    <div class="max-w-2xl mx-auto grid grid-cols-3 sm:grid-cols-5 gap-1.5">
-      <button type="button" onclick="switchView('places')" id="tab-btn-places" class="l6-tab-btn min-h-[42px] py-2 px-2 rounded-xl text-xs font-extrabold border-2 border-stone-200 bg-stone-50 flex items-center justify-center gap-1 transition l6-tab-active">
-        <span>1. Places</span>
-      </button>
-      <button type="button" onclick="switchView('questions')" id="tab-btn-questions" class="l6-tab-btn min-h-[42px] py-2 px-2 rounded-xl text-xs font-extrabold border-2 border-stone-200 bg-stone-50 text-stone-800 flex items-center justify-center gap-1 transition">
-        <span>2. Do you go?</span>
-      </button>
-      <button type="button" onclick="switchView('does')" id="tab-btn-does" class="l6-tab-btn min-h-[42px] py-2 px-2 rounded-xl text-xs font-extrabold border-2 border-stone-200 bg-stone-50 text-stone-800 flex items-center justify-center gap-1 transition">
-        <span>3. Does he/she?</span>
-      </button>
-      <button type="button" onclick="switchView('builder')" id="tab-btn-builder" class="l6-tab-btn min-h-[42px] py-2 px-2 rounded-xl text-xs font-extrabold border-2 border-stone-200 bg-stone-50 text-stone-800 flex items-center justify-center gap-1 transition">
-        <span>4. Build</span>
-      </button>
-      <button type="button" onclick="switchView('quiz')" id="tab-btn-quiz" class="l6-tab-btn col-span-2 sm:col-span-1 min-h-[42px] py-2 px-2 rounded-xl text-xs font-extrabold border-2 border-stone-200 bg-stone-50 text-stone-800 flex items-center justify-center gap-1 transition">
-        <span>5. Easy Quiz</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- MAIN CONTENT (SINGLE-COLUMN PHONE FRIENDLY) -->
-  <main class="flex-1 max-w-2xl w-full mx-auto p-3 sm:p-4 space-y-4">
-
-    <!-- ========================================================
-         TAB 1: PLACES I GO & DON'T GO (I GO TO THE ... vs I DON'T GO TO THE ...)
-         ======================================================== -->
-    <section id="view-places" class="view-panel space-y-4">
-
-      <!-- Quick Review Fixes from Nov 17 Lesson -->
-      <div class="solid-card p-4 space-y-3 border-l-4 border-l-amber-500">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <span class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-950">Step 1 • From Last Lesson</span>
-            <h2 class="font-display font-extrabold text-lg text-stone-900 mt-1">4 Quick Upgrades 👍</h2>
-          </div>
-          <span class="text-xs font-bold text-stone-600">Tap 🔊</span>
-        </div>
-
-        <div class="grid grid-cols-1 gap-2.5" id="warmup-fixes-grid"></div>
-      </div>
-
-      <!-- Main Places Cards -->
-      <div class="solid-card p-4 space-y-3.5">
-        <div class="text-center space-y-1">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-950 text-xs font-extrabold">
-            <span>🟢 I go to the...</span>
-            <span>|</span>
-            <span>🔴 I don't go to the...</span>
-          </div>
-          <h2 class="font-display font-extrabold text-xl text-stone-900">Places in Town (Tap &amp; Say 2x)</h2>
-          <p class="text-xs text-stone-600 font-medium">Afaan Oromoo: <strong>nan deema</strong> (🟢) / <strong>hin deemu</strong> (🔴)</p>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="places-cards-grid"></div>
-
-        <!-- Town Places vs Countries Rule Card -->
-        <div class="p-3.5 rounded-2xl bg-amber-50 border-2 border-amber-300 space-y-2">
-          <p class="font-display font-extrabold text-sm text-amber-950">🌍 Remember: Town vs Country!</p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-bold">
-            <button type="button" onclick="speak('I go to the coffee shop.')" class="btn-tap p-2.5 rounded-xl bg-white border border-amber-300 text-left text-emerald-950 flex items-center justify-between">
-              <span>🏙️ I go <u>to the</u> coffee shop.</span>
-              <i class="fa-solid fa-volume-high text-emerald-700"></i>
-            </button>
-            <button type="button" onclick="speak('I go to Japan.')" class="btn-tap p-2.5 rounded-xl bg-white border border-amber-300 text-left text-blue-950 flex items-center justify-between">
-              <span>🇯🇵 I go <u>to</u> Japan. (NO "the"!)</span>
-              <i class="fa-solid fa-volume-high text-blue-700"></i>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================
-         TAB 2: DO YOU GO TO...? (REAL-LIFE YES / NO ANSWERS)
-         ======================================================== -->
-    <section id="view-questions" class="view-panel hidden space-y-4">
-      <div class="solid-card p-4 space-y-3.5">
-        <div class="text-center space-y-1">
-          <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-900">Step 2 • Gaaffii &amp; Deebii</span>
-          <h2 class="font-display font-extrabold text-xl text-stone-900">Do You Go To...? (About You!)</h2>
-          <p class="text-xs text-stone-600">Tap 🔊 to hear, then tap <strong>Yes, I do</strong> or <strong>No, I don't</strong>.</p>
-        </div>
-
-        <div class="space-y-3" id="questions-container"></div>
-      </div>
-    </section>
-
-    <!-- ========================================================
-         TAB 3: DOES HE / SHE...? (YES, HE DOES / NO, HE DOESN'T)
-         ======================================================== -->
-    <section id="view-does" class="view-panel hidden space-y-4">
-      <div class="solid-card p-4 space-y-3.5">
-        <div class="text-center space-y-2">
-          <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-900">Step 3 • Inni / Isheen</span>
-          <h2 class="font-display font-extrabold text-xl text-stone-900">Does He / She...?</h2>
-          <div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950 font-bold space-y-1">
-            <div>🟢 <strong>Yes, he does.</strong> He play<span class="px-1 py-0.5 rounded bg-emerald-100 text-emerald-800 font-extrabold">s</span>.</div>
-            <div>🔴 <strong>No, he doesn't.</strong> He <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-extrabold">doesn't</span> play. (NO <strong>-s</strong>!)</div>
-          </div>
-        </div>
-
-        <div class="space-y-3" id="does-cards-container"></div>
-      </div>
-    </section>
-
-    <!-- ========================================================
-         TAB 4: EASY SENTENCE BUILDER (4-5 WORDS)
-         ======================================================== -->
-    <section id="view-builder" class="view-panel hidden space-y-4">
-      <div class="solid-card p-4 sm:p-5 space-y-4 text-center">
-        <div class="flex items-center justify-between">
-          <span class="text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-900">Step 4 • Hima Ijaari</span>
-          <span id="builder-progress" class="text-xs font-extrabold text-stone-800 bg-stone-100 px-3 py-1 rounded-lg border border-stone-300">1 / 6</span>
-        </div>
-
-        <div class="flex flex-col items-center space-y-2">
-          <div class="w-32 h-32 rounded-2xl bg-stone-50 border border-stone-200 p-2 flex items-center justify-center">
-            <img id="builder-img" src="images/routines/coffee_shop.svg" alt="Clue" width="112" height="112" class="w-28 h-28 object-contain">
-          </div>
-          <p id="builder-meaning" class="text-sm font-bold text-stone-800"></p>
-          <button type="button" onclick="speakBuilderTarget()" class="btn-tap px-4 py-2.5 rounded-xl bg-teal-700 text-white text-xs font-extrabold flex items-center gap-1.5">
-            <i class="fa-solid fa-volume-high"></i>
-            <span>Listen Hint</span>
-          </button>
-        </div>
-
-        <!-- Answer Drop Zone -->
-        <div id="builder-answer-box" class="min-h-[64px] p-3 rounded-2xl bg-stone-50 border-2 border-dashed border-emerald-500 flex flex-wrap items-center justify-center gap-2">
-          <span class="text-xs text-stone-500 font-semibold">Tap the words below in order...</span>
-        </div>
-
-        <!-- Word Chips -->
-        <div id="builder-chips-pool" class="flex flex-wrap items-center justify-center gap-2.5"></div>
-
-        <div id="builder-feedback" class="hidden p-3 rounded-xl text-sm font-bold"></div>
-
-        <div class="grid grid-cols-2 gap-2.5 pt-1">
-          <button type="button" onclick="resetBuilder()" class="btn-tap min-h-[46px] py-2.5 rounded-xl bg-stone-100 border-2 border-stone-300 text-stone-800 text-xs font-extrabold">
-            <i class="fa-solid fa-rotate-left"></i> Clear
-          </button>
-          <button type="button" onclick="nextBuilder()" class="btn-tap min-h-[46px] py-2.5 rounded-xl bg-emerald-700 text-white text-xs font-extrabold">
-            Next <i class="fa-solid fa-arrow-right"></i>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================
-         TAB 5: EASY QUIZ (3 BIG OPTIONS)
-         ======================================================== -->
-    <section id="view-quiz" class="view-panel hidden space-y-4">
-      <div class="solid-card p-4 space-y-4">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <span class="text-[11px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-purple-100 text-purple-900">Step 5 • Qormaata</span>
-            <h2 class="font-display font-extrabold text-xl text-stone-900 mt-1">Lesson 6 Easy Quiz 🌟</h2>
-          </div>
-          <span id="quiz-score-badge" class="px-3 py-1.5 rounded-xl bg-stone-100 border border-stone-300 text-xs font-extrabold text-stone-800">0 / 6</span>
-        </div>
-
-        <div id="quiz-container" class="space-y-3.5"></div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
-          <button type="button" onclick="gradeQuiz()" class="btn-tap min-h-[48px] px-4 py-3 rounded-xl bg-purple-700 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm">
-            <i class="fa-solid fa-check-double"></i>
-            <span>Check My Answers</span>
-          </button>
-          <button type="button" onclick="openPreplyModalL6()" class="btn-tap min-h-[48px] px-4 py-3 rounded-xl bg-rose-600 text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-sm">
-            <i class="fa-solid fa-paper-plane"></i>
-            <span>Send to Teacher</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- CLEAN FOOTER BANNER (NO FLOATING OVERLAP ON PHONE) -->
-    <footer class="solid-card p-3.5 text-center text-xs font-semibold text-stone-700">
-      🇪🇹 <strong>Akkam Abdi! Jabaadhu!</strong> Tap <strong>Send</strong> at the top when you finish to message Teacher Lewis on Preply.
-    </footer>
-
-  </main>
-
-  <!-- SOLID PREPLY SHARE MODAL -->
-  <div id="preply-modal-l6" class="fixed inset-0 z-50 bg-black/70 hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="w-full max-w-lg bg-white rounded-t-3xl sm:rounded-3xl p-5 space-y-4 shadow-2xl border-2 border-stone-200 max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between pb-2 border-b border-stone-200">
-        <div>
-          <h3 class="font-display font-extrabold text-base text-stone-900">Send Lesson 6 to Teacher Lewis</h3>
-          <p class="text-xs text-stone-500 font-semibold">Abdi • Ethiopia 🇪🇹 (Afaan Oromoo)</p>
-        </div>
-        <button type="button" onclick="closePreplyModalL6()" class="w-9 h-9 rounded-full bg-stone-100 text-stone-700 flex items-center justify-center text-base font-bold">✕</button>
-      </div>
-
-      <textarea id="preply-message-text-l6" rows="7" class="w-full p-3 text-xs font-mono bg-stone-50 border border-stone-300 rounded-xl text-stone-900" readonly></textarea>
-
-      <div id="preply-copy-toast-l6" class="hidden p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-bold text-center">
-        ✅ Copied! Paste it in Preply Chat!
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <button type="button" onclick="shareViaMobileL6()" class="btn-tap min-h-[46px] w-full py-3 rounded-xl bg-emerald-700 text-white font-extrabold text-xs flex items-center justify-center gap-2">
-          <i class="fa-solid fa-share-nodes"></i>
-          <span>Share on Phone</span>
-        </button>
-        <button type="button" onclick="copyPreplyTextL6()" id="btn-copy-preply-l6" class="btn-tap min-h-[46px] w-full py-3 rounded-xl bg-rose-600 text-white font-extrabold text-xs flex items-center justify-center gap-2">
-          <i class="fa-solid fa-copy"></i>
-          <span>Copy for Preply</span>
-        </button>
-      </div>
-
-      <a href="https://preply.com/messages" target="_blank" rel="noopener noreferrer" class="btn-tap min-h-[44px] w-full py-2.5 rounded-xl bg-stone-100 border border-stone-300 text-stone-800 font-bold text-xs flex items-center justify-center gap-1.5">
-        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-        <span>Open Preply Chat</span>
-      </a>
-    </div>
+  <h2 id="talk">💬 Our lessons — what we said</h2>
+  <div class="chips" id="chips"></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="🔎 Find a word…" autocomplete="off">
+    <button class="tgl" id="mine">🙋 Only me</button>
   </div>
+  <div class="chat" id="chat"></div>
+  <button class="more" id="more" hidden>Show more ↓</button>
 
-  <script>
-    /* ================= GLOBAL STATE & AUDIO ================= */
-    let currentXP = parseInt(localStorage.getItem('abdi_xp') || '0', 10);
-    let isSlowSpeech = true;
+  <footer>Tap 🔊 to hear any sentence in British English.<br>Made with ❤️ by Teacher Lewis</footer>
+</main>
 
-    function updateXPDisplay() {
-      document.getElementById('global-xp').textContent = `${currentXP}`;
-    }
-    updateXPDisplay();
+<script>
+const LESSONS = [{"id": "2026-12-01", "label": "Tue 1 Dec", "min": 10, "abdi": 14, "turns": [{"s": "Lewis", "t": "00:00", "x": "Hi, Abdi, how are you doing today?"}, {"s": "Abdi", "t": "00:01", "x": "He. I found a gift."}, {"s": "Lewis", "t": "00:04", "x": "Good. And what time is it update? What time is it? What you what did you do today..."}, {"s": "Abdi", "t": "00:24", "x": "Okay, yeah, I'm quicking c..."}, {"s": "Lewis", "t": "00:33", "x": "What did you eat today? Abdi, what did you eat?"}, {"s": "Abdi", "t": "00:39", "x": "I'm eating a potato and a bread."}, {"s": "Lewis", "t": "00:51", "x": "Ate potato and bread I ate potato and bread. Okay. Very good. I ate chicken today. I ate chicken today, Micken chicken crazy, and, did you exercise today? Did you exercise... Did you go to the gym, did you exercise?"}, {"s": "Abdi", "t": "01:23", "x": "Not going to the gym."}, {"s": "Lewis", "t": "01:27", "x": "No, what did you do today? Did you watch TV? Did you watch YouTube? What did you do today? Yeah, me too. Toom, did you play any games today? No, okay, very good. What did you do yesterday? What did you do yesterday?"}, {"s": "Abdi", "t": "02:01", "x": "Yesterday I went outside parking."}, {"s": "Lewis", "t": "02:07", "x": "I went outside walking."}, {"s": "Abdi", "t": "02:08", "x": "Yeah, they are working."}, {"s": "Lewis", "t": "02:09", "x": "You went... Outside walking? Yesterday I went for a walk. Yesterday I went for a walk. Yes, let me show it. So here we go. Okay, that, what did you do? Okay, what did you do yesterday? And we say... So question k what did you do yesterday? I wa..."}, {"s": "Abdi", "t": "03:13", "x": "I am going and parking."}, {"s": "Lewis", "t": "03:19", "x": "Parking you went to a party... You went..."}, {"s": "Abdi", "t": "03:29", "x": "Yeah..."}, {"s": "Lewis", "t": "03:30", "x": "Parking like parking a car."}, {"s": "Abdi", "t": "03:36", "x": "But not in the car."}, {"s": "Lewis", "t": "03:40", "x": "We went to a park. I went to a park. Okay, I understand, I went to a park. Okay, very good. And is the park near or far? Is it near or far?"}, {"s": "Abdi", "t": "03:59", "x": "We are after going to a restaurant yesterday."}, {"s": "Lewis", "t": "04:04", "x": "You went to a restaurant as well? Okay, and what did you eat at the restaurant? What did you eat at the restaurant?"}, {"s": "Abdi", "t": "04:11", "x": "Yeah, yesterday and the Ethiopian Inchinghiopia."}, {"s": "Lewis", "t": "04:19", "x": "Okay, Ethiopian..."}, {"s": "Abdi", "t": "04:20", "x": "Going to a restaurant. Your neighborhood. I go."}, {"s": "Lewis", "t": "04:21", "x": "Nice. And what will you do tomorrow what will you do tomorrow?"}, {"s": "Abdi", "t": "04:37", "x": "I don't know. Going outside?"}, {"s": "Lewis", "t": "04:44", "x": "Okay, fair, further, okay, direction, here we go. One second, let me just keep this. Two. Why are you not coming up? Two okay, one second is of the file talking. The candy goes straight. Okay, I'll do it this way. Okay, so... This is go straight, okay, go straight, forward, go straight... Okay, go straight. Next we have turn left. So this is left, turn left, next we have turn right..."}, {"s": "Abdi", "t": "06:58", "x": "Show. For me."}, {"s": "Lewis", "t": "06:59", "x": "Okay? This one. Can you see? Well, let's see what it is set better. So this is turn right. Maybe I can get better. Maybe it doesn't get better. I'mions, diions, one second. Maybe I can get it bigger up. One. Second out, please. Let's check my connection. I need to disconnect. I'm just going to turn back on one second to do two."}]}, {"id": "2026-11-27", "label": "Fri 27 Nov", "min": 21, "abdi": 20, "turns": [{"s": "Lewis", "t": "00:00", "x": "Hello, can you hear me? Can you hear me? I can hear you..."}, {"s": "Abdi", "t": "00:11", "x": "I guess."}, {"s": "Lewis", "t": "00:13", "x": "Yeah. So let's have a look at your schedule. I'm really confused, very confused. Okay, here we go."}, {"s": "Abdi", "t": "00:32", "x": "I don't know. A up. Not working. The phony."}, {"s": "Lewis", "t": "00:44", "x": "Because, the other day you didn't turn up for a class or something, so what day? So how many lessons a week? Let me have one second w one less than a week. Ha. Pay one less week. Okay, so I have you down for hang on a minute just cause I don't know when you go toons. Hey, hang on a minute. So okay, so this is you here abd okay, this... Is here yeah, on Monday so you had one letter on Monday. Yeah, but then you had but do you want one lesson a week? How many lessons do you want Abdi? How many? One, one? Yeah, you want one less than a week, yeah? Why do you have a lesson now? What what's going on and waking up on four one in the morning aie I can... Move your lesson hay on hail. Yeah here we go where is it? Where is it Friday? This lesson, I can move it to Monday. To Monday? Yeah, no problem, I'll move it, but look at this. Next Monday, you have 1234 lessons, okay? Okay..."}, {"s": "Abdi", "t": "02:49", "x": "What was...?"}, {"s": "Lewis", "t": "02:51", "x": "You have two lessons on Monday, 1212. Okay, how many lessons do you want on Monday? How many lessons? Yeah, but you have to... You have two, right? Then on Tuesday you have two... There are four lessons. I don't know, so I have no idea what's going on. I don't know where your lessons are. This is crazy. So what I say is this lesson when... So you did your lesson on Monday. Yeah... Here did the lesson on Monday. Yeah, okay now, but this lesson here, well, when do you want this lesson? So. Here we go. Here we go. Let me just do this. Ca. I need to make sure because. Cap, one second. Two. Care, one second."}, {"s": "Abdi", "t": "05:06", "x": "One weekend. Tuesday. Every... Is..."}, {"s": "Lewis", "t": "05:10", "x": "Well, WW yeah, it's fine, but I'm, here we go. I need to make sure we're on the same page. Okay? I to make sure I'm on the same page. So this is the qu. No. We just need to make sure because I don't want you to blast through your to go through all your lessons, very quickly. Okay, I think it's this. Here we go. So here we go. So. How many lessons do you want? A week, how many... So do you want, so here we go so how..."}, {"s": "Abdi", "t": "07:01", "x": "One one week, two three. Very nice."}, {"s": "Lewis", "t": "07:04", "x": "Okay, so only on Tuesday. Yeah, okay, good. So this Tuesday, you had your lesson on Monday..."}, {"s": "Lewis", "t": "07:18", "x": "It would it Monday Wednesday. Okay... So here we go. So this lesson I will move, this lesson I will move because you've done two lessons this week. You've done two lessons, so I moved this one, right? Yeah, because you had a lesson here, but you were here. Like what is going on? What i'm like, what is he doing? Okay, it's no problem, it's no, it's pretty funny, so let's move this one. Where? Where do you want me to move this lesson? Abdi. Where do you want me to move it to what date? Because I but ab you have lots of lessons here. You have lots on Tuesday. Do you want to do two hours on Tuesday? Is that why you want?"}, {"s": "Abdi", "t": "08:18", "x": "Tuesday to a hourrse."}, {"s": "Lewis", "t": "08:20", "x": "Yes, because here you have two hours. You have two hours, that's two hours. Ay, yeah, Tuesday 2 hours, so Monday for you, it's Tuesday for me. Okay, so here..."}, {"s": "Abdi", "t": "08:44", "x": "That's it."}, {"s": "Lewis", "t": "08:45", "x": "See, because this is Vietnamese time, so here I have you, but do you want to do 1 hour or 2 hours? One hour, okay, at the... You have so many lessons, and on Monday you have 2 hours as well, full hours, four hours. Yeah, that's why I know that was going on. This is crazy but you have these. Okay, I think we should do this. I think we should do this. You have four hours. Okay, what time, Abdi? What time in Ethiopia do you want the lessons? What time?"}, {"s": "Abdi", "t": "09:30", "x": "He lives in Ethiopia."}, {"s": "Lewis", "t": "09:32", "x": "Yeah, what time in your time, what time do you want to do your lesson? What time? But what time do you want to do a lesson in Ethiopia? For you? What time... But what time? 06:00 seven o'clock what time? For you..."}, {"s": "Abdi", "t": "09:57", "x": "Distant. Maybe, 8 pm."}, {"s": "Lewis", "t": "10:03", "x": "08:00 eight am. Okay, one second..."}, {"s": "Abdi", "t": "10:07", "x": "There a AAPM."}, {"s": "Lewis", "t": "10:10", "x": "8 am or... 8 am to 8 am Ethiopia to Vietnamese. Okay, so 8 am for you is 12 pm noon. Are you sure? So for example, it would be this for me. Okay, I don't... With that, okay, schedule 7..."}, {"s": "Abdi", "t": "11:02", "x": "Okay. What for? House..."}, {"s": "Lewis", "t": "11:05", "x": "One day what? One. Day. One. Day... One day for hours... To four hours, many hours. Yeah, okay, yeah, sure, but sure. Okay, quickly on my day now, so we need to move this here. The schedules are SA re. S and it's like explain m do then. So I think we should do Monday eight o'clock. It's Monday, not Monday 8 o'clock. Sun, yeah. No. Okay, I think that I have so this one reschedule single. Okay, Tuesday the first 3:00 for me, 08:00 am for you, right? Yeah. So... 08:00 am for you..."}, {"s": "Abdi", "t": "13:19", "x": "A M..."}, {"s": "Lewis", "t": "13:19", "x": "Yeah. What time did you want to do the lesson? What time...?"}, {"s": "Abdi", "t": "13:28", "x": "Yeah. 8 pm, yeah, this time maybe. That's right."}, {"s": "Lewis", "t": "13:33", "x": "Or 08:00 am, which one? 08:00 am, okay, changing the schedule. Okay. So now you should be able to check. You're on that, you should be able to check, but can you check it's 08:00 am on Tuesday? Yeah. Okay, yeah, that's good. AM then. And then you have these. How...? How do you have so many lessons? How...? Wow, how did you do that? This is crazy. Okay, so just to check you're doing one lesson a week, and it's 8 am your time, 8 am on Tuesday. On Tuesday? Yeah. Because for some reason, we're getting lessons at this time. 1234. So if we go back this week, you have so many lessons because these two were here, they were here, and you moved forward because you weren't there. Then you have one lesson. Then next week you have... Then this week you have two. But I just moved it, okay? So just to make sure, I will send you a message, Abdi, okay, I will send you a..."}, {"s": "Abdi", "t": "16:04", "x": "Okay..."}, {"s": "Lewis", "t": "16:04", "x": "Message, okay..."}, {"s": "Abdi", "t": "16:05", "x": "Yeah..."}, {"s": "Lewis", "t": "16:05", "x": "To make sure. So you want one lesson a week? Yeah, on Tuesday at 08:00 am..."}, {"s": "Abdi", "t": "16:15", "x": "8 am. No, in the morning. Yeah."}, {"s": "Lewis", "t": "16:18", "x": "In the morning. In the morning or... No, did you want it in the night? You want it in the night? Okay, good, yeah, no problem. So that gets changed, one second. Is no problem. So this you can't have it in the morning because I have the students here. You can have it at 09:00 pm one second. Yeah. Yeah. Yeah, you can go here, where you're gone said you two. Okay, there you are. Okay, you can't... Have it at... No, you can't have it so you can have it Monday... 08:00 pm is Monday 08:00 pm. Okay, yeah, Monday..."}, {"s": "Abdi", "t": "17:56", "x": "Yes."}, {"s": "Lewis", "t": "17:56", "x": "Eight, yeah. No, you can't have it Monday 08:00. You can have it Monday 09:00 pm..."}, {"s": "Abdi", "t": "18:04", "x": "That's okay. That's fine."}, {"s": "Lewis", "t": "18:05", "x": "It's okay, yeah, because this person is here. Okay, I'm rescheduling. Okay, a single on Tuesday, weekly. Okay, so this is 9 pm on Monday. This is..."}, {"s": "Abdi", "t": "18:55", "x": "Monday. Up."}, {"s": "Lewis", "t": "18:56", "x": "Yeah, for you, it's 01:00 am Tuesday, but for you, it's 09:00 pm so in the night on Monday. Okay. So just... I will send you a message to make sure. But you have one... Lesson a week. I will move all these lessons, okay? I will... Make sure it's all okay now. I know because Abdi, I was turning up to the lessons and I was like, \"What's going on? Why does Abdi have a hundred lessons?\" But it's good you're doing the homework, thank you for doing the homework. I went through that today. Very good job. Okay, so, blah. Okay, no problem. Okay, thank you very much, Abde. We sorted out the schedule. So every Monday, 9 pm. Okay. It's good that we sorted it out, okay? Okay, so good job..."}, {"s": "Abdi", "t": "19:58", "x": "Thank you very..."}, {"s": "Lewis", "t": "19:59", "x": "I will send you a message to confirm. Okay? I'll send you a message. Okay? Thank you very much. Abdi, take it easy, just goodbye."}]}, {"id": "2026-11-24", "label": "Tue 24 Nov", "min": 58, "abdi": 87, "turns": [{"s": "Lewis", "t": "00:00", "x": "Hey dy hey doing sorry I had to restart my... Paper and how are you today? Okay and what did you do today Abdi, what did you do today? What did you okay, you stayed at home."}, {"s": "Abdi", "t": "00:26", "x": "Yeah."}, {"s": "Lewis", "t": "00:26", "x": "You stayed at home, okay? What did you eat today? What did you eat today?"}, {"s": "Abdi", "t": "00:34", "x": "I'm e the rice. Yeah, I ate rice."}, {"s": "Lewis", "t": "00:41", "x": "Good me too good and h and what else did you do today what else did you do?"}, {"s": "Abdi", "t": "00:54", "x": "I was the duo. YouTube."}, {"s": "Lewis", "t": "00:58", "x": "Hey, you watched YouTube? Good, me too. [Laughter] Okay, very good. Okay, so today we have a special lesson, we go... Let me put this here. So today we're going to do an exercise. Exercise, yeah, activity. Okay, here we go. So let me show you because it might be a bit confusing. The rules are the rules. Okay? So we're going to play a game and you have to answer questions. Okay. Have you played Jeopardy before? Have you played Jeopardy? Let me show you Jeopardy. Okay, so you understand Jeopardy. Here we go. One second. Can you get one second? This is Jeopardy. Okay?"}, {"s": "Lewis", "t": "03:07", "x": "This is Jeopardy."}, {"s": "Lewis", "t": "03:08", "x": "Okay..."}, {"s": "Lewis", "t": "03:42", "x": "I'll speed it up."}, {"s": "Lewis", "t": "03:45", "x": "He it."}, {"s": "Lewis", "t": "04:07", "x": "So you have the board and you ask and you pick, like hits of 2002 $200 or $1000. Okay, so here we go. Okay, so abd, which one would you like? Which category? About me and jobs. What time is it? Act in or on I don't or he and she places in questions which one would you like Abdi..."}, {"s": "Abdi", "t": "04:53", "x": "I don't. Number three."}, {"s": "Lewis", "t": "04:57", "x": "Number three and how..."}, {"s": "Abdi", "t": "04:59", "x": "Yeah. X 100."}, {"s": "Lewis", "t": "05:04", "x": "100 a let me tell musical here we go okay 100 okay aie here's your question do we say at 7 o'clock or in 7 o'clock. Do we say at 07:00 or in seven o'clock? Which one? Do we say I wait..."}, {"s": "Abdi", "t": "05:42", "x": "I work at 07:00."}, {"s": "Lewis", "t": "05:49", "x": "Congratulations or done I? Okay, very good. Now it's my go. Okay, so I'm gonna go places and questions for three town versus country. Do we say I go to the Japan or I go to Japan, we say I go to Japan. Okay, I go to Japan. That's what we say. We do not say I go in Japan. No. So I go to the Japan. No, I go to Japan, okay? I go to Japan. Okay, which one would you like abd which one?"}, {"s": "Abdi", "t": "06:46", "x": "S 200."}, {"s": "Lewis", "t": "06:48", "x": "Which one...?"}, {"s": "Abdi", "t": "06:51", "x": "S 200. The year number three."}, {"s": "Lewis", "t": "06:52", "x": "$200. Okay, get parts of the day, the morning, the afternoon, and the evening. Which one is correct? I drink something in the morning. I drink coffee in the morning."}, {"s": "Abdi", "t": "07:32", "x": "I drink a coffee in the morning."}, {"s": "Lewis", "t": "07:37", "x": "No, I drink coffee in the morning in the yeah, I drink coffee in the morning. Okay, remember?"}, {"s": "Abdi", "t": "07:48", "x": "I drink coffee in the morning."}, {"s": "Lewis", "t": "07:52", "x": "Because... He can... I say we drink coffee at 07:00, coffee at 6:00, but in the morning, in the afternoon, in the evening. So now... Okay, go, I'm going to choose which one I'm going to choose. 300 about me and jobs. Where does a doctor work? Where does a chef work? Okay. A chef works in a kitchen. A chef works in a kitchen, a doctor works in a hospital, a doctor works in a hospital. Okay, so, 2222. Okay, good. Which one would you like? Abdi? Which one?"}, {"s": "Abdi", "t": "09:06", "x": "Number two. X. S 500."}, {"s": "Lewis", "t": "09:12", "x": "Number two. What time is it? For $500. Okay, here we go. [Laughter] How do we say 7:45? But how do we say... 02? How do we say, what's another way to say 7:45? We say..."}, {"s": "Abdi", "t": "09:59", "x": "8. 8. What type drew me? Excellent..."}, {"s": "Lewis", "t": "10:12", "x": "How do we say this 7:45 is quarter to eight, yes, and adding what time do you eat breakfast? What time do you eat breakfast?"}, {"s": "Abdi", "t": "10:36", "x": "Breakfast, 05:00. No, and morning. Yeah..."}, {"s": "Lewis", "t": "10:45", "x": "In the morning?"}, {"s": "Abdi", "t": "10:51", "x": "09:00 ten o'clock, maybe."}, {"s": "Lewis", "t": "10:53", "x": "Yeah... Wow, cool. Okay, I'll do it. Okay, mica mis I do... I'm this one 400 change I to he. Okay, so... Okay, he plays football I play football. He watches TV I study sorry, she studies English. Okay, so we're going to put the SS on the end. He plays, he watches, she studies. Okay? And when we have he and she, we put the S on the end. He plays, she plays, he watches, she watches, he studies, I study. So at the... Here we go. For example, what about Cook? How do we change? Cook. So... So if it's he plays... Who plays football, how do we put...? Who goes here? So he plays football, but what about here? We have..."}, {"s": "Abdi", "t": "13:10", "x": "It's okay. I..."}, {"s": "Lewis", "t": "13:11", "x": "Okay..."}, {"s": "Abdi", "t": "13:12", "x": "Play football."}, {"s": "Lewis", "t": "13:14", "x": "Very good, I play, I played football. Okay, good. Okay, which one would you like next up? D 222222..."}, {"s": "Abdi", "t": "13:32", "x": "Nine number four x 300."}, {"s": "Lewis", "t": "13:41", "x": "300 as okay, fixed the slip from November 17th. Do you drink coffee? This is... What do we say, is this correct? Is this correct for \"Do you drink coffee?\" Is correct? Yes, I don't..."}, {"s": "Abdi", "t": "14:18", "x": "I don't."}, {"s": "Lewis", "t": "14:20", "x": "It's incorrect, right? No, I don't. No, I don't..."}, {"s": "Abdi", "t": "14:25", "x": "No..."}, {"s": "Lewis", "t": "14:27", "x": "But how do you say yes, I how do you say I drink coffee? Abji? How do you say I drink coffee? How do you say I drink coffee?"}, {"s": "Abdi", "t": "14:42", "x": "I drink coffe. I drink coffee."}, {"s": "Lewis", "t": "14:46", "x": "I do, yes, I do."}, {"s": "Abdi", "t": "14:51", "x": "Yes, I do."}, {"s": "Lewis", "t": "14:56", "x": "Remember, it's \"Yes, I do\" or \"No, I don't.\" It's not \"Yes, I don't.\" No, it's \"Yes, I do.\""}, {"s": "Abdi", "t": "15:05", "x": "No."}, {"s": "Lewis", "t": "15:07", "x": "Abdi. Do you. Do you watch YouTube..."}, {"s": "Abdi", "t": "15:20", "x": "What? I don't..."}, {"s": "Lewis", "t": "15:23", "x": "Do you...? Look. The word is \"watch.\" We don't say \"Do you look YouTube?\" No, we say \"Do you watch YouTube?\" Okay..."}, {"s": "Abdi", "t": "15:41", "x": "Do you...? What? I don't know. What?"}, {"s": "Lewis", "t": "15:46", "x": "Watches look. Okay, yeah. No, yes and no, look is like \"Look there.\" But I watch TV, I watch YouTube, I..."}, {"s": "Abdi", "t": "16:02", "x": "Hey..."}, {"s": "Lewis", "t": "16:02", "x": "Watch a movie, I watch a girl. Yeah, I watch, watches for TV and, movies. Okay, TBSM base. Okay..."}, {"s": "Abdi", "t": "16:21", "x": "I'm looking at YouTube. Yes."}, {"s": "Lewis", "t": "16:30", "x": "Yeah, I was good. Yeah, I watched YouTube. Okay, very good. Okay, I'll do one more, I'll do 200 places in questions, places in a town, say two places you go to and one place you do not. I go to the gym, I go to the market, but I do not go to the cinema. I do not go to the cinema, okay? I go to the gym, I go to the market, but okay. Abdi, do you go to the cinema?"}, {"s": "Abdi", "t": "17:18", "x": "Sam, I'm not going. I'm not good."}, {"s": "Lewis", "t": "17:23", "x": "I do not go to the cinema. I do not go. Good, very good one second. Good. Right. And which one would you like next? Abdi, which one would you like next?"}, {"s": "Abdi", "t": "18:06", "x": "Number one 400..."}, {"s": "Lewis", "t": "18:08", "x": "Number 100 about me jobs propositions, is it in on under or next to? The question is. The laptop is something the table. Which one's correct? Abdi? Which one's correct? The laptop is something the table. Yeah, very good. The laptop is on the table very good and how about the next one? The shoes are the chair... The shoes are were. One can you use? That's fine. The shoes are next to or the shoes are on the chair. They shouldn't be on the chair though. They shouldn't be on the chair. Next to is very good. Next to is very good. Good job. Umr one should I know that do that's weird. Okay, my game I'm gonna go 400. Hey, it's the daily double, okay, so I'm gonna take double the points if I get it right. Fix the habit. No. I don't know, actually. I'm eating. I fixed the... However, I do not eat at 08:30. I do not eat at 08:30. I do not go to the market. I do not go to the market. I see, fix it. Okay, I eat at 08:30. I eat at half past eight. So it's not I eat at half past eight. I go to the market on Friday. I go to the market on Friday. AB what day do you go to the market? What day do you go to the market?"}, {"s": "Abdi", "t": "20:38", "x": "IIII go, to end Friday."}, {"s": "Lewis", "t": "20:45", "x": "You go to the market on Friday, me too, it's the best..."}, {"s": "Abdi", "t": "20:48", "x": "Yeah..."}, {"s": "Lewis", "t": "20:48", "x": "Day to go. Okay, Abde, which one would you like next? Which one..."}, {"s": "Abdi", "t": "20:55", "x": "He number three 300."}, {"s": "Lewis", "t": "21:02", "x": "Number three, 300 days of the week. Fix the mistake. So you have to fix this. I go to the market on Friday, but what's wrong here? I go to the market on Friday. Abde, we have to change."}, {"s": "Abdi", "t": "21:28", "x": "I'm is I go. I go to and market Friday."}, {"s": "Lewis", "t": "21:43", "x": "No, I go to the market."}, {"s": "Abdi", "t": "21:47", "x": "I go."}, {"s": "Lewis", "t": "21:54", "x": "It's on... I go to the market on Friday."}, {"s": "Abdi", "t": "21:59", "x": "Okay? I go to it on Friday."}, {"s": "Lewis", "t": "22:03", "x": "Yeah, I go to the market on Friday. Okay, so let's have a quick practice here, so... Okay, I got it. Maybe I..."}, {"s": "Abdi", "t": "22:21", "x": "Thank God."}, {"s": "Lewis", "t": "22:35", "x": "Okay, don't know that. Okay, so I go to the cinema."}, {"s": "Abdi", "t": "22:49", "x": "I got to."}, {"s": "Lewis", "t": "24:02", "x": "He okay, so which one is it? Abde? So I go to the cinema something on Saturday, which one? What do we put here? What do we put here? I go to the cinema..."}, {"s": "Abdi", "t": "24:28", "x": "I go to... And Seema? Saturday?"}, {"s": "Lewis", "t": "24:38", "x": "What goes here is it at is it on is it in..."}, {"s": "Abdi", "t": "24:55", "x": "No."}, {"s": "Lewis", "t": "24:55", "x": "I get you cinema on Saturday. Yeah, exactly. I go to the cinema on Saturday. Very good. What about the next one? I go to the cinema. When? Is it in or is it...? I go to the cinema in the morning. Yeah. Okay, last one. I go to the cinema. When I go to the cinema. When something on the weekend..."}, {"s": "Abdi", "t": "25:42", "x": "I got it to."}, {"s": "Lewis", "t": "25:52", "x": "I guess the cinema on the weekend. Yeah. Good, very good. Okay, next one, I go to the market. Okay. And which one is this? I go to the market when..."}, {"s": "Abdi", "t": "26:46", "x": "I go."}, {"s": "Lewis", "t": "26:50", "x": "Very good, I go to the market."}, {"s": "Abdi", "t": "26:56", "x": "I go to a market."}, {"s": "Lewis", "t": "27:04", "x": "Good, very good, yeah, very good. Well, what about this one?"}, {"s": "Abdi", "t": "27:08", "x": "And Som. At me."}, {"s": "Lewis", "t": "27:18", "x": "Yeah, exactly, it's the good, very good. Okay, next we have I go to the market. What's this one? I go to the market at 7 o'clock."}, {"s": "Abdi", "t": "27:52", "x": "I got."}, {"s": "Lewis", "t": "28:05", "x": "Yeah, what about this one? I go to the market at... I go to the market. Here... Abdi... 22222. Okay, here..."}, {"s": "Abdi", "t": "28:33", "x": "I go to working. 9 o'clock."}, {"s": "Lewis", "t": "28:55", "x": "Same sentence. It's just the 9 has changed. Yeah, so what about this one? What goes up to?"}, {"s": "Lewis", "t": "29:25", "x": "Very good. Okay, perfect. So it's yoga ad which what which one would you like? Which one who let me sorry, let me reshre 22222. Okay, which one would you like? Empty..."}, {"s": "Abdi", "t": "29:59", "x": "Number two..."}, {"s": "Lewis", "t": "30:01", "x": "Number two. $400, here we go. Okay, how do we say 2100 as time? How do you say this is time? What time is 21:00? But. What time is it? Yes. But it has another name. What do we call 2100 what time is it? Time is what time is 2100 what time?"}, {"s": "Abdi", "t": "30:52", "x": "2020 100. What time?"}, {"s": "Lewis", "t": "31:07", "x": "23 what time is 23?"}, {"s": "Abdi", "t": "31:09", "x": "09:00 20 1511..."}, {"s": "Lewis", "t": "31:20", "x": "Yeah, good, very good, okay, my game, I'm gonna do, prepositions for 200 say no, I don't okay, do you watch TV? TV I do not watch TV. Do you watch, your ph are you my phone? Yeah, I don't watch your phone, I do not. Yeah, very good and which one would you like next? Abd which one would you like?"}, {"s": "Abdi", "t": "32:03", "x": "Number three. Three 00."}, {"s": "Lewis", "t": "32:05", "x": "Number three 300. Okay, here we go fix the mistake you have to fix it. I go to the market at Friday what's the correct answer Abde? I go to the market Friday. How do we correct it?"}, {"s": "Abdi", "t": "32:22", "x": "I'm going to the market Friday."}, {"s": "Lewis", "t": "32:29", "x": "I go to the market..."}, {"s": "Abdi", "t": "32:34", "x": "I am. Go to or in the market? Friday on..."}, {"s": "Lewis", "t": "32:44", "x": "On Friday, I go to the market on Friday, I go to the market on Wednesday, I go to the market on Saturday. Yes, on Saturday. Okay, very good. So let's just make sure do so I go to the market on Saturday. I go to the market on Saturday. Yeah, okay good mi go I'll go jobs 100 o let me get rid of this 2222222. Okay. What is your name? Where are you from? My name is Lewis, and I am from England. Easy, Psy. And what's... Your name and where you? What's your name?"}, {"s": "Lewis", "t": "33:54", "x": "Yeah, what's your name..."}, {"s": "Abdi", "t": "33:58", "x": "My name is Abdi."}, {"s": "Lewis", "t": "33:59", "x": "And Abdi, where are you from?"}, {"s": "Abdi", "t": "34:04", "x": "Am from Ethiopia."}, {"s": "Lewis", "t": "34:07", "x": "Okay, very good so I give you a point as I myself. Okay, ad which one would you which 155..."}, {"s": "Lewis", "t": "34:18", "x": "500, okay. So answer this, Abdi, you have to say negative and plus answer to the plus and negative answer. What do we say? H negative is bad. Okay, positive is good. So how do we say...? We say she doesn't, yes she does. Okay, very good."}, {"s": "Abdi", "t": "35:36", "x": "Yes. She doesn't."}, {"s": "Lewis", "t": "35:40", "x": "No, yeah, no, she doesn't or yes, she does. Okay, yeah, okay, we'll come back to that. That's strange on that bit. Okay, so let us do one more thing. So... Okay, one second. Two two buses, one second it might disconnect. One second, my computer might disconnect. Hello?"}, {"s": "note", "t": "", "x": "— Part 2 of the lesson —"}, {"s": "Lewis", "t": "00:00", "x": "Changed. Okay, here we go. Let me sign in. Okay, here we go. So just for recap, so now we're doing jobs. Okay, so abd pick a number, please... Pick a number seven. Okay, pick another number, sorry, the number eleven. And what does he do? What does he do?"}, {"s": "Lewis", "t": "01:27", "x": "Hes taxi driver..."}, {"s": "Abdi", "t": "01:30", "x": "Yeah, it hurts it very well."}, {"s": "Lewis", "t": "01:32", "x": "He's a..."}, {"s": "Abdi", "t": "01:33", "x": "Italy. Yeah."}, {"s": "Lewis", "t": "01:34", "x": "Yeah, he's a taxi driver, yeah. Okay, which number next? Abdi, which number next?"}, {"s": "Abdi", "t": "01:44", "x": "Number three."}, {"s": "Lewis", "t": "01:46", "x": "Number ten. Okay."}, {"s": "Abdi", "t": "01:48", "x": "Yeah."}, {"s": "Lewis", "t": "01:49", "x": "Sorry, number ten. What does he do..."}, {"s": "Abdi", "t": "02:00", "x": "Do you cook a coffee?"}, {"s": "Lewis", "t": "02:04", "x": "Yes, but he is a barrister he's a barrister okay good which numbers next say which number 15 what does he do? What does he do [Laughter] he's a... He's a salesp okay w what numbers next have the which number do to the three. What does he do?"}, {"s": "Abdi", "t": "02:59", "x": "It I speak the phone. Working in that computer."}, {"s": "Lewis", "t": "03:10", "x": "A writer. Very good. He's a writer. Good okay, next one... Which one's next? Handy six... No points... Okay, which one would you like next up?"}, {"s": "Abdi", "t": "03:28", "x": "Number two."}, {"s": "Lewis", "t": "03:29", "x": "Number two which one would you like next e which 01:12 what does he do?"}, {"s": "Abdi", "t": "03:45", "x": "He is a computer. Phones, work."}, {"s": "Lewis", "t": "03:55", "x": "Yeah, he's an office worker, yeah. He's an office worker. Okay, which numbers next? But again, what does he do?"}, {"s": "Abdi", "t": "04:13", "x": "He is. Doctor."}, {"s": "Lewis", "t": "04:15", "x": "Okay, he is a doctor. He is a doctor. Yeah, he is a doc. Se okay, which number? 14, what does she do?"}, {"s": "Abdi", "t": "04:35", "x": "She is a da music."}, {"s": "Lewis", "t": "04:40", "x": "Yeah, but a singer, she is a singer, yes and very good and sorry, one second. Okay, so she is a singer. Okay, which one's next abd which one? Sixty what does she do? What does she do?"}, {"s": "Abdi", "t": "05:30", "x": "She is equal in four."}, {"s": "Lewis", "t": "05:36", "x": "Yeah, secretary."}, {"s": "Abdi", "t": "05:39", "x": "Secretary non. She is..."}, {"s": "Lewis", "t": "05:41", "x": "She's a secretary. And which one's next? A CO? What does she do? What does she do?"}, {"s": "Abdi", "t": "06:01", "x": "She is a cleaner in FL."}, {"s": "Lewis", "t": "06:06", "x": "Am aker maybe, and yeah..."}, {"s": "Abdi", "t": "06:14", "x": "She is my mom."}, {"s": "Lewis", "t": "06:24", "x": "She's a housewife, she's a wife, cooks, cleans, and tidies the baby. Yeah, okay, which one's next? Abdi, which one's next? What does he do?"}, {"s": "Abdi", "t": "06:48", "x": "He is a is working a restaur."}, {"s": "Lewis", "t": "06:58", "x": "He's a waiter, yeah, he's a waiter. What does she do?"}, {"s": "Abdi", "t": "07:11", "x": "She is. She is, doctor in a."}, {"s": "Lewis", "t": "07:18", "x": "Dentist, yeah, she is a dentist, yeah, she is a dentist. What does she do?"}, {"s": "Abdi", "t": "07:36", "x": "What would she do?"}, {"s": "Lewis", "t": "07:55", "x": "A firefighter? Yeah, okay, last one, what does he do?"}, {"s": "Abdi", "t": "08:08", "x": "He is to a, mechanic in a car."}, {"s": "Lewis", "t": "08:15", "x": "Exactly? Very good, he's a mechanic. Very good."}, {"s": "Abdi", "t": "08:19", "x": "That looks at it."}, {"s": "Lewis", "t": "08:20", "x": "He's a mechanic. Okay, very good. Okay, one last thing. So next lesson... Okay..."}, {"s": "Abdi", "t": "08:36", "x": "Yes."}, {"s": "Lewis", "t": "08:37", "x": "We'll be doing new things, so first of all, let me just sign in. Here we go. So here we go. We have new things... My first brought... Okay, so next lesson we will be doing... But we'll start a little bit today. Directions. Okay, so, for example... What does this mean? Aie, does this mean...?"}, {"s": "Abdi", "t": "09:48", "x": "This week."}, {"s": "Lewis", "t": "09:49", "x": "What does this mean? No, what's this? Can you see? Can I see?"}, {"s": "Abdi", "t": "10:17", "x": "Okay. You change language."}, {"s": "Lewis", "t": "10:22", "x": "Yes, what does this mean?"}, {"s": "Abdi", "t": "10:28", "x": "It is fine."}, {"s": "Lewis", "t": "10:30", "x": "It means go straight, right?"}, {"s": "Abdi", "t": "10:35", "x": "Grows straight. Years?"}, {"s": "Lewis", "t": "10:36", "x": "Yeah, it means go straight. Here we..."}, {"s": "Abdi", "t": "10:40", "x": "Yeah."}, {"s": "Lewis", "t": "10:40", "x": "Go straight. I can't that it means straight... Yeah and what does this mean ad what does this mean 2. What does this mean empty. Can you see... Left right left. Okay, yeah, right, laughed the handset because now we have here we go. No, in fact it's just copy this little... Thing the same. Okay, yeah. So we have go..."}, {"s": "Abdi", "t": "12:22", "x": "Go straight."}, {"s": "Lewis", "t": "12:24", "x": "Straight. Then we have turn left. Good. Then we have turn right and stop talking, stop fighting, stop everything. Okay, so here we go. Then we have turn eight. We have it is next to the park, it is on the left, okay, it is on the right. So next lesson we are doing directions. Okay. Directions on how to get somewhere. Directions he would get. We will be learning... This here... Okay, giving directions, go forward, go straight, turn right, turn left, stop... Okay, giving directions next lesson. But one more thing. Abdi. Did you see the homework? So that waysual..."}, {"s": "Abdi", "t": "14:26", "x": "I' not been. Their homework?"}, {"s": "Lewis", "t": "14:28", "x": "It's in the link. He would go. So it's always the same length. It would go... Where is it? I can't... Whatever it is, it's always the same link. So if we click on the link, here we go. Okay, so you can see it here. It's always the same link. It's never a new link. So you still have the homework as well to do. Okay, so the homework as well. But it's always the same link, so every lesson... So if you go to the chat, it's always the same. It never changes the link because it's a website, it never changes. So you can do the homework as well. Okay, you can do the homework as well, but next lesson directions... Driving everywhere? Okay, so yeah, you have the homework here. Good job. But you must practice prepositions in on as... Okay, so here we go. Check my answers. Okay, yeah, okay... Do you go places? Okay, yeah, Abdi lesson six, and you can send it to me here. Okay, so copy to properly. Let me give you some extra... His current homework on properly. Please provide instructions. Okay, let's just update now. Yeah, so app to your homework is always at... Sorry, here we go. Let me take away that... You got to update town... Abdi, do you have an Android phone or an iPhone? What phone do you have? Good, very good. Okay, app..."}, {"s": "Abdi", "t": "17:36", "x": "Yes."}, {"s": "Lewis", "t": "17:37", "x": "You need to download... Let me check first... Okay, good. Okay, good. So, you have this Abdi. Okay, so this is not loading, but here we go, and let me share it with you. Okay? Can you install Anki flash cards? Okay, then I can make you flash cards. Okay, Anki... Yeah, I put it in the chat, so and I will... When you install it, I will... Send you flashcards, okay? I will send you flashcards... Okay? So you have homework. Okay, you have the GitHub address, and please, can you download this because I can make..."}, {"s": "Abdi", "t": "19:12", "x": "Last week."}, {"s": "Lewis", "t": "19:12", "x": "You flash cards."}, {"s": "Abdi", "t": "19:14", "x": "That's okay."}, {"s": "Lewis", "t": "19:15", "x": "Okay? Well, thank you very much, Abdi. You did very well today, so you have some..."}, {"s": "Abdi", "t": "19:19", "x": "Thank you very much."}, {"s": "Lewis", "t": "19:20", "x": "Homework you're welcome and..."}, {"s": "Abdi", "t": "19:21", "x": "Much. Okay..."}, {"s": "Lewis", "t": "19:21", "x": "Next lesson directions, okay? Good..."}, {"s": "Abdi", "t": "19:25", "x": "Thank you very much."}, {"s": "Lewis", "t": "19:25", "x": "Job, thank you, Abdi, and I'll see you soon. Goodbye..."}, {"s": "Abdi", "t": "19:28", "x": "Thank you very much."}, {"s": "Lewis", "t": "19:28", "x": "Cha you're welcome. Do nice sky."}, {"s": "Lewis", "t": "19:53", "x": "Send a message..."}, {"s": "Lewis", "t": "19:55", "x": "To voicemail in prep, please, messages that download... So that I can give him flashcards in the future. To do the homework with URL but remember to translate as language. Write a message to Ampti in the Preply app reminding him to do the homework and that he... For him to download the Anki app for Android so I can make flashcards for him in the future. Please do this in his mother tongue so it's easy for him to understand."}]}, {"id": "2026-11-17", "label": "Tue 17 Nov", "min": 56, "abdi": 119, "turns": [{"s": "Lewis", "t": "00:00", "x": "Hey, Aby, how are you doing today?"}, {"s": "Abdi", "t": "00:01", "x": "Hi. Okay."}, {"s": "Lewis", "t": "00:03", "x": "Good to see you, and how are you today?"}, {"s": "Abdi", "t": "00:07", "x": "Okay."}, {"s": "Lewis", "t": "00:09", "x": "Good, very good. Okay, let's get into it. Okay, so we're going to do today. We are doing... No, it's not right. We're doing... Saying yes and I can clear... Today we're doing... Saying yes and no... I versus I don't so I and I don't. Okay, but first a recap. Okay, review. Okay, going to have a review. Okay, so, review. Okay, so first of all, here we go. Okay, so a review. Okay, so we do not say, would you not say I'm eating at 08:30? No, we don't say I'm eating at 08:30. We say, what do we say? So I'm eating. 08:30 is incorrect. What do we say?"}, {"s": "Abdi", "t": "01:51", "x": "I'm eating a ha."}, {"s": "Lewis", "t": "01:55", "x": "No, I am eating at 08:30, half past eight, I'm eating at..."}, {"s": "Abdi", "t": "02:11", "x": "I'm eating fast."}, {"s": "Lewis", "t": "02:15", "x": "Eight. Good, okay, here we go. I believe let's see if this works. Okay, I ate at half past eight, is that correct? Abdi?"}, {"s": "Abdi", "t": "02:29", "x": "This, America, not amic, Oromo ormo."}, {"s": "Lewis", "t": "02:37", "x": "I don't know why my program thinks you're from Somalia. I don't know why you're from Ethiopia. Anyway..."}, {"s": "Abdi", "t": "02:42", "x": "This is Ethiopia. Yeah, it is Ethiopia and two languages in Oromo and a new language Oromo."}, {"s": "Lewis", "t": "02:53", "x": "Second, let me just have a look at this. So when do you expect... Okay, I think my computer thinks we're from somewhere else. Okay. Sorry about that."}, {"s": "Abdi", "t": "03:17", "x": "Won't I? Youot in..."}, {"s": "Lewis", "t": "03:17", "x": "Okay, we do not say... Okay, we do not say... Let's put that there. I'm going... Friday, no, we say what do we say? How do we say this correctly? So... It's not... I'm going to market on Friday. What do we say?"}, {"s": "Abdi", "t": "03:58", "x": "Migine market Friday."}, {"s": "Lewis", "t": "04:05", "x": "We say I go to the market on Friday."}, {"s": "Abdi", "t": "04:10", "x": "And I..."}, {"s": "Lewis", "t": "04:12", "x": "Yeah..."}, {"s": "Abdi", "t": "04:12", "x": "Go to the market on Friday."}, {"s": "Lewis", "t": "04:16", "x": "I... Yeah... Go to market on Friday. On a very good next one. Okay, next one... I'm eating in the kitchen. We do not say \"I am eating in the kitchen.\" We say, \"What do we say?\" Abdi, where am I eating in the kitchen? Where are we eating? I eat at home. Good. Next one, there we go. Let's do this. I'm not on TV. Look at TV. No, Abdi, do you watch TV? We say this. Okay, you're ready? We say, \"I don't watch TV. I watch my phone.\" Watch my phone. Good. So, Abdi, do... Do we...? You watch TV? I don't watch TV, I watch my phone."}, {"s": "Abdi", "t": "05:56", "x": "Watch my pun. I..."}, {"s": "Lewis", "t": "05:59", "x": "Good. So. Abdi. Do..."}, {"s": "Abdi", "t": "06:03", "x": "Do we..."}, {"s": "Lewis", "t": "06:08", "x": "You watch TV? I don't watch TV, I watch my good, I watch my phone very good. Okay, part two. Okay, at the do you go..."}, {"s": "Abdi", "t": "06:33", "x": "Right..."}, {"s": "Lewis", "t": "06:37", "x": "The gym? Okay, let's see, look good, yeah, [Laughter] you're stronger. I look at... Okay, one second, let's check this. So, Abdi, you're from Ethiopia, right? Okay, you're from Ethiopia, right?"}, {"s": "Abdi", "t": "07:15", "x": "Mithro. Yeah, Ethiopia."}, {"s": "Lewis", "t": "07:16", "x": "Yeah, just correcting this. Hang on a minute. Yeah, what I. Okay, I'm just gonna check something here while I have you. Here we go. All on. Okay, can is does this make sense at the can you read this just so I know for future lessons, here we go. Can you read this?"}, {"s": "Abdi", "t": "08:13", "x": "Which one?"}, {"s": "Lewis", "t": "08:14", "x": "Can you read this?"}, {"s": "Abdi", "t": "08:17", "x": "This America is changing. And Oromo the language in Oromo..."}, {"s": "Lewis", "t": "08:25", "x": "Or, so like this, like. I understand now understand so..."}, {"s": "Abdi", "t": "08:39", "x": "Yeah. Yeah, this one I yeah, this year sco it."}, {"s": "Lewis", "t": "08:46", "x": "I understand why... Okay, very good. I see. Okay, so now I can do this, hang over that..."}, {"s": "Abdi", "t": "08:54", "x": "Yeah, I come ag just how are you up here? Yeah, at..."}, {"s": "Lewis", "t": "09:02", "x": "Okay... Now I understand. Alright, so I can do this, I can instead of this, I can put this, is that correct?"}, {"s": "Abdi", "t": "09:17", "x": "Is this correct? Yeah."}, {"s": "Lewis", "t": "09:19", "x": "Now I understand because every lesson I'm getting, I ask for the translation and it gives me two. It gives me two translations. Okay, here we go. Let me put this in here for you. So now we have a Friday. Okay, I go to the market on Friday. I go to the market on Friday. Waxen waxo. Then, next one, I eat at home..."}, {"s": "Abdi", "t": "09:55", "x": "I eat at home."}, {"s": "Lewis", "t": "09:58", "x": "Last one, okay, now I understand, okay, and is that correct? Now I always had the translation I was getting the wrong one. Okay, very good. Okay, the... Let me put that at the top. Okay. So, when you want to say no about daily life. Okay, when you..."}, {"s": "Abdi", "t": "10:37", "x": "No."}, {"s": "Lewis", "t": "10:37", "x": "Want to say no about daily life. So here we go. Okay, so no before a verb. So for example, I... Okay, let me zoom in. So AD, do you know what a verb is? A verb..."}, {"s": "Abdi", "t": "11:01", "x": "That there..."}, {"s": "Lewis", "t": "11:02", "x": "A verb... Do it like running, jumping, cooking. So, yeah, a verb is a doing word like walking..."}, {"s": "Abdi", "t": "11:15", "x": "You do..."}, {"s": "Lewis", "t": "11:19", "x": "Swimming, cooking, okay, are fighting, buying okay, these are verbs, okay, verbs are doing can you do you know any verbs can you think of any verbs? Can you think of any verbs? So we have a verb. Is doing like walking, swimming, cooking, fighting, buying."}, {"s": "Abdi", "t": "12:08", "x": "Fighting. Bying."}, {"s": "Lewis", "t": "12:10", "x": "Do you know any verbs? Can you think of any verbs? Yeah, very good. Sorry, are there any other verbs? What about...?"}, {"s": "Abdi", "t": "12:34", "x": "A drink."}, {"s": "Lewis", "t": "12:35", "x": "Yeah, drinking verbs, these are verbs maybe dancing, yes..."}, {"s": "Abdi", "t": "12:45", "x": "Fighting DASING..."}, {"s": "Lewis", "t": "12:46", "x": "Fighting, yeah, crying..."}, {"s": "Abdi", "t": "12:57", "x": "Sleeping. No."}, {"s": "Lewis", "t": "13:02", "x": "Correcting, yeah, it's about many verbs, okay, many verbs. These are... There are lots of things we're selling. What else...? Running, yeah, running for sure. Sneezing, two... Yeah, sneezing. Lots of verbs. So we say... Subject... Subject..."}, {"s": "Abdi", "t": "13:57", "x": "Subject de..."}, {"s": "Lewis", "t": "13:58", "x": "Plus verb. Okay, so these are verbs. Okay, subject plus verb. That so for if you're doing something like I... I run. It's good I run, okay? Or I swim or I cook, yeah..."}, {"s": "Abdi", "t": "14:44", "x": "I work in I..."}, {"s": "Lewis", "t": "14:49", "x": "I work I..."}, {"s": "Abdi", "t": "14:53", "x": "Fighting fight..."}, {"s": "Lewis", "t": "14:55", "x": "Fight... Yeah, I'll get to... That. I fight, yeah, I sell, yeah. I drink, good, very good, yeah. Any others? I drink... What are wants? What are ones?"}, {"s": "Abdi", "t": "15:25", "x": "I cried. [Laughter]..."}, {"s": "Lewis", "t": "15:28", "x": "[Laughter] Yeah, okay, so but for that that's good okay, so this is like yes, okay, so this is this here is yes..."}, {"s": "Abdi", "t": "15:44", "x": "Yes. Okay."}, {"s": "Lewis", "t": "15:45", "x": "Okay, but no... Okay, here we go. No, I don't. Okay, so..."}, {"s": "Abdi", "t": "16:00", "x": "No..."}, {"s": "Lewis", "t": "16:00", "x": "No, I don't that's what... No, I don't so no, I don't for example. I don't drink..."}, {"s": "Abdi", "t": "16:28", "x": "Yeah, I drank. Cooking?"}, {"s": "Lewis", "t": "16:34", "x": "I don't cook. What I'll do is I'll take all of them off. But for now, I'll take them off. I'll explain later why they were there, but one second... I should take this out or I am... For now, we take them off. Make it a bit easier. Okay so we say subject..."}, {"s": "Abdi", "t": "17:28", "x": "I. Dr cor..."}, {"s": "Lewis", "t": "17:33", "x": "Don't correct... I don't correct... You can say that it's a bit strange, but yes. Subject plus don't... Okay, don't, plus verb. Okay, so. Subject plus don't plus verb. I don't drink, I don't correct..."}, {"s": "Abdi", "t": "18:01", "x": "Don. Correct."}, {"s": "Lewis", "t": "18:02", "x": "You could say that, but that's fine. It makes sense. What else? Ad..."}, {"s": "Abdi", "t": "18:08", "x": "And I don't. I don't, work."}, {"s": "Lewis", "t": "18:21", "x": "Very good I don't work okay what else can we have? Abdi what else?"}, {"s": "Abdi", "t": "18:26", "x": "I don't... I don't... I don't sleep."}, {"s": "Lewis", "t": "18:35", "x": "I don't se good. I don't sleep. Very nice. Very good okay, what else happeny?"}, {"s": "Abdi", "t": "18:43", "x": "I don't eat."}, {"s": "Lewis", "t": "18:46", "x": "Good, I don't eat. Yeah, very good. Okay, very good. So next... One second then we open up your file. I might have some images and documents after."}, {"s": "Abdi", "t": "19:05", "x": "I don't size."}, {"s": "Lewis", "t": "19:08", "x": "I don't exercise. You do exercise. You do exercise, I don't exercise. Okay, let's have a look here one second update I might have some link let me see. Okay, perfect. I can put this here. Okay, good. So, good job so far. So next here we go next..."}, {"s": "Abdi", "t": "19:58", "x": "I don't fight in. I don."}, {"s": "Lewis", "t": "20:07", "x": "I don't fight so... Do you drink coffee?"}, {"s": "Abdi", "t": "20:19", "x": "Yes, I drink coffee."}, {"s": "Lewis", "t": "20:26", "x": "Very good. I drink coffee, very good. Nice. Okay, I drink coffee. Okay, Abdi, do you eat at home? Do you eat at home? I eat..."}, {"s": "Abdi", "t": "20:55", "x": "I eat. I'm at home."}, {"s": "Lewis", "t": "21:00", "x": "At home. Good, Abdi, do you go to the market? Do you go to the market?"}, {"s": "Abdi", "t": "21:15", "x": "I am go to Miro."}, {"s": "Lewis", "t": "21:23", "x": "I go to the market, I go..."}, {"s": "Abdi", "t": "21:27", "x": "Yeah..."}, {"s": "Lewis", "t": "21:27", "x": "To the market. Okay..."}, {"s": "Abdi", "t": "21:29", "x": "I go to market. Yeah. I'll go to market..."}, {"s": "Lewis", "t": "21:44", "x": "Do you go to the cinema? Do you go to the cinema?"}, {"s": "Abdi", "t": "21:50", "x": "And cinema and phone my."}, {"s": "Lewis", "t": "21:57", "x": "Okay, at the... Do you go to...?"}, {"s": "Abdi", "t": "22:00", "x": "Yeah..."}, {"s": "Lewis", "t": "22:00", "x": "The coffee shop? Do you go to the cafe?"}, {"s": "Abdi", "t": "22:03", "x": "Coffee shop. Yeah, I'm well in the coffee shop."}, {"s": "Lewis", "t": "22:07", "x": "I go to the coffee shop, I go to..."}, {"s": "Abdi", "t": "22:18", "x": "The shop..."}, {"s": "Lewis", "t": "22:20", "x": "Good, yeah, I go to..."}, {"s": "Abdi", "t": "22:23", "x": "Two. I go to..."}, {"s": "Lewis", "t": "22:25", "x": "The coffee shop."}, {"s": "Abdi", "t": "22:26", "x": "The coffee shop."}, {"s": "Lewis", "t": "22:30", "x": "Abdi, do you go to...? Do you go to the park? I go to the park."}, {"s": "Abdi", "t": "22:46", "x": "I go to the park."}, {"s": "Lewis", "t": "22:53", "x": "I go to the park. Okay, the yeah, the yes. So as we have when it's like, London, okay, or Paris, I go to Paris, okay, I go to Paris I way, so I go to Paris..."}, {"s": "Abdi", "t": "23:36", "x": "Go to Paris."}, {"s": "Lewis", "t": "23:40", "x": "I go to America..."}, {"s": "Abdi", "t": "23:44", "x": "London? America?"}, {"s": "Lewis", "t": "23:46", "x": "Yeah, I... Yeah, go to London. Very good. I go to Rome. But I go to the hospital... I go to the dentist's teeth. Teeth, yeah... I go to the shop, I go to the swimming pool. Okay, so places like countries, cities, I go to America. Good. I go to India, I go to Egypt, right? I go to South Africa, I go to Botswana. Okay... But we don't say I go to Botswana. No..."}, {"s": "Abdi", "t": "24:54", "x": "No..."}, {"s": "Lewis", "t": "24:54", "x": "I don't we don't say that. We say I go to Botswana. And we say I go to the hospital."}, {"s": "Abdi", "t": "25:02", "x": "On the C was returned."}, {"s": "Lewis", "t": "25:04", "x": "I go to the dentist. So, Abdi, do you go to Tokyo? Tokyo..."}, {"s": "Abdi", "t": "25:18", "x": "Tokyo. Tokyo?"}, {"s": "Lewis", "t": "25:19", "x": "Do you go to Japan, do you? Yeah..."}, {"s": "Abdi", "t": "25:28", "x": "I go to Japan."}, {"s": "Lewis", "t": "25:31", "x": "Very good, okay, very good. Okay, next, the next AD..."}, {"s": "Abdi", "t": "25:40", "x": "Yeah."}, {"s": "Lewis", "t": "25:44", "x": "Actually, I do a page, I do a new page, here we go, new page. So AD. I'll just copy this, I think so. Here we go. Aie, do..."}, {"s": "Abdi", "t": "26:10", "x": "No..."}, {"s": "Lewis", "t": "26:10", "x": "You watch TV..."}, {"s": "Abdi", "t": "26:16", "x": "He and was."}, {"s": "Lewis", "t": "26:19", "x": "So you can say I've a short answer. Okay, Abdi, I'll show you it's... I've... He would go on second... Okay. So either yes I do..."}, {"s": "Abdi", "t": "26:56", "x": "Yes, I do. No, I don't."}, {"s": "Lewis", "t": "27:00", "x": "Exactly, yeah, yes I do or no, I don't. So, Abdi, do you watch TV? Do you watch TV?"}, {"s": "Abdi", "t": "27:13", "x": "No..."}, {"s": "Lewis", "t": "27:17", "x": "No, I don't."}, {"s": "Abdi", "t": "27:20", "x": "I don't."}, {"s": "Lewis", "t": "27:21", "x": "Good. Okay, good, okay, next one, the... Okay, well, do you drink coffee?"}, {"s": "Abdi", "t": "27:46", "x": "Do you drink coffee? Yes, one second. Yes, I do."}, {"s": "Lewis", "t": "27:59", "x": "Do, yes, I do. Okay, very good. Next 1AD do you I was doing this do you eat at home?"}, {"s": "Abdi", "t": "28:20", "x": "Do you eat at home? Yes, I do."}, {"s": "Lewis", "t": "28:29", "x": "Very good and AD here we go. Now, do you go to the market on Friday?"}, {"s": "Abdi", "t": "28:49", "x": "Do you go to market on I no more the one I fri idea? Yes, I do."}, {"s": "Lewis", "t": "29:05", "x": "Okay, good. Okay. And ati do you play football? Do you football?"}, {"s": "Abdi", "t": "29:23", "x": "Well, do you play football? Here I'm not, put here..."}, {"s": "Lewis", "t": "29:32", "x": "So what do we say? What do we say?"}, {"s": "Abdi", "t": "29:35", "x": "I may say, no, I don't."}, {"s": "Lewis", "t": "29:41", "x": "Very good, Addie. Do you fly? Do..."}, {"s": "Abdi", "t": "29:55", "x": "And do you..."}, {"s": "Lewis", "t": "30:05", "x": "You fly?"}, {"s": "Abdi", "t": "30:06", "x": "Not, n no, I don't. M..."}, {"s": "Lewis", "t": "30:16", "x": "No, I don't."}, {"s": "Abdi", "t": "30:18", "x": "No, I don't."}, {"s": "Lewis", "t": "30:22", "x": "Very good, said Abdi. Do you dance?"}, {"s": "Abdi", "t": "30:36", "x": "Yes..."}, {"s": "Lewis", "t": "30:40", "x": "Do you dance. Do you..."}, {"s": "Abdi", "t": "30:56", "x": "I Dr yes. True."}, {"s": "Lewis", "t": "31:01", "x": "Yes I do. Okay I understand you go so o one second Abdi... Do you fight..."}, {"s": "Abdi", "t": "31:27", "x": "No, I don't."}, {"s": "Lewis", "t": "31:30", "x": "Good very good ad..."}, {"s": "Abdi", "t": "31:34", "x": "Yeah."}, {"s": "Lewis", "t": "31:38", "x": "Do you smoke?"}, {"s": "Abdi", "t": "31:45", "x": "Do you smoke? No, I don't."}, {"s": "Lewis", "t": "31:51", "x": "Good, very good. No, I don't. Good, very good. Okay, and just a reminder. Okay, here we go, so here we go. Abdi, this is about you. So, Abdi, can you answer this for me? Can you read this for me? What's the answer? So this is for you."}, {"s": "Abdi", "t": "32:51", "x": "I what? I what? I drunk wash my..."}, {"s": "Lewis", "t": "33:01", "x": "So he every day. So..."}, {"s": "Abdi", "t": "33:09", "x": "Every day."}, {"s": "Lewis", "t": "33:10", "x": "M adi do you watch your phone every day?"}, {"s": "Abdi", "t": "33:20", "x": "Every day."}, {"s": "Lewis", "t": "33:21", "x": "Yeah watch..."}, {"s": "Abdi", "t": "33:21", "x": "Yeah..."}, {"s": "Lewis", "t": "33:23", "x": "Yeah me too. Okay so we take away this you ready I watch okay..."}, {"s": "Abdi", "t": "33:34", "x": "I watch her every day."}, {"s": "Lewis", "t": "33:37", "x": "Good now next one Abdi which one? Which one?"}, {"s": "Abdi", "t": "33:42", "x": "I don't watch TV."}, {"s": "Lewis", "t": "33:49", "x": "It's about you, Abdi..."}, {"s": "Abdi", "t": "33:55", "x": "I watch TV. No..."}, {"s": "Lewis", "t": "34:03", "x": "Is which one? Watch or don't watch, you watch TV."}, {"s": "Abdi", "t": "34:14", "x": "Don't. Was..."}, {"s": "Lewis", "t": "34:16", "x": "Good, and next..."}, {"s": "Abdi", "t": "34:23", "x": "I go, one second is move a little bit. I go to the market on Friday. I don't go to a market."}, {"s": "Lewis", "t": "35:05", "x": "You don't go good and next number four..."}, {"s": "Abdi", "t": "35:13", "x": "I eat. Don't eat. I don't. I'm eating at home."}, {"s": "Lewis", "t": "35:27", "x": "Good, I eat... At home very good. And last one..."}, {"s": "Abdi", "t": "35:37", "x": "Number five."}, {"s": "Lewis", "t": "35:38", "x": "Yes, please. Yeah. Sorry. So I study is, the second..."}, {"s": "Abdi", "t": "36:03", "x": "Studied. I study English. I studied. I said. I said it the I..."}, {"s": "Lewis", "t": "36:18", "x": "Good, yeah, very good, yeah, I study English on Tuesday, very good. Here we go. So is this correct? OOP. One second. I can't break. No. I study English. Yeah, is that...?"}, {"s": "Abdi", "t": "37:08", "x": "Yeah."}, {"s": "Lewis", "t": "37:10", "x": "Correct? Yeah, to study, yeah, okay, next, let's understand what about this do you know? One second, what does this mean in English? Do you know?"}, {"s": "Abdi", "t": "37:39", "x": "Coming, to the, college. Coll?"}, {"s": "Lewis", "t": "37:44", "x": "Yeah..."}, {"s": "Abdi", "t": "37:44", "x": "Yeah."}, {"s": "Lewis", "t": "37:45", "x": "Let's study... [Laughter] Okay, very good. Okay, next, going to exercise, 02:2 to do. Okay, right, aty, here we go. Aty, do you wake up at 7 am? You do you up at 07:00 pm. Seven, sorry, do you wake up at 7 am?"}, {"s": "Abdi", "t": "38:28", "x": "You do you up 07:00 pm."}, {"s": "Lewis", "t": "38:35", "x": "Seven, sorry, do you wake up at seven? Sorry, do you wake up at seven? Abdi do you..."}, {"s": "Abdi", "t": "38:50", "x": "No. No..."}, {"s": "Lewis", "t": "38:53", "x": "Very good, no, I don't very good. And Abdi, do you watch TV?"}, {"s": "Abdi", "t": "39:10", "x": "I don't."}, {"s": "Lewis", "t": "39:12", "x": "Good, now I don't okay, very good. Abdi, do you drink coffee?"}, {"s": "Abdi", "t": "39:22", "x": "Yes, I don't."}, {"s": "Lewis", "t": "39:29", "x": "Yes, I..."}, {"s": "Abdi", "t": "39:31", "x": "Yes, I do."}, {"s": "Lewis", "t": "39:34", "x": "Good, very good, yes I do. Abdi, do you eat every day? Do you eat every day?"}, {"s": "Abdi", "t": "39:47", "x": "Yes. Bu."}, {"s": "Lewis", "t": "39:52", "x": "Yes, I do, very good. Yes, I do. Okay, very good. Okay. Abdi, can you see this...?"}, {"s": "Abdi", "t": "39:59", "x": "Yes."}, {"s": "Lewis", "t": "40:00", "x": "One second? Can you see this? My... I don't know, can you see this on your phone? Is that easy to see?"}, {"s": "Lewis", "t": "40:21", "x": "Okay, can you see this? One second. Sir aby what..."}, {"s": "Lewis", "t": "40:43", "x": "Did it say..."}, {"s": "Lewis", "t": "40:47", "x": "Or a second until. Okay, to wa toor or Friday. Okay, so here we go. He plays..."}, {"s": "Abdi", "t": "41:11", "x": "He plays football on..."}, {"s": "Lewis", "t": "41:15", "x": "Football on Saturday, he plays H yes or no."}, {"s": "Abdi", "t": "41:26", "x": "No."}, {"s": "Lewis", "t": "41:36", "x": "He plays football on Saturday, he does play okay..."}, {"s": "Abdi", "t": "41:46", "x": "She ok?"}, {"s": "Lewis", "t": "41:49", "x": "Dinner at home..."}, {"s": "Abdi", "t": "41:52", "x": "She cooked dinner at home. Yes."}, {"s": "Lewis", "t": "41:57", "x": "Yes..."}, {"s": "Lewis", "t": "42:02", "x": "Okay, yes or no... She studies English, does she study English?"}, {"s": "Abdi", "t": "42:18", "x": "She's studying English. Yes."}, {"s": "Lewis", "t": "42:20", "x": "Good, he... Yeah, he... No, good, very good. Okay, next... Can you put it which one's first? Abdi, which one's first? To say no one's first... Good, very good."}, {"s": "Lewis", "t": "43:20", "x": "Next, which one's first? This is... Yes. Yeah, bye. Good, I watch..."}, {"s": "Lewis", "t": "43:51", "x": "Good, very good."}, {"s": "Lewis", "t": "43:53", "x": "Okay, what about this one short this is yes a question what's how do we write this so yes..."}, {"s": "Abdi", "t": "44:21", "x": "O. Yes."}, {"s": "Lewis", "t": "44:22", "x": "No, I do..."}, {"s": "Lewis", "t": "44:27", "x": "Yeah because it's like the answer it's..."}, {"s": "Abdi", "t": "44:30", "x": "Yes."}, {"s": "Lewis", "t": "44:30", "x": "The answer... Now what about this do you think this is which one's first good very good. Very good. So this is no. Yeah..."}, {"s": "Lewis", "t": "45:16", "x": "Look, sorry..."}, {"s": "Lewis", "t": "45:23", "x": "That's crazy. So which one's first ad you... Sorry which one's first he..."}, {"s": "Abdi", "t": "45:31", "x": "Eight eight."}, {"s": "Lewis", "t": "45:45", "x": "It doesn't..."}, {"s": "Abdi", "t": "45:47", "x": "Doesn't eat Eve? Yeah."}, {"s": "Lewis", "t": "45:55", "x": "Out, yeah, exactly."}, {"s": "Lewis", "t": "46:00", "x": "Good and what about... Okay, next good. So how do you say no for TV? Which one? One, two, or three? Which one is it? Sorry..."}, {"s": "Abdi", "t": "46:36", "x": "I am not quite... Number one..."}, {"s": "Lewis", "t": "46:42", "x": "Good, I don't watch TV very good. Well, good. Okay, and what about the next one? What about number two? No, not every. Is it I'm eating at half past eight, or is it I eat at half past eight? Or is it I'm eating at half past eight? Which one was the time here as well?"}, {"s": "Abdi", "t": "47:37", "x": "Number two."}, {"s": "Lewis", "t": "47:40", "x": "Very good, well done, I eat at half past eight. Perfect. Okay, next one, do you drink coffee? Pick the yes answer, which one is the yes answer..."}, {"s": "Abdi", "t": "47:56", "x": "My name'? Yes. I don'."}, {"s": "Lewis", "t": "48:07", "x": "No, it's the yes. Do you drink coffee? Which one is yes?"}, {"s": "Abdi", "t": "48:17", "x": "Number one."}, {"s": "Lewis", "t": "48:18", "x": "Good, yeah, yes I do. Good, we're good. Okay, next number four, do you eat out? I don't eat out. Abdi, do you eat out? Say no. Okay, say no. Do you eat out? No, which one? Good number two, very good, number five, pick the right proposition, I go to the markets."}, {"s": "Abdi", "t": "49:03", "x": "I GA at number one."}, {"s": "Lewis", "t": "49:14", "x": "No, if it's a day of the week. Monday, Tuesday, Wednesday, Thursday, Friday on..."}, {"s": "Abdi", "t": "49:24", "x": "Number three."}, {"s": "Lewis", "t": "49:24", "x": "Monday on Tuesday on Wednesday on Thursday on Friday on Saturday. Okay, good. Nice one, number six. Number six change to no. He plays..."}, {"s": "Abdi", "t": "49:41", "x": "Changed it then."}, {"s": "Lewis", "t": "49:42", "x": "Football. We don't want it. Which one is it?"}, {"s": "Abdi", "t": "49:59", "x": "Eight. Number two."}, {"s": "Lewis", "t": "50:06", "x": "No, but number one we don't put in... No plays, no play. He doesn't play football, it's not this one, he doesn't play football. See, there we go..."}, {"s": "Lewis", "t": "50:22", "x": "It's wrong, this one is wrong, but it's this one here."}, {"s": "Lewis", "t": "50:28", "x": "Hey, can you hear it? Great job, very good. So we did... We don't put an \"s\" he plays... Sorry, no, you're right, no, yeah, he doesn't play football. Okay, yeah, he doesn't play football, but we say he plays football. Okay, for example, here we go. Do okay, so not channel... What this one... So just so you know, we say he doesn't play football. Okay, no \"s\" but we say he plays football. Okay, he plays football, so... Okay, he plays football. Okay, so no \"s\" okay, but this one \"s\" okay, so for example, he doesn't cook no \"s\" but he does, sorry, hello, yeah, he does cook origins, right? You guess I'm doing that today. Okay, so it's okay, so we just take away the \"s\" when there's... No \"s\" okay, no problems. All okay, very good. Abdi, I'm going to send your homework now, okay? I'm going to send your homework now for the next lesson which is already made and please send it to me, okay? So it's going to be okay to look at your phone. Okay, when you look at it, it'll be good on your phone. Abdi, you... Very well today, very well. Abdi, do you swim? Yeah. Do you swim? Don't..."}, {"s": "Abdi", "t": "53:18", "x": "Not \"ID\", not \"IDS\"."}, {"s": "Lewis", "t": "53:21", "x": "Good. Okay very good job abd what on today what done today and I'll see you the next lion. Good job, good jobcket."}, {"s": "Abdi", "t": "53:29", "x": "Okay. Thank you very much, Jesse."}, {"s": "Lewis", "t": "53:30", "x": "You're welcome."}]}, {"id": "2026-11-12", "label": "Thu 12 Nov", "min": 144, "abdi": 70, "turns": [{"s": "Lewis", "t": "00:00", "x": "Hey Epy, how doing can you hear me? Good, very good. How are you today, Aptie Ab? What day is it today what day is it..."}, {"s": "Abdi", "t": "00:15", "x": "What did a day? Wednesday..."}, {"s": "Lewis", "t": "00:25", "x": "Today is Wednesday good and adding what time is it today? What time..."}, {"s": "Abdi", "t": "01:32", "x": "The 07:00."}, {"s": "Lewis", "t": "01:35", "x": "Good right clock and Ade what did you do? What did you do today?"}, {"s": "Abdi", "t": "01:43", "x": "What do you do today?"}, {"s": "Lewis", "t": "01:47", "x": "What did you do?"}, {"s": "Abdi", "t": "01:51", "x": "What do. I'm coming today in the courts?"}, {"s": "Lewis", "t": "01:07", "x": "Did you have breakfast today? Did you eat breakfast? Did you eat breakfast?"}, {"s": "Abdi", "t": "01:23", "x": "Breakfast. Breakfast? Maybe later? Yeah."}, {"s": "Lewis", "t": "02:32", "x": "But I got okay well. Now abie time now where you are..."}, {"s": "Abdi", "t": "02:51", "x": "This time 07:00."}, {"s": "Lewis", "t": "02:52", "x": "Yeah it was seven o'clock wow okay good at night yeah 07:00 am at night have you had dinner you hadnner have you eaten..."}, {"s": "Abdi", "t": "02:10", "x": "I'm eating. Eight half..."}, {"s": "Lewis", "t": "02:17", "x": "Okay, 8:00 PM. Okay, very good. Let's do a quick recap. So here we go. Okay, so..."}, {"s": "Abdi", "t": "03:39", "x": "Clear the table."}, {"s": "Lewis", "t": "03:45", "x": "Sit down and speak the... Again. So what is this? Epy, what is this...?"}, {"s": "Abdi", "t": "03:59", "x": "Wele the morning..."}, {"s": "Lewis", "t": "03:02", "x": "And what is this. Up get up, yeah and what is this..."}, {"s": "Abdi", "t": "03:21", "x": "Washing my..."}, {"s": "Lewis", "t": "03:28", "x": "Yeah, go. What's this one? It's supposed to be a two-train brush."}, {"s": "Abdi", "t": "04:36", "x": "Brush my tea."}, {"s": "Lewis", "t": "04:39", "x": "Good. Very good. And..."}, {"s": "Abdi", "t": "04:47", "x": "Take a shower."}, {"s": "Lewis", "t": "04:49", "x": "Gotta take a shut of it."}, {"s": "Abdi", "t": "04:54", "x": "Get ant. And..."}, {"s": "Lewis", "t": "04:06", "x": "And what's this..."}, {"s": "Abdi", "t": "04:10", "x": "Half breakre fast. Go to shop. Work..."}, {"s": "Lewis", "t": "04:27", "x": "Or go to school?"}, {"s": "Abdi", "t": "05:34", "x": "It north."}, {"s": "Lewis", "t": "05:40", "x": "9 o'clock. Nine o'clock we start..."}, {"s": "Abdi", "t": "05:43", "x": "Nine am..."}, {"s": "Lewis", "t": "05:49", "x": "Class work..."}, {"s": "Abdi", "t": "05:51", "x": "Start class work."}, {"s": "Lewis", "t": "05:54", "x": "Good. What do we do at 1 pm? What do we do at 1 pm? Lunch..."}, {"s": "Abdi", "t": "05:11", "x": "Eat lunch."}, {"s": "Lewis", "t": "05:13", "x": "And then we."}, {"s": "Abdi", "t": "05:18", "x": "Do not study. Andlish. Go to bed."}, {"s": "Lewis", "t": "06:37", "x": "Very good. Okay, so app date is it in half past eight or at half past eight? Which one? In or at half past eight or at half past eight, which one? Is it at half past eight or in half past eight? No. Yes. At half past day not okay. In the morning, in the night. Okay, time is at 6 o'clock, at 7 o'clock, at 9 o'clock, at 9:30, at 08:30. So the next one, is it afternoon or in the afternoon? Which one? In the afternoon. In the morning. In the afternoon. In the evening. Not at us for time at 06:00, at 7 o'clock, at 9 o'clock, at 9:30, at 08:30. So the actual time. The numbers. But in the afternoon, in the morning, it's part of the day, and here would go what about this which one is it? Empty. Very good, very sorry. So, yeah, this is my problem, I'm being silly at night. So in the evening, in the morning, I just realized, yeah, at night, which one's this at? Because it's exact. Yeah, I'll show you why. Okay, I'll show you what... So it's exact. So it's like, how can I say at KS? Okay, so we use at for smaller. So at seven, okay, at nine, we can use for at night, okay, at lunch because it's small, but for in is larger, bigger like, in the morning is bigger in the evening and the even in the evening, but we can use it for in November. In November, okay, in July. Because it's big, it's very big and we can use it for... Okay, in summer. So these are big. These one here are big, that big, but these ones are small. These ones are small, and these ones are so... At 7 at night, at lunch, but in the morning, in the evening, in November, in July, in 2020 in summer. Okay, so go back to two. Okay, so which one is this? Empty? This one's at midnight is small, but it's 12:00, it's small. Okay, which one is this? Is this at or in? Small. Okay, yeah, what about 07:00? What about... Good? What about 08:30..."}, {"s": "Abdi", "t": "13:54", "x": "Half past eight. Eight eight? Yeah."}, {"s": "Lewis", "t": "13:04", "x": "Good? What about the afternoon? What about the afternoon. In. Yeah, I'll show you ate. I'll show you there's a good chet okay, there's a good cht if it says the... It's in okay, so the..."}, {"s": "Lewis", "t": "14:32", "x": "Summer, okay, it will be... Okay, in the summer, but if it's... What was it, if it's the morning, it's in the... Okay, normally in the summer. Okay, so if you see the... You put in... Okay, like this."}, {"s": "Abdi", "t": "14:13", "x": "Okay."}, {"s": "Lewis", "t": "14:21", "x": "Okay, so in gets added to the... Okay, so this is no, so it's at night. Okay, so what about this? What's this? Very good and what about this one? Very good. Okay, and what about this? Okay, that's good. Okay, so Abdi, can you tell me which one is correct? I'll zoom in a bit. Is that okay? What is the correct proposition? I wake up, which one is it? Abd maybe some other that... Good, very good job. What is the next one? We study English something that afternoon. We study English. Very good. Next, how do you say 7? But how do you say this in English? How do you say this? Which one is it?"}, {"s": "Abdi", "t": "16:25", "x": "It is you just s."}, {"s": "Lewis", "t": "17:33", "x": "Which one is it? It's... What's another word for half past 07:30? What's this...?"}, {"s": "Abdi", "t": "17:49", "x": "This, number three."}, {"s": "Lewis", "t": "17:51", "x": "Number three..."}, {"s": "Abdi", "t": "17:52", "x": "Yeah, not this. Yeah."}, {"s": "Lewis", "t": "17:01", "x": "Half, yes, remember because..."}, {"s": "Abdi", "t": "17:05", "x": "Number one."}, {"s": "Lewis", "t": "17:06", "x": "Number one because we go so... Here we go, we have this is sixty. Okay, but if we put it in half, if we put it... It's now thirty."}, {"s": "Abdi", "t": "18:32", "x": "Yeah..."}, {"s": "Lewis", "t": "18:34", "x": "Thirty, half 3030. Is this..."}, {"s": "Abdi", "t": "18:40", "x": "Okay..."}, {"s": "Lewis", "t": "18:40", "x": "O clock twelve..."}, {"s": "Abdi", "t": "18:42", "x": "Yeah."}, {"s": "Lewis", "t": "18:42", "x": "Six, 39 okay, 3030 half past..."}, {"s": "Abdi", "t": "18:51", "x": "How... Costs..."}, {"s": "Lewis", "t": "18:52", "x": "Yeah, half past... Okay, which word completes this routine? Every night I go to... What? What is it? Every night I go to..."}, {"s": "Abdi", "t": "18:11", "x": "Every time I go to o block."}, {"s": "Lewis", "t": "18:16", "x": "No. Every night I go to..."}, {"s": "Abdi", "t": "18:22", "x": "I... Number two."}, {"s": "Lewis", "t": "19:39", "x": "Bed to sleep every night."}, {"s": "Abdi", "t": "19:43", "x": "Every man a care..."}, {"s": "Lewis", "t": "19:45", "x": "Next one, choose the correct. I don't know which is the correct sentence. Which one is the correct one? Abdi. Which ones the correct one? I am a student, I wake up at seven. I is a student..."}, {"s": "Abdi", "t": "19:12", "x": "A 7."}, {"s": "Lewis", "t": "19:13", "x": "I don't know which one's the correct one, two..."}, {"s": "Lewis", "t": "19:16", "x": "Three or four. Good, yeah. And what does do you know this is this correct? Which one is this? What does at night mean? This is right, this is wrong, yeah, this is wrong. Okay, it's alright, it's okay, we'll sw that one out. Okay, let's check. Okay. Good. 12345 okay, good. We were sure we went sure. Okay, so now let's go to the meat of the lessons. So what do we have here? So okay, so aty what do you do? What day do you listen to music? What day do you listen to music?"}, {"s": "Abdi", "t": "21:38", "x": "Listen to music..."}, {"s": "Lewis", "t": "21:40", "x": "What day do you listen to music? Which day?"}, {"s": "Abdi", "t": "21:47", "x": "I'm every day..."}, {"s": "Lewis", "t": "21:48", "x": "Good, very nice. So you listen to music? Every day. So. O every it's crazy. We got sequips. I discovered this is new have the box. Okay, that's cool, I think that's cool. Okay, so every day okay, every day, uhs, what? Okay, every day I listen to music, so that's something. Okay, so every day I listen to music, okay, very good. So every day I listen to music. Good. And Abdi..."}, {"s": "Abdi", "t": "22:26", "x": "Yeah..."}, {"s": "Lewis", "t": "23:32", "x": "When do you sleep, what days do you sleep? What days do you sleep?"}, {"s": "Abdi", "t": "23:44", "x": "Every day."}, {"s": "Lewis", "t": "23:44", "x": "Good, every day I sleep. Okay? So every day I sleep. Every day I listen to music. Every day I sleep. Nice. Abdi, what days do you watch TV? Sorry, what days do you watch TV? We don't say, we say watch."}, {"s": "Abdi", "t": "24:34", "x": "I'm not... Look at a TV, I phone, not having..."}, {"s": "Lewis", "t": "24:39", "x": "Okay..."}, {"s": "Abdi", "t": "24:39", "x": "Housing. May not even..."}, {"s": "Lewis", "t": "24:48", "x": "But do you watch TV on your phone? Yeah, so what days do you watch TV on your phone?"}, {"s": "Abdi", "t": "24:00", "x": "Every day."}, {"s": "Lewis", "t": "24:00", "x": "[Laughter] Nice. Me too, I mean, yeah. Abdi Abdi, I have something to show..."}, {"s": "Abdi", "t": "24:11", "x": "Yeah."}, {"s": "Lewis", "t": "24:11", "x": "I have something to show you. Here we go. I am... Where am I? I'm here and the... [Laughter] I live here, but today I'm here. This is China, so I went to China. Yeah..."}, {"s": "Abdi", "t": "25:55", "x": "Are you going to go to China?"}, {"s": "Lewis", "t": "25:57", "x": "I've been. I've already been. Yeah. So the border is here. So this is China, but I'm here I'm back in Vietnam, I came back I'm ten minutes from China, ten minutes, 10 minutes... Yeah, crazy that's I'm so crazy norally I'm here but today I'm here so I went to China crazy and it's clean it's very clean. Anyway, I thought that was very. Yeah. Okay, so every day. So every day. Okay. Figure and at when do you go this is really nice one to when do you go to the market?"}, {"s": "Abdi", "t": "26:02", "x": "I'm going to the market on Friday."}, {"s": "Lewis", "t": "26:08", "x": "So I go..."}, {"s": "Abdi", "t": "26:10", "x": "I good Friday. Bishop."}, {"s": "Lewis", "t": "26:15", "x": "Good. So, okay, let me copy this. Go to the market. So let's add a box. I we can do that. Yeah, so I go to the market. And we need a new box. We on. On. I go to the market on Friday. I go to the market on Friday. Good, very good. And Abdi, when you when do you have English lessons? When do you study English whenay? Yeah, true, actually. Yeah, so, IA. Steady on Monday exactly. I study on Monday. Let's move this out away. I study on Monday, I go to the market on Friday. Can I share this with you? Have to do this, no access. You have a phone. You're using your phone anyway, but I might try to do this, okay? Okay. So, Abdi, what do you do on. What do you do on Wednesday? What do you do it on Wednesday?"}, {"s": "Abdi", "t": "29:05", "x": "One is true."}, {"s": "Lewis", "t": "29:07", "x": "What do you do on Wednesday?"}, {"s": "Abdi", "t": "29:19", "x": "Maybe I cook on Wednesday."}, {"s": "Lewis", "t": "29:22", "x": "You cook. Okay... So, do you cook and what goes here and what goes at the top goes here. So we have Wednesday and cook, sorry, what goes first?"}, {"s": "Abdi", "t": "30:58", "x": "First I go to the kitchen."}, {"s": "Lewis", "t": "30:01", "x": "No. So here we have I go to the market on Friday, so you cook on Wednesday. So what do we put first? What goes first what goes here I it's I cause here we have just I yeah..."}, {"s": "Lewis", "t": "31:34", "x": "I then what's next as next good very good I cook and then what's here..."}, {"s": "Lewis", "t": "31:52", "x": "Good very good and what's next..."}, {"s": "Abdi", "t": "31:05", "x": "When is do?"}, {"s": "Lewis", "t": "31:08", "x": "Good, very good. Nice, very good."}, {"s": "Abdi", "t": "31:13", "x": "Hey."}, {"s": "Lewis", "t": "31:14", "x": "Cook on Wednesday and now Abdi... When do you play football? Do you play? Do you play instruments?"}, {"s": "Abdi", "t": "32:31", "x": "Here I..."}, {"s": "Lewis", "t": "32:36", "x": "Do you...? What else do you do? What do you do on Saturday? What do you do on Saturday?"}, {"s": "Abdi", "t": "32:46", "x": "Saturday. Saturday. I'm going in."}, {"s": "Lewis", "t": "32:22", "x": "Where you..."}, {"s": "Abdi", "t": "32:23", "x": "And straight. I'm going here and outside."}, {"s": "Lewis", "t": "32:26", "x": "Going outside? Good. Okay, here we go. So how do we say that on Saturday? So on Saturday, let's just copy that on Saturday. I could go outside..."}, {"s": "Abdi", "t": "33:04", "x": "I'm going outside. I show you an outside."}, {"s": "Lewis", "t": "33:08", "x": "I go out. Good, very good. On Saturday, I go outside. Now, Addy, how do we change it to say how we can say she went outside? How do we change it? She... No, you. How do we change it? We change it here. We say on Saturday she went outside. Okay. But now..."}, {"s": "Abdi", "t": "34:09", "x": "Yes."}, {"s": "Lewis", "t": "34:09", "x": "We're going to change. It's okay, we're going to change. So now when we add she or he, we have to put ES. Okay. So now we can't put... We can't put I go... We can't put I go outside, okay? We have to put she goes outside, okay, she goes outside, he goes outside. Okay, she goes outside, he goes outside, but I go outside, yes. So what about this one? Abdi, what about this one? Here so if we change it to she or he, what do we put here? How do we change this? We can't say she cooks no, she... We have to change this. How do we change this? She cooks. Okay. Yeah. So, she or he equals... Okay, ES or ES. Okay, we use ES or ES here. She cooks. Okay, but goes... We start putting ES on the end. Start... Putting ES on the end. Okay, next. Every day. She or he. Okay? Either or, it doesn't matter. She or he..."}, {"s": "Abdi", "t": "36:24", "x": "Every day."}, {"s": "Lewis", "t": "36:26", "x": "Yeah, every day she or he... Okay, what does he do?"}, {"s": "Abdi", "t": "37:36", "x": "Hey."}, {"s": "Lewis", "t": "37:38", "x": "Yeah, okay, he... What goes here at the ver watches? And now here, when we change this, he..."}, {"s": "Abdi", "t": "37:04", "x": "Yeah."}, {"s": "Lewis", "t": "37:07", "x": "Listen to music, he listens to music. And now here..."}, {"s": "Abdi", "t": "37:22", "x": "Yeah."}, {"s": "Lewis", "t": "37:27", "x": "He sleeps. We put the ES on the end. Yeah, when it's he or she. Yeah, we put this in. He sleeps. He sleeps."}, {"s": "Abdi", "t": "38:36", "x": "They. S."}, {"s": "Lewis", "t": "38:37", "x": "And here I now we change it to he, okay, he goes to the market, he... Goes to the market. Okay, he goes to the market, I go to the market, I go to the market, she goes, he goes, but I go. Okay, and what about this? What about this but here we go she'd we change this she what she so he goes to the market, she studies yeah, she studies, okay, she studies on Monday. Okay, so ad when it's I we say like this, for example. Okay, I go to... The market. However she goes, he goes to the market. Okay? It's different, okay? She goes to the market now ati so I study. On Wednesday she would we put here Abie so I go to the market. But she goes to the market. He goes to the market? I study on Wednesday. She would be put here. Abbie. What do we put here after I study? But she want."}, {"s": "Abdi", "t": "41:45", "x": "I st you."}, {"s": "Lewis", "t": "41:47", "x": "But she what she... S studies. Yes, and what does he..."}, {"s": "Abdi", "t": "41:05", "x": "It's the is..."}, {"s": "Lewis", "t": "41:06", "x": "Do he. What does he do? I study sheies. What does he do?"}, {"s": "Abdi", "t": "41:26", "x": "Okay. She's thirties."}, {"s": "Lewis", "t": "41:28", "x": "What does he do? He..."}, {"s": "Abdi", "t": "42:39", "x": "He. He staudies."}, {"s": "Lewis", "t": "42:41", "x": "Studies? Okay, very good. Now I watch TV on Monday, okay? I watch TV on Monday. She watches TV on Monday. What goes here, Abie? What goes here? Is she what she is?"}, {"s": "Abdi", "t": "43:33", "x": "She what? Cheese."}, {"s": "Lewis", "t": "43:41", "x": "Second, what? Second, let me just do this. Okay, so what about this one? Abdi. Book goes here? Abie, she watches TV on Monday. What goes here? Can you see? Sorry. Yet he soeses."}, {"s": "Abdi", "t": "44:08", "x": "TV the white."}, {"s": "Lewis", "t": "44:16", "x": "Okay? He goes. He watches. One second. Okay. See if I can actually do this. Okay, so Abdi..."}, {"s": "Abdi", "t": "46:48", "x": "Yeah."}, {"s": "Lewis", "t": "46:58", "x": "So this will be your homework. Okay, this will be your homework, Abdi. Your second language is Ethiopian, right? Your second language is Ethiopian."}, {"s": "Abdi", "t": "46:13", "x": "It will be."}, {"s": "Lewis", "t": "46:13", "x": "Yeah, you're from Ethiopia. Yeah, correct..."}, {"s": "Abdi", "t": "46:19", "x": "And from Ethiop."}, {"s": "Lewis", "t": "46:20", "x": "Yeah, just want to make sure. Okay. I'm just going to give special instructions to this. Okay, here we go. One second, sir. Okay, so for your homework, Abdi will be the verbs. Okay, he catches, so I watch, he watches, she watches. Okay, I watch, I brush, he brushes, she brushes. Okay, but I'm just adding the translation now, Abdi, so I'm adding the Ethiopian to it as well just now. Where you go, here we go. So... Sorry, you can't see, here we go, so I watch, he watches, she watches. Okay, so these are the verbs, okay, he watches football on Monday. Okay, the... Yeah, but lots and lots of verbs, okay, lots and lots of verbs, but it's good. Then this is where you practice, okay? So your practice, okay, and then more questions here, okay? I watch television in the morning, okay, but I will just show you now, but I'll make it into a website for the phone, okay? I'll do that right now. Okay? So he'll go and I'll remove the answers I take away the answers. Okay? Very good. So Abdi... What will you do next? What will you do after class? What will you do now? So eat, will you go to sleep? Okay. Where are you eating? Where?"}, {"s": "Abdi", "t": "50:33", "x": "Am eating in the kitchen."}, {"s": "Lewis", "t": "50:36", "x": "[Laughter] Guys, we say, I'm eating at home. Yeah, and the opposite is I'm eating at home and I'm eating out, okay? So today I'm eating at home. Ya okay next. Okay. So Abdi, I will put this on the website for your homework I doing it right now okay to practice. She watches TV, he watches football, she eats breakfast because no s yeah, I no SSSSSSS. Okay, but I've, updated it. Let's have a look. Okay, so what we do in the morning? So now in the evening I eat breakfast, in the evening I dinner. In the evening I eat dinner, but in the evening he eats dinner. In the evening he eats dinner. But I will send you this work now, Ade, okay? I will send you this work now, okay? I need to sign it to GitHub gi hub I. China it's crazy rise and you here you're in here yeah are you whereabouts are you empty are you here as well where are you'be [Laughter] do well good job today. Addy, this is difficult, but I add the sheets now you can practice he eats she and he on Saturday yeah he eats yeah you see it's crazy. Okay by annoy by. Okay. Good job, Backy. Good job. I'll see you next week. Thank..."}, {"s": "Abdi", "t": "53:04", "x": "Thank you very much."}, {"s": "Lewis", "t": "53:05", "x": "You for your time. Okay. Let me get this up. So what is next? We have a Ph. On the phone. Teacher spending another Sunday cutting and putting together materials again. Imagine opening a single file and having more than 500 early childhood activities already done for you, organized by... Conquering in my... And un God is whether you're... Know the area or something. Men don't know that, women don't know it. We don't know what honor is to a man. Then to me, honor is doing the right thing. No matter what you feel, no matter how you feel, you do the right thing. Which is one of the reasons why men don't marry women they love. They know they're not right for her. It would be dishonorable to keep her. But men don't know that. Women don't know. No. A KY woman attempted to enter my family name... [Laughter] My name... [Laughter] A man comes home and when he's hungry would you wake up making a meal? No, you'd be independent. No, he makes me available. [Laughter] I mean, I'm happily married, I make my meal. [Laughter] Your man comes home and he's hungry. Would you wake up, make a meal, [Laughter] he makes me a male. [Laughter] I hear your answer. I mean, I'm happily married. I think I feel good. May remain consul. [Laughter] Not burnt out, I guess. I think women just tend to abuse men when they know that they're their only source of sex. That's where the problem comes. I see so many men who are married, and a wife knows that she's... She just does not appreciate the loyalty. I see women when they think that the husband either could cheat or would cheat, and they just tend to treat it better. I think women... I would hear women talk about how they cooked, cleaned, and catered to a man who did not appreciate it. I would hear women talk about how they gave their best years to a man. Maybe the woman was with the man for ten years and he never married her. Maybe the woman moved to him only to have him change his mind. Maybe the woman changed her career and deleted her Instagram and ended with no ring and no children. When women say they were not appreciated in their last relationship, it generally means that women are doing things with the expectation of getting something in return. Many men feel as though we want the ring and the children more than the man. A story that I think of is there was a man, and he was a successful entrepreneur, and he was dating a woman for a couple of years. He loved this woman. He wanted to be with her the rest of her life. She wanted to get married. He did not feel like that was in the cards for him because of the laws. He had spent a lot of time building himself up a cell phone to be something. I do know what it is. It's more... I'll just tell you, it's more... The black guys like what men think. Women don't get rejected. But one time I was at a coffee shop, and I started the conversation with this guy sitting next to me, and after a few minutes, he goes, \"Can you go away? I'm trying to work on my screen.\" So I went away. But I was like, \"I don't think it's going to be a really good movie because obviously you can't even see the movie that's happening right in front of them.\" Men think women don't get rejected. But one time I was at a coffee shop, and I started a conversation with this guy sitting next to me, and after a few minutes, he goes, \"Can you go away? I'm trying to work on my screen.\" You know that to conceal... It's difficult to conceal anything. That amusement... We want you to open up and tell me about your C signal motions, and I won't use it against you as far as revealing to my friends all the special good things you talk about. I know if they are betrayed them and I'll tell them about it because they don't know what to him. This is the thing I hear calling. We're all Matthew men. I'll tell you, the second you meet them, you run a mat. Sacrifice apart with themselves. That would require them to show up men or not give up their commitment to somebody that is still committed to other things. Women need to really understand that. That it's not just to be the real man. Of women say they want it. I value well [Laughter] conversation [Laughter] shop until it I physically returns to the as families have a tendency to think of people. I don't understand that because they have had to deal with that. Banks have a tendency to think that if we can pin things out just because we say this should be better, it's not so. And not understand that because they have had to deal with that reality from FS have a tendency to think that if they complain things to this account just because we say what shouldn't be done with the dog. And I understand this is nothing I want. We're only masing ma you second you meet them Iro this is danel 24 in have an insane amount of random knowledge stored in complaints. I'm serious. You can be having a complete. A normal conversation and then somehow transition into how this bridge was built. 1947. How do you live with that? And they deliver this information with the confidence of the man that was actually there. Nobody asked, nobody brought it up. But apparently I'm married to the mystery channel I. Women don't like their husbands if they were friends first. When woman wants to be with the guy, she will not friend them. Low self esteem and insecurity. Difficulty with attachment relationships, drug issues and eating disorders. These effects are only made worse by the mother's inability to take accountability for the harm that they the child. If the child asks any questions about how their mother treated them when they got older, they will usually get gaslit and light the Protec is started. The power of women on dating apps. Like if you have a thousand as. And like if any girl. Downlo's as I [Laughter] do. About most of my miseing one victim and a I was talking about that as he was 19 years old. He was saying. He said, so is that light. When you look at a woman and you see a scagger. I look... Again when I was for four years with a cold bed. It turns out, keep telling men to stay away from you. So what is up? That? Well, we just invested in a hair dye company. So let's tell these idiots that dye in their hair. Blue. Quite the patriarchy. [Laughter] This one is when girls... Guy double into your body accounts and they duck butt guys after two hours deleting, one hour fleeting, three hours deleting. Now I come along and I gotta be the guy that... How precious they were. You come on their forehead and play with their hair by the... Take the time spinners and spoil them. Or she'll make sure that every day that they can do... And these multiple women. The same times thing. Man. Don't have a kid. You know how hard... [Laughter] Let's send it back to the... No one's happy and across the board from the west to the east everyone travel... Why did you not that vers mo? You might quick and I'm sure what I... He told his gray [Laughter] for background actor. While this transfor to understand how you about... My Korean dad is disappointed. I love you personally play. He walked and said if you think about black people walking out every not really but so people like me back in the 19th century said this is wrong, we can't do this. These humans. This is what way job people like you said. Doesn't... It's crazy. Think about it like black people. So people like me back in the 19th century said, this is wrong, you can't do this. Because as you'ma way they got people like you said, no. [Laughter] But so do you think about it? How many men... Would track exactly? They would, they simply wouldn't because they want with nothing else going on. We feel very anxious and insecure of develop. On the other hand, a woman with her own skills and resources would be much less cushionate. Almost every day you talk to... Who says they're going to stay single in life? They don't say I'm going to stop having sex. Never heard that because they want to get that car. But it's purely eistic. The entire idea behind it is just pure risk medication. I don't want a baby trap and I don't want to get involved. Marriage fails and they end up with as much of my asset almost. Name. If you want to know how to tell the bad men, ask the men protecting you to tell you. We can't tell the difference between wolves and sheep dogs if all you're looking for is tea. So sheep dogs have tea. They're the best to tell who's older. They can smell them. So we usually try to... When they say that's a bad man, no, give him a chance. No, that's a bad man. He's up to no good with you. But nobody's really... That's a bad man. We... So they stopped telling us who the bad men are. How to drive to attract the... [Laughter]. I'm very anxious. At the time. They the desk thoughts just snared out. So they asked the male what did you think about? And they asked the email. They were all about sex and sports. What is...? He's not..."}]}, {"id": "2026-11-03", "label": "Tue 3 Nov", "min": 44, "abdi": 80, "turns": [{"s": "Lewis", "t": "00:00", "x": "Hey Abd, how you doing? You okay? Hi, Abdi, how I no, it's okay, I it's fine. I was wait, I was getting I was doing work. Anyway, I saw your message, I was like what? I tooked the lesson. I was like, okay, let's go. Yeah, it's okay. Okay Abdi, what is your name? What is your name?"}, {"s": "Abdi", "t": "00:32", "x": "My name is Abd."}, {"s": "Lewis", "t": "00:33", "x": "Good, Abd, where are you from?"}, {"s": "Abdi", "t": "00:38", "x": "I'm from Ethiopia."}, {"s": "Lewis", "t": "00:39", "x": "Good, very good. Abd, how old are you?"}, {"s": "Abdi", "t": "00:47", "x": "I'm twenty. I am twenty. 6..."}, {"s": "Lewis", "t": "00:50", "x": "Good, very good. Abd, what time is it? What time is it?"}, {"s": "Abdi", "t": "01:01", "x": "Is. 19. 32. Mi."}, {"s": "Lewis", "t": "01:07", "x": "Good, nice. So today we're doing time done. Okay, here we go, whatever the thing, here we go. Okay, so let me check this, share the screen. So that's \"Start Simple Today.\" Let's not do it. Okay, so... So what's the time here? Yeah, okay, what's the time here, Abd? What's the time? It's okay. Sorry. You... Sorry, my... Seven... I do my... Like this is... Sorry [Laughter] yeah, I can't even... Yeah, it's 07:00. Yeah, it's seven okay, very good. Abd, what time is this? What time is this? What's the time?"}, {"s": "Abdi", "t": "02:48", "x": "15:15 pm."}, {"s": "Lewis", "t": "02:51", "x": "Okay, no, not 15pm1 second."}, {"s": "Abdi", "t": "03:01", "x": "7:50 minute."}, {"s": "Lewis", "t": "03:03", "x": "Good. We can say it's a quarter past... Seven, okay? Right? So we say it's a quarter past seven. It's"}, {"s": "Abdi", "t": "03:31", "x": "Yeah."}, {"s": "Lewis", "t": "03:31", "x": "Equals quarter. A quarter, okay, it's a quarter past seven. It's a quarter Abde what is the time now? What is the time now? Good, one second what's the time now? It's a quarter or it's a quarter past eight? It's a quarter past eight, so this bit is here, okay? And..."}, {"s": "Abdi", "t": "04:31", "x": "Yeah..."}, {"s": "Lewis", "t": "04:32", "x": "This bit, the eight is here. Here we go. So it's a quarter past eight, okay? It's a quarter..."}, {"s": "Abdi", "t": "04:44", "x": "Pat. Eight..."}, {"s": "Lewis", "t": "04:45", "x": "Past eight, okay? Abd. What is the time? What is the time? Now? What is the time now?"}, {"s": "Abdi", "t": "05:02", "x": "Is time et. And nine..."}, {"s": "Lewis", "t": "05:10", "x": "Good, it's a quarter can you say quarter good, very good. Yeah, good, it's very good perfect, very good it's a quarter past nine it's a quarter past niner... Good quarter good very good abd amazing good job it's a quarter past 9..."}, {"s": "Abdi", "t": "05:55", "x": "Is a past, man."}, {"s": "Lewis", "t": "05:59", "x": "Good at what time is it now Abdi what time is it now..."}, {"s": "Abdi", "t": "06:06", "x": "As is a port is quite past ten."}, {"s": "Lewis", "t": "06:12", "x": "Good, perfect. Yeah, it's a quarter past ten. Very good. The... And add one more..."}, {"s": "Abdi", "t": "06:23", "x": "Yeah."}, {"s": "Lewis", "t": "06:23", "x": "Time. What's the..."}, {"s": "Abdi", "t": "06:26", "x": "Okay."}, {"s": "Lewis", "t": "06:26", "x": "Time? Now's the time now."}, {"s": "Abdi", "t": "06:34", "x": "Is a B. Pat. 17..."}, {"s": "Lewis", "t": "06:43", "x": "Yes, it's a quarter past 555 y yeah. 1212 13 01:00 14 two o'clock, 1230 yeah, where is it? 15 03:00 16 four o'clock 17 five o'clock yeah, mid..."}, {"s": "Abdi", "t": "07:22", "x": "70 year. Five o'clo..."}, {"s": "Lewis", "t": "07:24", "x": "Yeah. Very good. Okay, so what's the time now? Abd what's the time now? One second. What's the time now? Yeah, I'm go that what's the time now?"}, {"s": "Abdi", "t": "07:50", "x": "Is anst. 21..."}, {"s": "Lewis", "t": "07:58", "x": "It's 21:45. It's okay, 21:45, but we don't say 21:45, we say what's the time? Not 21, it's... What is 21? It's 09:00. Very good. What time is this? We don't say 21:15, we don't say it, we say even with 24 hours, we say... Nine o'clock. Okay? Because we do this, we go 21 minus 12, yeah, equals 9, okay, equals 9:00. 21 minus 12, okay, is 9:00, yeah, so 23, okay, would be what? What's 23:15? What time is it?"}, {"s": "Abdi", "t": "09:12", "x": "Is an partta pasta. Eleven o'clock."}, {"s": "Lewis", "t": "09:17", "x": "Yeah, exactly. So in English..."}, {"s": "Abdi", "t": "09:21", "x": "Yeah."}, {"s": "Lewis", "t": "09:22", "x": "We really don't say 21, okay, but..."}, {"s": "Abdi", "t": "09:26", "x": "Thank you."}, {"s": "Lewis", "t": "09:27", "x": "We do. I'll show you how. Okay, we say it like this, 23:15. Okay..."}, {"s": "Abdi", "t": "09:35", "x": "Yeah."}, {"s": "Lewis", "t": "09:35", "x": "When we... But we don't normally talk like this. We don't in England, the army, you know the army talks like this. We call this military time, but we still call it nine. So when it's like this last one, what time is this? Abdi, what time is this?"}, {"s": "Abdi", "t": "10:12", "x": "Is an per. First step. The ten 01:00..."}, {"s": "Lewis", "t": "10:19", "x": "Yes, exactly, very good, quarter past ten, very good. Okay, good, next one. Okay, really cool, this is one is really cool. Okay, let's give rid of this. Okay, so we'll come back to this, but we will select. Well, okay, we put this here. We'll put this here for the moment. Okay? Okay, so now we're gonna do a pen sorry. Sir Abdi what time is this?"}, {"s": "Abdi", "t": "11:17", "x": "Is ant past 07:30."}, {"s": "Lewis", "t": "11:22", "x": "No, good thinking, but it's..."}, {"s": "Abdi", "t": "11:28", "x": "It is..."}, {"s": "Lewis", "t": "11:29", "x": "Half. Yeah, past half, past seven abd. What is a half? Do you know what a half is? No, I'll show you. Okay, so Abdi, this is a pizza. No, this is a pizza. Abd, do you like pizza? Do you like pizza? This is a pizza. Okay, this is a pizza, this is a whole pizza, 100%. Okay, whole pizza?"}, {"s": "Abdi", "t": "12:22", "x": "I can't. Want you there."}, {"s": "Lewis", "t": "12:25", "x": "Whole pizza, 100%. But now half, 2/2, yeah, oops. So like this, I must take it. So now we have half a pizza. Sorry, half a pizza. Okay, half a pizza, 50%. So OA whole pizza, 100%, okay, 100%, but half a pizza, 50%."}, {"s": "Abdi", "t": "13:30", "x": "Have. Have. Give me. 50%?"}, {"s": "Lewis", "t": "13:31", "x": "Half, yeah, half, and now half, so now half, 07:30. So if we have a..."}, {"s": "Abdi", "t": "13:41", "x": "Yeah."}, {"s": "Lewis", "t": "13:41", "x": "Clock, okay, this is a quarter, okay? This is a quarter. Yeah, this is a quarter."}, {"s": "Abdi", "t": "14:01", "x": "Got that?"}, {"s": "Lewis", "t": "14:01", "x": "25%. Okay. But this maybe I should read it. It is better. Sorry, but this is half, okay, half. Nice half. Okay, half. Okay, so quarter, 25%, half, 50%. So..."}, {"s": "Abdi", "t": "15:04", "x": "50%. It..."}, {"s": "Lewis", "t": "15:05", "x": "07:30, 7:30 is half, yeah... Because 30 is half, yeah. So we have a whole, and then we have half. Okay, whole half, whole..."}, {"s": "Abdi", "t": "15:27", "x": "Fo half..."}, {"s": "Lewis", "t": "15:29", "x": "Yeah. Full or whole half? Yeah, full is more liquid, like water. Okay, but whole is one, yeah, half..."}, {"s": "Abdi", "t": "15:48", "x": "One. Okay..."}, {"s": "Lewis", "t": "15:48", "x": "Is 50%, 50%, yeah, so that's why it's 07:30."}, {"s": "Abdi", "t": "15:51", "x": "50%. Yeah..."}, {"s": "Lewis", "t": "15:54", "x": "Okay, 07:30, it's half past seven, it's half past..."}, {"s": "Abdi", "t": "16:00", "x": "Half past seven."}, {"s": "Lewis", "t": "16:02", "x": "Very good. So what time is this? Is this Abdi's time? Is this..."}, {"s": "Abdi", "t": "16:16", "x": "This is. It is past eight. Have..."}, {"s": "Lewis", "t": "16:31", "x": "Good? No, yeah, good, it's half past eight, yeah, half..."}, {"s": "Abdi", "t": "16:36", "x": "It half opened? The as..."}, {"s": "Lewis", "t": "16:39", "x": "Good, that's it's half past eight, very good. What's the time now? Abdi? I'm sorry, what's the time now, Abdi?"}, {"s": "Abdi", "t": "16:55", "x": "It is half past ten."}, {"s": "Lewis", "t": "16:58", "x": "Good, half past ten. Very good. Half past ten. What time is it now? There we go."}, {"s": "Abdi", "t": "17:13", "x": "These half Pat five."}, {"s": "Lewis", "t": "17:16", "x": "Yeah, sorry, I'm very sorry, I'm so sorry. I always put the line I'm so sorry. Okay, very good. Last one. I think you have it. O what time is this? Abdi..."}, {"s": "Abdi", "t": "17:47", "x": "This half class. Seven."}, {"s": "Lewis", "t": "17:55", "x": "Good, yes, very good, half past nine, very good. Okay, so now we have what do we put it, we have, half past quarter past. Okay, it's a quarter past, it's half past. Next we have. M what time is this? Abdi, what time is this? Maybe I should do this."}, {"s": "Abdi", "t": "18:44", "x": "Is. I have."}, {"s": "Lewis", "t": "18:55", "x": "No, it's okay, it's a little bit hard. Don't worry, don't worry't wry okay, it's quarter sorry, its quarter two eight, yeah, 28228..."}, {"s": "Abdi", "t": "19:19", "x": "Two eight."}, {"s": "Lewis", "t": "19:21", "x": "Yes, it's quarter to eight. So Abd, what's the time now? What's the time now?"}, {"s": "Abdi", "t": "19:33", "x": "Is this quarter to two three?"}, {"s": "Lewis", "t": "19:44", "x": "Good. It's quarter to two. 02:10 very good, yes, it's quarter... 02:10 very good, nice and what's the time now? Abdi, what's the time now is quarter to"}, {"s": "Abdi", "t": "20:06", "x": "This quarter to TN..."}, {"s": "Lewis", "t": "20:11", "x": "Good, very good. Yeah, it's quarter to twelve. Very good. What's the time now, Abdi? What's the time now, Abdi? You can do it."}, {"s": "Abdi", "t": "21:00", "x": "Eleven and five."}, {"s": "Lewis", "t": "21:02", "x": "Yeah, five, quarter to five, good, quarter to five, yeah, very good. Quarter to five, okay, good, quarter five, very good, very nice. What about this one?"}, {"s": "Abdi", "t": "21:19", "x": "This is important to..."}, {"s": "Lewis", "t": "21:33", "x": "You could do it. Kneeling... Not quarter to... Ten. Very good quarter to nine, yes, very good quarter to two. So we put this up here, the... Okay, we put this here, there. Okay, next, what's the time now, what's the one second, sorry, what's the time now? What's the time now, Abdi?"}, {"s": "Abdi", "t": "22:48", "x": "88. Eight p."}, {"s": "Lewis", "t": "22:51", "x": "Yes, but it's 08:00. But it's 8 am but for this part..."}, {"s": "Abdi", "t": "22:59", "x": "Yeah."}, {"s": "Lewis", "t": "22:59", "x": "We're doing it at 8. Yeah, we can do that for now. It's 08:00, okay, it's 8 am. It is 8 am okay, it's 8 am but it's 08:00, okay? It's 8 pm, okay? What time is it now, Abdi? What time is it now? Not eleven. Good, it's 12 o'clock and how do we... What about this one? Here this one, what is it? It's 12. What's this?"}, {"s": "Abdi", "t": "24:01", "x": "Twelve 1212 o'clock."}, {"s": "Lewis", "t": "24:06", "x": "12:00 pm. Yep, 12:00 pm. Yeah, because it's 12:00. This is how can I say, this one is 12:00 am, yeah, 12:00 am. Okay, so what's the time now? Abdi? What's the time now?"}, {"s": "Abdi", "t": "24:44", "x": "Five, 5 o'clock."}, {"s": "Lewis", "t": "24:48", "x": "Good, very nice, very good. It's 5 o'clock and it's 5:55 pm."}, {"s": "Abdi", "t": "25:00", "x": "05:00 pm..."}, {"s": "Lewis", "t": "25:03", "x": "Very good. Okay, nice, very good. And what about now, Abdi? What's the time now? 10:00 pm, nearly..."}, {"s": "Abdi", "t": "25:23", "x": "No."}, {"s": "Lewis", "t": "25:24", "x": "No, exactly 99pm or 9 o'clock. Okay, 09:00 pm or 9 o'clock. Okay, good. So let me get this image here for you. Still ono flags, jobs, clocks. Okay, so let me show you this. Okay, 22222 to I may share this is that I think I could share the whole screen. Okay, Abdi, what time is this? What time is this? Can you see? Can you see? Maybe like this? No, it's not 12:00 what time is it, Abdi small hat? Very good. Okay, what time is this?"}, {"s": "Abdi", "t": "26:49", "x": "Nine o'clock."}, {"s": "Lewis", "t": "26:53", "x": "No, 09:00, no, it's nine what? Nine something."}, {"s": "Abdi", "t": "27:00", "x": "03:00 nine. It's Empt."}, {"s": "Lewis", "t": "27:04", "x": "Yeah, it was... Can I draw? I draw, I don't know, I can draw. If it was 9:00, if it was 9:00, it'd be here, 9:12, but the long hand is here. No, 9:15. It's on 39:15. Yeah, because 51015, yeah. 51015915, okay. 51015202530, half... Okay, half, 354045505560. So how many minutes is here and how many minutes are here? How many minutes? Good..."}, {"s": "Abdi", "t": "28:16", "x": "5101520, 20 twenty 5..."}, {"s": "Lewis", "t": "28:27", "x": "Yup, good..."}, {"s": "Abdi", "t": "28:32", "x": "Thirty 5 40 forty 5. 50 5560."}, {"s": "Lewis", "t": "28:49", "x": "Exactly like good job. Okay, next. What's the time? What's the time now? Do we? Okay, take your time what's the time now? What's the time. Good 05:30 or was the other way? Yeah... Half past five..."}, {"s": "Abdi", "t": "29:26", "x": "A half past..."}, {"s": "Lewis", "t": "29:30", "x": "Good, what's the time now? Abdi, here we'll go one more time. What's the time now?"}, {"s": "Abdi", "t": "29:37", "x": "Five seven..."}, {"s": "Lewis", "t": "29:51", "x": "Not seven seven here..."}, {"s": "Abdi", "t": "29:55", "x": "E six, six part, half..."}, {"s": "Lewis", "t": "30:03", "x": "Good, you can say 06:36 days, fine, it's fine, six days, but you can say it's..."}, {"s": "Abdi", "t": "30:10", "x": "67b5. Yeah. Is..."}, {"s": "Lewis", "t": "30:14", "x": "Half past six, half..."}, {"s": "Abdi", "t": "30:17", "x": "Half part."}, {"s": "Lewis", "t": "30:17", "x": "Half past six, it's... Yeah, it's good. One more. What time is this? Say the numbers first. 8:45. 08:45, quarter two. So it's quarter to nine."}, {"s": "Abdi", "t": "31:14", "x": "Court to nine."}, {"s": "Lewis", "t": "31:16", "x": "No, just quarter to nine, no, eight, quarter to... Nine. Okay, you don't need to say the eighth, the ninth, okay?"}, {"s": "Abdi", "t": "31:28", "x": "Eight. Quarter to..."}, {"s": "Lewis", "t": "31:29", "x": "No, just quarter to nine. Quarter. Very good. What's this time? Here, you can do it through all BBB. So you still have this bed?"}, {"s": "Abdi", "t": "32:09", "x": "Six. Quarter to... No. Yeah."}, {"s": "Lewis", "t": "32:14", "x": "Quarter to six. Yeah, good, very... Quarters to six, because it's 05:45..."}, {"s": "Abdi", "t": "32:26", "x": "Yeah."}, {"s": "Lewis", "t": "32:26", "x": "By forty five by but quarter to six, okay..."}, {"s": "Abdi", "t": "32:32", "x": "Two six."}, {"s": "Lewis", "t": "32:32", "x": "Exactly. Quarter two six, quarter two six. Okay, one more time, one more... You can do it. You're doing well, you're doing very well. Okay, what about this one? We... What about this one? Job, good job, very good job. So for your homework, I will give you a sheet to practice, but very good, you can do it, very good. Okay, good job, very good job, Abde, very good job. That's quite hard. Quarter two is quite hard, right? Especially as we say 06:45 05:45. But we should know, we have to know quarter two, half past, quarter past. Because in English, we say it. Some people say... A lot of people... I say it. Okay. Good. So let's have a look at one more thing. Okay, so images, routines. Okay, can I do that? Can I bring this? Yes, I can. Okay, so we have on... Yes, we have morning. Okay, this is a morning. Okay, good morning, everyone. Hey, welcome. The sun is rising. Okay, morning then we have..."}, {"s": "Abdi", "t": "34:30", "x": "You've got money?"}, {"s": "Lewis", "t": "34:32", "x": "Do we have next okay then we have duh du afternoon everybody hello afternoon okay so afternoon the okay afternoon..."}, {"s": "Abdi", "t": "34:53", "x": "After me?"}, {"s": "Lewis", "t": "34:54", "x": "Very good. Can I get rid of this? Yeah, I can get rid of this. Then we have... Do you know what's next? Do you know what this one is? Abdi..."}, {"s": "Abdi", "t": "35:05", "x": "Yes."}, {"s": "Lewis", "t": "35:06", "x": "Do you know what this is? So the sun is going down. Don't worry about the numbers, nothing. Okay, I should do this. Okay, don't worry about the number. The numbers are not important. Okay? Okay, you got evening. Yeah, the sun's going down, okay, and then the last one... Sorry, and the last one... No, we have morning, afternoon, evening, and do you know what this one is? Night. Okay, night. So we have morning... What the morning? Okay, afternoon, evening, and night. Yes, Abdi, what time is the morning? What time does morning start? What time...?"}, {"s": "Abdi", "t": "36:49", "x": "This morning? Eight?"}, {"s": "Lewis", "t": "36:55", "x": "Hey okay yeah I'll take that. Okay, 08:00 eight o'clock. Good. What about the afternoon? What time is the afternoon..."}, {"s": "Abdi", "t": "37:05", "x": "Afternoon. 01:00 twelve."}, {"s": "Lewis", "t": "37:14", "x": "12:00 one o'clock..."}, {"s": "Abdi", "t": "37:15", "x": "Book one of..."}, {"s": "Lewis", "t": "37:15", "x": "Yeah, that's why I take one o'clock, yeah, one o'clock, that's fine. So we say one o'clock, right? What time is the evening? What time is the evening? I think so. I think you're right, yeah, five o'clock. Good at what...?"}, {"s": "Abdi", "t": "38:00", "x": "Night. I don't know, maybe night, maybe. 07:00, 08:00, 09:00, 10:00."}, {"s": "Lewis", "t": "38:13", "x": "I think 08:00, yeah, let's say 9:00, right? Eight-nine, yeah, that's good. Say nine o'clock. Okay. Okay. Good. So... We have a morning. Can you say morning? Good. Very good. Good job. Abdi, good job. Afternoon. Good evening. Good evening. Okay. Good. Very good. Evening. Good job. Lay very good and night. Good. Perfect. A perfect good job. Very good job. Okay, next. A little... So Abdi, when do you go to bed? When do you go to bed? Do you go to bed in the morning, in the afternoon, in the evening, or at night? When do you go to bed?"}, {"s": "Abdi", "t": "39:58", "x": "I'm going..."}, {"s": "Lewis", "t": "40:03", "x": "When do you go to bed in the afternoon? You go to bed. You don't. You don't..."}, {"s": "Abdi", "t": "40:09", "x": "Yeah..."}, {"s": "Lewis", "t": "40:12", "x": "Go to bed at night. What time do you go to sleep?"}, {"s": "Abdi", "t": "40:18", "x": "I'm asleep on going maybe. Maybe I'm going to 10:00 this week."}, {"s": "Lewis", "t": "40:33", "x": "Okay, so you go to sleep..."}, {"s": "Abdi", "t": "40:34", "x": "Yeah..."}, {"s": "Lewis", "t": "40:35", "x": "At ten o'clock. So we put this here, okay, we put this here. Okay, next, Bush your tee. Here we go. He's a better picture, here we go. Abdi, when do you wake up? When do you wake up? Do you wake up in the..."}, {"s": "Abdi", "t": "40:57", "x": "Pat. 08:00."}, {"s": "Lewis", "t": "41:00", "x": "Good? So, do you wake up at night or do you wake up...?"}, {"s": "Abdi", "t": "41:03", "x": "The w..."}, {"s": "Lewis", "t": "41:04", "x": "Good? Very good. Very good. Very good. Here we go. Du, very nice. Good. This is that one. It is terrible. Where is this one? No, we need that one back. I think... Yeah, do okay. Abdi, when do you wash your face?"}, {"s": "Abdi", "t": "41:34", "x": "Wasing first."}, {"s": "Lewis", "t": "41:40", "x": "Yeah, I think so as well in the morning. Good. Abdi, when do you... Here we go. When do you eat dinner? When do you eat dinner? Maybe in the afternoon. Afternoon. What time do you eat dinner?"}, {"s": "Abdi", "t": "42:06", "x": "Maybe afternoon."}, {"s": "Lewis", "t": "42:11", "x": "Afternoon what time do you eat dinner? Okay, so afternoon. Yeah. Here we go in the afternoon. Good. And what time do you, okay, yeah, that's fine abd what time do you brush your hair? What time do you brush your hairkyky..."}, {"s": "Abdi", "t": "42:46", "x": "Inration. Maybe in the morning."}, {"s": "Lewis", "t": "42:53", "x": "Maybe in the morning. Okay, I don't think this is right. Okay. Can you see this ad? Yeah, I think... Can you see this ad? What time do you go to bed?"}]}];
+const PAGE = 40;
+let cur = LESSONS.length ? LESSONS[0].id : null, onlyMe = false, query = "", shown = PAGE;
+const $ = id => document.getElementById(id);
+const escH = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-    function addXP(amount) {
-      currentXP += amount;
-      localStorage.setItem('abdi_xp', currentXP.toString());
-      updateXPDisplay();
-    }
+let voice = null;
+function pickVoice() {
+  const vs = speechSynthesis.getVoices();
+  voice = vs.find(v => v.lang === "en-GB") || vs.find(v => /^en/.test(v.lang)) || null;
+}
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text) {
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-GB"; u.rate = 0.85; if (voice) u.voice = voice;
+  speechSynthesis.speak(u);
+}
 
-    function toggleOlderLessons() {
-      document.getElementById('older-lessons-drawer').classList.toggle('hidden');
-    }
-
-    function toggleSpeed() {
-      isSlowSpeech = !isSlowSpeech;
-      document.getElementById('speed-icon').textContent = isSlowSpeech ? '🐢' : '🔊';
-      document.getElementById('speed-label').textContent = isSlowSpeech ? 'Slow' : 'Normal';
-      speak(isSlowSpeech ? "Slow voice." : "Normal voice.");
-    }
-
-    function speak(text) {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.lang = 'en-US';
-        utter.rate = isSlowSpeech ? 0.78 : 0.94;
-        window.speechSynthesis.speak(utter);
-      }
-    }
-
-    function triggerConfetti() {
-      if (typeof confetti === 'function') {
-        confetti({ particleCount: 50, spread: 60, origin: { y: 0.75 } });
-      }
-    }
-
-    /* ================= TAB NAVIGATION ================= */
-    function switchView(viewName) {
-      document.querySelectorAll('.view-panel').forEach(p => p.classList.add('hidden'));
-      document.getElementById(`view-${viewName}`).classList.remove('hidden');
-      document.querySelectorAll('.l6-tab-btn').forEach(btn => {
-        btn.classList.remove('l6-tab-active');
-        btn.classList.add('text-stone-800', 'bg-stone-50');
-      });
-      const activeBtn = document.getElementById(`tab-btn-${viewName}`);
-      activeBtn.classList.add('l6-tab-active');
-      activeBtn.classList.remove('text-stone-800', 'bg-stone-50');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    /* ================= 1. WARM-UP FIXES (FROM NOV 17 LESSON) & PLACES ================= */
-    const WARMUP_FIXES = [
-      {
-        wrong: "Yes, I don't.",
-        right: "Yes, I do. / No, I don't.",
-        img: "images/routines/drink_coffee.svg",
-        clue: "🇪🇹 Eeyyee, nan godha. / Lakki, hin godhu."
-      },
-      {
-        wrong: "Coffee shop. I'm well in the coffee shop.",
-        right: "I go to the coffee shop.",
-        img: "images/routines/coffee_shop.svg",
-        clue: "🇪🇹 Mana bunaa nan deema."
-      },
-      {
-        wrong: "I go to the market at Friday.",
-        right: "I go to the market on Friday.",
-        img: "images/routines/go_market.svg",
-        clue: "🇪🇹 Jimaata gabaa nan deema. (on + Guyyaa)"
-      },
-      {
-        wrong: "He doesn't plays football.",
-        right: "He doesn't play football.",
-        img: "images/routines/play_football.svg",
-        clue: "🇪🇹 Inni kubbaa miilaa hin taphatu. (NO -s!)"
-      }
-    ];
-
-    function renderWarmupFixes() {
-      const grid = document.getElementById('warmup-fixes-grid');
-      grid.innerHTML = '';
-      WARMUP_FIXES.forEach(item => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.onclick = () => { speak(item.right); addXP(5); };
-        btn.className = 'btn-tap text-left p-3 rounded-2xl bg-stone-50 border-2 border-stone-200 active:border-emerald-500 flex items-center gap-3 w-full';
-        btn.innerHTML = `
-          <div class="w-14 h-14 rounded-xl bg-white border border-stone-200 p-1 shrink-0 flex items-center justify-center">
-            <img src="${item.img}" alt="" width="48" height="48" class="w-12 h-12 object-contain">
-          </div>
-          <div class="min-w-0 flex-1 space-y-0.5">
-            <p class="text-xs text-rose-700 line-through font-semibold">❌ ${item.wrong}</p>
-            <p class="text-base font-extrabold text-emerald-900 leading-snug">✅ ${item.right}</p>
-            <p class="text-xs text-stone-600 font-medium">${item.clue}</p>
-          </div>
-          <span class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-volume-high text-sm"></i>
-          </span>
-        `;
-        grid.appendChild(btn);
-      });
-    }
-
-    const PLACES_CARDS = [
-      {
-        title: "Coffee Shop (Mana Bunaa)",
-        img: "images/routines/coffee_shop.svg",
-        yes: "I go to the coffee shop.",
-        no: "I don't go to the coffee shop.",
-        clue: "🇪🇹 Mana bunaa nan deema / hin deemu"
-      },
-      {
-        title: "Park (Paarkii)",
-        img: "images/routines/go_park.svg",
-        yes: "I go to the park.",
-        no: "I don't go to the park.",
-        clue: "🇪🇹 Paarkii nan deema / hin deemu"
-      },
-      {
-        title: "Gym (Mana Ispoortii)",
-        img: "images/routines/go_gym.svg",
-        yes: "I go to the gym.",
-        no: "I don't go to the gym.",
-        clue: "🇪🇹 Mana ispoortii nan deema / hin deemu"
-      },
-      {
-        title: "Market (Gabaa)",
-        img: "images/routines/go_market.svg",
-        yes: "I go to the market.",
-        no: "I don't go to the market.",
-        clue: "🇪🇹 Gabaa nan deema / hin deemu"
-      },
-      {
-        title: "Cinema (Mana Filmii)",
-        img: "images/routines/go_cinema.svg",
-        yes: "I go to the cinema.",
-        no: "I don't go to the cinema.",
-        clue: "🇪🇹 Mana filmii nan deema / hin deemu"
-      },
-      {
-        title: "Eat at Home (Mana Keessatti)",
-        img: "images/routines/cook_dinner.png",
-        yes: "I eat at home.",
-        no: "I don't eat out.",
-        clue: "🇪🇹 Mana keessatti nan nyaadha"
-      }
-    ];
-
-    function renderPlacesCards() {
-      const grid = document.getElementById('places-cards-grid');
-      grid.innerHTML = '';
-      PLACES_CARDS.forEach((c, i) => {
-        const card = document.createElement('div');
-        card.className = 'p-3.5 rounded-2xl bg-stone-50 border-2 border-stone-200 space-y-3 flex flex-col';
-        card.innerHTML = `
-          <div class="flex items-center gap-3">
-            <div class="w-20 h-20 rounded-xl bg-white border border-stone-200 p-1 shrink-0 flex items-center justify-center">
-              <img src="${c.img}" alt="${c.title}" width="64" height="64" class="w-16 h-16 object-contain">
-            </div>
-            <div class="min-w-0 flex-1">
-              <h3 class="font-display font-extrabold text-base text-stone-900">${c.title}</h3>
-              <p class="text-xs text-stone-600 font-medium mt-0.5">${c.clue}</p>
-              <p id="pl-out-${i}" class="text-sm font-extrabold text-emerald-900 mt-1 min-h-[20px]">Tap YES or NO 👇</p>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 gap-2 mt-auto">
-            <button type="button" onclick="playPlaceCard(${i}, 'yes')" class="btn-tap min-h-[48px] py-2.5 px-2 rounded-xl bg-emerald-100 border-2 border-emerald-500 text-emerald-950 font-extrabold text-sm flex items-center justify-center gap-1.5">
-              <span>🟢</span><span>I go</span>
-            </button>
-            <button type="button" onclick="playPlaceCard(${i}, 'no')" class="btn-tap min-h-[48px] py-2.5 px-2 rounded-xl bg-rose-100 border-2 border-rose-500 text-rose-950 font-extrabold text-sm flex items-center justify-center gap-1.5">
-              <span>🔴</span><span>I don't</span>
-            </button>
-          </div>
-        `;
-        grid.appendChild(card);
-      });
-    }
-
-    function playPlaceCard(index, kind) {
-      const item = PLACES_CARDS[index];
-      const sentence = kind === 'yes' ? item.yes : item.no;
-      const out = document.getElementById(`pl-out-${index}`);
-      out.textContent = (kind === 'yes' ? '✅ ' : '❌ ') + sentence;
-      out.className = `text-sm font-extrabold mt-1 min-h-[20px] ${kind === 'yes' ? 'text-emerald-800' : 'text-rose-800'}`;
-      speak(sentence);
-      addXP(10);
-    }
-
-    /* ================= 2. DO YOU GO TO...? ================= */
-    const DO_YOU_QUESTIONS = [
-      {
-        q: "Do you go to the coffee shop?",
-        img: "images/routines/coffee_shop.svg",
-        yesSay: "Yes, I do. I go to the coffee shop.",
-        noSay: "No, I don't. I don't go to the coffee shop.",
-        clue: "🇪🇹 Mana bunaa ni deemtaa?"
-      },
-      {
-        q: "Do you go to the park?",
-        img: "images/routines/go_park.svg",
-        yesSay: "Yes, I do. I go to the park.",
-        noSay: "No, I don't. I don't go to the park.",
-        clue: "🇪🇹 Paarkii ni deemtaa?"
-      },
-      {
-        q: "Do you go to the gym?",
-        img: "images/routines/go_gym.svg",
-        yesSay: "Yes, I do. I go to the gym.",
-        noSay: "No, I don't. I don't go to the gym.",
-        clue: "🇪🇹 Mana ispoortii (jimii) ni deemtaa?"
-      },
-      {
-        q: "Do you go to the cinema?",
-        img: "images/routines/go_cinema.svg",
-        yesSay: "Yes, I do. I go to the cinema.",
-        noSay: "No, I don't. I watch my phone at home.",
-        clue: "🇪🇹 Mana filmii (sinimaa) ni deemtaa?"
-      },
-      {
-        q: "Do you go to the market on Friday?",
-        img: "images/routines/go_market.svg",
-        yesSay: "Yes, I do. I go to the market on Friday.",
-        noSay: "No, I don't. I don't go to the market.",
-        clue: "🇪🇹 Jimaata gabaa ni deemtaa?"
-      },
-      {
-        q: "Do you drink coffee every day?",
-        img: "images/routines/drink_coffee.svg",
-        yesSay: "Yes, I do. I drink coffee every day.",
-        noSay: "No, I don't.",
-        clue: "🇪🇹 Guyyaa hunda buna ni dhugdaa?"
-      }
-    ];
-
-    const abdiRealAnswers = {};
-
-    function renderQuestions() {
-      const container = document.getElementById('questions-container');
-      container.innerHTML = '';
-      DO_YOU_QUESTIONS.forEach((item, idx) => {
-        const card = document.createElement('div');
-        card.className = 'p-3.5 rounded-2xl bg-stone-50 border-2 border-stone-200 space-y-3';
-        card.innerHTML = `
-          <div class="flex items-center gap-3">
-            <div class="w-16 h-16 rounded-xl bg-white border border-stone-200 p-1 shrink-0 flex items-center justify-center">
-              <img src="${item.img}" alt="" width="56" height="56" class="w-14 h-14 object-contain">
-            </div>
-            <div class="flex-1 min-w-0">
-              <p class="font-display font-extrabold text-base text-stone-900">${item.q}</p>
-              <p class="text-xs text-stone-600 font-medium">${item.clue}</p>
-            </div>
-            <button type="button" onclick="speak('${item.q.replace(/'/g, "\\'")}')" class="btn-tap w-11 h-11 rounded-xl bg-blue-100 border border-blue-300 text-blue-800 flex items-center justify-center shrink-0" title="Listen">
-              <i class="fa-solid fa-volume-high"></i>
-            </button>
-          </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="answerDoYou(${idx}, 'yes')" class="btn-tap min-h-[48px] py-2.5 px-2 rounded-xl bg-emerald-100 border-2 border-emerald-500 text-emerald-950 font-extrabold text-xs sm:text-sm">
-              ✅ Yes, I do.
-            </button>
-            <button type="button" onclick="answerDoYou(${idx}, 'no')" class="btn-tap min-h-[48px] py-2.5 px-2 rounded-xl bg-rose-100 border-2 border-rose-500 text-rose-950 font-extrabold text-xs sm:text-sm">
-              ❌ No, I don't.
-            </button>
-          </div>
-          <div id="doyou-fb-${idx}" class="hidden p-2.5 rounded-xl text-sm font-bold"></div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function answerDoYou(idx, choice) {
-      const item = DO_YOU_QUESTIONS[idx];
-      const fb = document.getElementById(`doyou-fb-${idx}`);
-      const reply = choice === 'yes' ? item.yesSay : item.noSay;
-      abdiRealAnswers[item.q] = reply;
-
-      fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-950', 'border-emerald-300', 'bg-rose-50', 'text-rose-950', 'border-rose-300');
-      fb.classList.add('border');
-      if (choice === 'yes') {
-        fb.classList.add('bg-emerald-50', 'text-emerald-950', 'border-emerald-300');
-      } else {
-        fb.classList.add('bg-rose-50', 'text-rose-950', 'border-rose-300');
-      }
-      fb.innerHTML = `🗣️ Say: <strong>"${reply}"</strong>`;
-      speak(reply);
-      addXP(15);
-    }
-
-    /* ================= 3. DOES HE / SHE...? ================= */
-    const DOES_CARDS = [
-      {
-        img: "images/routines/play_football.svg",
-        question: "Does he play football?",
-        yesHtml: `✅ <strong>Yes, he does.</strong> He <span class="text-emerald-800 underline decoration-2">play<strong>s</strong></span> football.`,
-        noHtml: `❌ <strong>No, he doesn't.</strong> He <span class="text-rose-700 font-black">doesn't</span> play football.`,
-        yesSay: "Yes, he does. He plays football.",
-        noSay: "No, he doesn't. He doesn't play football.",
-        clue: "🇪🇹 Inni kubbaa miilaa ni taphataa?"
-      },
-      {
-        img: "images/routines/coffee_shop.svg",
-        question: "Does he go to the coffee shop?",
-        yesHtml: `✅ <strong>Yes, he does.</strong> He <span class="text-emerald-800 underline decoration-2">go<strong>es</strong></span> to the coffee shop.`,
-        noHtml: `❌ <strong>No, he doesn't.</strong> He <span class="text-rose-700 font-black">doesn't</span> go to the coffee shop.`,
-        yesSay: "Yes, he does. He goes to the coffee shop.",
-        noSay: "No, he doesn't. He doesn't go to the coffee shop.",
-        clue: "🇪🇹 Inni mana bunaa ni deemaa?"
-      },
-      {
-        img: "images/routines/cook_dinner.png",
-        question: "Does she cook dinner at home?",
-        yesHtml: `✅ <strong>Yes, she does.</strong> She <span class="text-emerald-800 underline decoration-2">cook<strong>s</strong></span> dinner.`,
-        noHtml: `❌ <strong>No, she doesn't.</strong> She <span class="text-rose-700 font-black">doesn't</span> cook dinner.`,
-        yesSay: "Yes, she does. She cooks dinner.",
-        noSay: "No, she doesn't. She doesn't cook dinner.",
-        clue: "🇪🇹 Isheen mana keessatti irbaata ni bilcheessitii?"
-      },
-      {
-        img: "images/routines/study_english.svg",
-        question: "Does she study English?",
-        yesHtml: `✅ <strong>Yes, she does.</strong> She <span class="text-emerald-800 underline decoration-2">stud<strong>ies</strong></span> English.`,
-        noHtml: `❌ <strong>No, she doesn't.</strong> She <span class="text-rose-700 font-black">doesn't</span> study English.`,
-        yesSay: "Yes, she does. She studies English.",
-        noSay: "No, she doesn't. She doesn't study English.",
-        clue: "🇪🇹 Isheen Ingilizii ni barattii?"
-      },
-      {
-        img: "images/routines/eat_out.svg",
-        question: "Does he eat out every day?",
-        yesHtml: `✅ <strong>Yes, he does.</strong> He <span class="text-emerald-800 underline decoration-2">eat<strong>s</strong></span> out.`,
-        noHtml: `❌ <strong>No, he doesn't.</strong> He <span class="text-rose-700 font-black">doesn't</span> eat out.`,
-        yesSay: "Yes, he does. He eats out.",
-        noSay: "No, he doesn't. He doesn't eat out.",
-        clue: "🇪🇹 Inni guyyaa hunda alaatti ni nyaataa?"
-      }
-    ];
-
-    function renderDoesCards() {
-      const container = document.getElementById('does-cards-container');
-      container.innerHTML = '';
-      DOES_CARDS.forEach((item, i) => {
-        const card = document.createElement('div');
-        card.className = 'p-3.5 rounded-2xl bg-stone-50 border-2 border-stone-200 space-y-3';
-        card.innerHTML = `
-          <div class="flex items-center gap-3">
-            <div class="w-16 h-16 rounded-xl bg-white border border-stone-200 p-1 shrink-0 flex items-center justify-center">
-              <img src="${item.img}" alt="" width="56" height="56" class="w-14 h-14 object-contain">
-            </div>
-            <div class="flex-1 min-w-0">
-              <p class="font-display font-extrabold text-base text-indigo-950">❓ ${item.question}</p>
-              <p class="text-xs text-stone-600 font-medium">${item.clue}</p>
-            </div>
-            <button type="button" onclick="speak('${item.question.replace(/'/g, "\\'")}')" class="btn-tap w-10 h-10 rounded-xl bg-indigo-100 text-indigo-800 flex items-center justify-center shrink-0" title="Listen">
-              <i class="fa-solid fa-volume-high text-sm"></i>
-            </button>
-          </div>
-          <div id="does-text-${i}" class="p-2.5 rounded-xl bg-white border border-stone-200 text-sm text-stone-900 font-semibold">${item.yesHtml}</div>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="toggleDoes(${i}, 'yes')" class="btn-tap min-h-[46px] py-2 rounded-xl bg-emerald-600 text-white text-xs sm:text-sm font-extrabold">
-              🟢 Yes, he/she does
-            </button>
-            <button type="button" onclick="toggleDoes(${i}, 'no')" class="btn-tap min-h-[46px] py-2 rounded-xl bg-rose-600 text-white text-xs sm:text-sm font-extrabold">
-              🔴 No, he/she doesn't
-            </button>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function toggleDoes(idx, mode) {
-      const item = DOES_CARDS[idx];
-      const textEl = document.getElementById(`does-text-${idx}`);
-      if (mode === 'yes') {
-        textEl.innerHTML = item.yesHtml;
-        speak(item.yesSay);
-      } else {
-        textEl.innerHTML = item.noHtml;
-        speak(item.noSay);
-      }
-      addXP(10);
-    }
-
-    /* ================= 4. EASY SENTENCE BUILDER ================= */
-    const BUILDER_CHALLENGES = [
-      {
-        words: ["I", "go", "to", "the", "coffee", "shop."],
-        img: "images/routines/coffee_shop.svg",
-        meaning: "🇪🇹 Ani mana bunaa nan deema."
-      },
-      {
-        words: ["I", "go", "to", "the", "park."],
-        img: "images/routines/go_park.svg",
-        meaning: "🇪🇹 Ani paarkii nan deema."
-      },
-      {
-        words: ["I", "don't", "go", "to", "the", "cinema."],
-        img: "images/routines/go_cinema.svg",
-        meaning: "🇪🇹 Ani mana filmii hin deemu."
-      },
-      {
-        words: ["He", "doesn't", "play", "football."],
-        img: "images/routines/play_football.svg",
-        meaning: "🇪🇹 Inni kubbaa miilaa hin taphatu."
-      },
-      {
-        words: ["Yes,", "she", "does."],
-        img: "images/routines/study_english.svg",
-        meaning: "🇪🇹 Eeyyee, isheen ni gooti."
-      },
-      {
-        words: ["No,", "he", "doesn't."],
-        img: "images/routines/eat_out.svg",
-        meaning: "🇪🇹 Lakki, inni hin godhu."
-      }
-    ];
-
-    let builderIndex = 0;
-    let builtWords = [];
-    let shuffledWords = [];
-
-    function initBuilder() {
-      const item = BUILDER_CHALLENGES[builderIndex];
-      builtWords = [];
-      shuffledWords = [...item.words].sort(() => Math.random() - 0.5);
-      if (shuffledWords.join(' ') === item.words.join(' ') && item.words.length > 2) {
-        shuffledWords.reverse();
-      }
-      document.getElementById('builder-progress').textContent = `${builderIndex + 1} / ${BUILDER_CHALLENGES.length}`;
-      document.getElementById('builder-img').src = item.img;
-      document.getElementById('builder-meaning').textContent = item.meaning;
-      document.getElementById('builder-feedback').className = 'hidden';
-      renderBuilder();
-    }
-
-    function renderBuilder() {
-      const ansBox = document.getElementById('builder-answer-box');
-      const pool = document.getElementById('builder-chips-pool');
-
-      if (builtWords.length === 0) {
-        ansBox.innerHTML = `<span class="text-xs text-stone-500 font-semibold">Tap the words below in order...</span>`;
-      } else {
-        ansBox.innerHTML = '';
-        builtWords.forEach((wObj) => {
-          const span = document.createElement('button');
-          span.type = 'button';
-          span.className = 'min-h-[44px] px-4 py-2 rounded-xl bg-emerald-700 text-white font-display font-bold text-base';
-          span.textContent = wObj.word;
-          span.onclick = () => removeBuiltWord(wObj.poolIdx);
-          ansBox.appendChild(span);
-        });
-      }
-
-      pool.innerHTML = '';
-      shuffledWords.forEach((word, pIdx) => {
-        const isUsed = builtWords.some(b => b.poolIdx === pIdx);
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `word-chip min-h-[46px] px-4 py-2.5 rounded-xl bg-white border-2 border-stone-300 text-stone-900 font-display font-bold text-base shadow-xs ${isUsed ? 'chip-used' : ''}`;
-        btn.textContent = word;
-        btn.onclick = () => selectPoolWord(word, pIdx);
-        pool.appendChild(btn);
-      });
-    }
-
-    function selectPoolWord(word, poolIdx) {
-      speak(word);
-      builtWords.push({ word, poolIdx });
-      renderBuilder();
-      checkBuilderComplete();
-    }
-
-    function removeBuiltWord(poolIdx) {
-      builtWords = builtWords.filter(b => b.poolIdx !== poolIdx);
-      document.getElementById('builder-feedback').className = 'hidden';
-      renderBuilder();
-    }
-
-    function checkBuilderComplete() {
-      const target = BUILDER_CHALLENGES[builderIndex].words;
-      if (builtWords.length !== target.length) return;
-
-      const attempt = builtWords.map(b => b.word).join(' ');
-      const correct = target.join(' ');
-      const fb = document.getElementById('builder-feedback');
-      fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300', 'bg-rose-50', 'text-rose-900', 'border-rose-300');
-      fb.classList.add('border');
-
-      if (attempt === correct) {
-        fb.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
-        fb.innerHTML = `✅ Great job Abdi! <strong>"${correct}"</strong>`;
-        setTimeout(() => speak(correct), 350);
-        addXP(25);
-        triggerConfetti();
-      } else {
-        fb.classList.add('bg-rose-50', 'text-rose-900', 'border-rose-300');
-        fb.innerHTML = `❌ Try again! Tap <strong>Clear</strong> or tap a green word.`;
-      }
-    }
-
-    function resetBuilder() {
-      builtWords = [];
-      document.getElementById('builder-feedback').className = 'hidden';
-      renderBuilder();
-    }
-
-    function nextBuilder() {
-      builderIndex = (builderIndex + 1) % BUILDER_CHALLENGES.length;
-      initBuilder();
-    }
-
-    function speakBuilderTarget() {
-      speak(BUILDER_CHALLENGES[builderIndex].words.join(' '));
-    }
-
-    /* ================= 5. EASY QUIZ ================= */
-    const QUIZ_ITEMS = [
-      {
-        q: "Do you drink coffee? — Pick the YES answer:",
-        img: "images/routines/drink_coffee.svg",
-        options: ["Yes, I do.", "Yes, I don't.", "Yes, I'm."],
-        answer: "Yes, I do.",
-        explain: "YES = 'Yes, I do.' (Never say 'Yes, I don't'!)"
-      },
-      {
-        q: "Which sentence is correct for the coffee shop?",
-        img: "images/routines/coffee_shop.svg",
-        options: ["I'm well in the coffee shop.", "I go to the coffee shop.", "I go coffee shop."],
-        answer: "I go to the coffee shop.",
-        explain: "Say 'I go to the coffee shop.'"
-      },
-      {
-        q: "Change to NO: 'He plays football.'",
-        img: "images/routines/play_football.svg",
-        options: ["He doesn't play football.", "He doesn't plays football.", "He don't play football."],
-        answer: "He doesn't play football.",
-        explain: "With 'doesn't', NO -s on play!"
-      },
-      {
-        q: "Does she study English? — Pick YES:",
-        img: "images/routines/study_english.svg",
-        options: ["Yes, she does.", "Yes, she do.", "Yes, she doesn't."],
-        answer: "Yes, she does.",
-        explain: "'Does she...?' ➔ 'Yes, she does.'"
-      },
-      {
-        q: "I go to the market ____ Friday.",
-        img: "images/routines/go_market.svg",
-        options: ["at", "in", "on"],
-        answer: "on",
-        explain: "Days of the week use ON (on Friday)."
-      },
-      {
-        q: "Which sentence is correct for a country (Japan)?",
-        img: "images/routines/go_park.svg",
-        options: ["I go to Japan.", "I go to the Japan.", "I going to Japan."],
-        answer: "I go to Japan.",
-        explain: "Countries and cities don't use 'the'!"
-      }
-    ];
-
-    function renderQuiz() {
-      const container = document.getElementById('quiz-container');
-      container.innerHTML = '';
-      QUIZ_ITEMS.forEach((q, idx) => {
-        const card = document.createElement('div');
-        card.className = 'p-3.5 rounded-2xl bg-stone-50 border-2 border-stone-200 space-y-2.5';
-        let optsHtml = '';
-        q.options.forEach(opt => {
-          optsHtml += `
-            <label class="flex items-center gap-3 min-h-[48px] p-3 rounded-xl bg-white border-2 border-stone-200 cursor-pointer text-sm font-bold">
-              <input type="radio" name="l6_quiz_${idx}" value="${opt}" class="w-5 h-5 text-purple-600 focus:ring-purple-500">
-              <span>${opt}</span>
-            </label>
-          `;
-        });
-        card.innerHTML = `
-          <div class="flex items-center gap-3">
-            <div class="w-12 h-12 rounded-xl bg-white border border-stone-200 p-1 shrink-0 flex items-center justify-center">
-              <img src="${q.img}" alt="" width="40" height="40" class="w-10 h-10 object-contain">
-            </div>
-            <p class="font-bold text-sm text-stone-900 flex-1">${idx + 1}. ${q.q}</p>
-            <button type="button" onclick="speak('${q.q.replace(/'/g, "\\'")}')" class="w-10 h-10 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center shrink-0" title="Listen">
-              <i class="fa-solid fa-volume-high text-sm"></i>
-            </button>
-          </div>
-          <div class="grid grid-cols-1 gap-2">${optsHtml}</div>
-          <div id="l6-quiz-fb-${idx}" class="hidden p-2.5 rounded-xl text-xs font-bold"></div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function gradeQuiz() {
-      let score = 0;
-      QUIZ_ITEMS.forEach((q, idx) => {
-        const selected = document.querySelector(`input[name="l6_quiz_${idx}"]:checked`);
-        const fb = document.getElementById(`l6-quiz-fb-${idx}`);
-        fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-300', 'bg-rose-50', 'text-rose-900', 'border-rose-300');
-        fb.classList.add('border');
-        if (selected && selected.value === q.answer) {
-          score++;
-          fb.classList.add('bg-emerald-50', 'text-emerald-900', 'border-emerald-300');
-          fb.innerHTML = `✅ Correct! ${q.explain}`;
-        } else {
-          fb.classList.add('bg-rose-50', 'text-rose-900', 'border-rose-300');
-          fb.innerHTML = `❌ Answer: <strong>${q.answer}</strong> (${q.explain})`;
-        }
-      });
-      document.getElementById('quiz-score-badge').textContent = `${score} / ${QUIZ_ITEMS.length}`;
-      if (score >= 4) {
-        speak("Great job Abdi!");
-        triggerConfetti();
-        addXP(score * 20);
-      } else {
-        addXP(score * 10);
-      }
-    }
-
-    /* ================= PREPLY MODAL ================= */
-    function generatePreplyTextL6() {
-      const today = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
-      const scoreText = document.getElementById('quiz-score-badge')?.textContent || '0 / 6';
-      const lines = Object.entries(abdiRealAnswers).map(([q, a]) => `• ${q} ➔ ${a}`);
-      const answersBlock = lines.length > 0
-        ? lines.join('\n')
-        : '• I go to the coffee shop.\n• I don\'t go to the cinema.\n• I eat at home.\n• He doesn\'t play football.';
-
-      return `👋 Hello Teacher Lewis! Abdi's Lesson 6 (Ethiopia 🇪🇹 • Afaan Oromoo)
-📅 Date: ${today}
-🏆 Quiz: ${scoreText} | XP: ${currentXP}
-
-🗣️ My Sentences:
-${answersBlock}`;
-    }
-
-    function openPreplyModalL6() {
-      document.getElementById('preply-message-text-l6').value = generatePreplyTextL6();
-      document.getElementById('preply-modal-l6').classList.remove('hidden');
-      document.getElementById('preply-copy-toast-l6').classList.add('hidden');
-    }
-
-    function closePreplyModalL6() {
-      document.getElementById('preply-modal-l6').classList.add('hidden');
-    }
-
-    function copyPreplyTextL6() {
-      const ta = document.getElementById('preply-message-text-l6');
-      ta.select();
-      ta.setSelectionRange(0, 99999);
-      navigator.clipboard.writeText(ta.value).then(() => {
-        document.getElementById('preply-copy-toast-l6').classList.remove('hidden');
-        document.getElementById('btn-copy-preply-l6').innerHTML = '<i class="fa-solid fa-check"></i> Copied!';
-        setTimeout(() => {
-          document.getElementById('btn-copy-preply-l6').innerHTML = '<i class="fa-solid fa-copy"></i> Copy for Preply';
-        }, 2500);
-      }).catch(() => alert('Please copy the text manually.'));
-    }
-
-    function shareViaMobileL6() {
-      const text = document.getElementById('preply-message-text-l6').value;
-      if (navigator.share) {
-        navigator.share({ title: "Abdi's Lesson 6 Practice", text }).catch(() => {});
-      } else {
-        copyPreplyTextL6();
-      }
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      renderWarmupFixes();
-      renderPlacesCards();
-      renderQuestions();
-      renderDoesCards();
-      initBuilder();
-      renderQuiz();
-    });
-  </script>
+function renderChips() {
+  $("chips").innerHTML = LESSONS.map(l =>
+    `<button class="chip${l.id === cur ? " on" : ""}" data-id="${l.id}"><b>${escH(l.label)}</b><small>${l.min} min • ${l.abdi} lines</small></button>`).join("");
+}
+function renderChat() {
+  const les = LESSONS.find(l => l.id === cur);
+  if (!les) { $("chat").innerHTML = '<div class="empty">No lessons yet.</div>'; return; }
+  const q = query.trim().toLowerCase();
+  let rows = les.turns.filter(t => (t.s !== "note" || (!q && !onlyMe)) && (!onlyMe || t.s === "Abdi") && (!q || t.x.toLowerCase().includes(q)));
+  const total = rows.length;
+  rows = rows.slice(0, shown);
+  const hi = s => q ? escH(s).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), m => `<mark>${m}</mark>`) : escH(s);
+  $("chat").innerHTML = rows.length ? rows.map((t, i) => t.s === "note" ? `<div class="note">${escH(t.x)}</div>` :
+    `<div class="msg ${t.s === "Abdi" ? "A" : "L"}"><div class="who">${t.s === "Abdi" ? "🙋 Abdi" : "👨‍🏫 Lewis"} • ${t.t}</div>
+      <div class="bub">${hi(t.x)}<button class="say" data-x="${escH(t.x)}" aria-label="Listen">🔊</button></div></div>`).join("")
+    : '<div class="empty">Nothing found.</div>';
+  $("more").hidden = total <= shown;
+}
+$("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; cur = b.dataset.id; shown = PAGE; renderChips(); renderChat(); });
+$("chat").addEventListener("click", e => { const b = e.target.closest(".say"); if (b) say(b.dataset.x); });
+$("q").addEventListener("input", e => { query = e.target.value; shown = PAGE; renderChat(); });
+$("mine").addEventListener("click", () => { onlyMe = !onlyMe; $("mine").classList.toggle("on", onlyMe); shown = PAGE; renderChat(); });
+$("more").addEventListener("click", () => { shown += PAGE; renderChat(); });
+renderChips(); renderChat();
+</script>
 </body>
 </html>

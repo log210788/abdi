@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Abdi's Complete Directions Lesson &amp; Homework Workbook</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 11mm 12mm 11mm 12mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #0f172a;
+      margin: 0;
+      padding: 0;
+      font-size: 9.8pt;
+      line-height: 1.38;
+      background: #ffffff;
+    }
+    .page-break { page-break-before: always; }
+    .header-banner {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .header-banner h1 {
+      margin: 0;
+      font-size: 14.5pt;
+      font-weight: 800;
+    }
+    .header-banner p {
+      margin: 2px 0 0 0;
+      font-size: 8.8pt;
+      color: #cbd5e1;
+    }
+    .badge {
+      background: #10b981;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 8pt;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    h2 {
+      font-size: 11.5pt;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 10px 0 6px 0;
+      padding-bottom: 3px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .flash-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+    .flash-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #ffffff;
+      break-inside: avoid;
+      display: flex;
+      flex-direction: column;
+    }
+    .flash-card img {
+      width: 100%;
+      height: 118px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .flash-body {
+      padding: 6px 9px;
+    }
+    .flash-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .flash-en {
+      font-weight: 800;
+      font-size: 10pt;
+      color: #0f172a;
+    }
+    .flash-om {
+      font-weight: 700;
+      font-size: 8.8pt;
+      color: #047857;
+    }
+    .flash-ex {
+      font-size: 8.3pt;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .formula-box {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 8px 9px;
+      background: #f8fafc;
+    }
+    .formula-title {
+      font-size: 8pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #0369a1;
+      margin-bottom: 3px;
+    }
+    .formula-pattern {
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      background: #e0f2fe;
+      padding: 3px 6px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+    .oromo-text {
+      color: #047857;
+      font-weight: 600;
+      font-size: 8.8pt;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.6pt;
+    }
+    th {
+      background: #1e293b;
+      color: #ffffff;
+      text-align: left;
+      padding: 5px 7px;
+      font-weight: 700;
+    }
+    td {
+      padding: 4.5px 7px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    tr:nth-child(even) td { background: #f8fafc; }
+    .roleplay-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 9px 12px;
+      margin-bottom: 9px;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+    .roleplay-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .roleplay-title {
+      font-size: 10.2pt;
+      font-weight: 800;
+      color: #1e293b;
+    }
+    .roleplay-focus {
+      font-size: 7.5pt;
+      font-weight: 700;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .line { margin-bottom: 5px; }
+    .speaker-abdi { font-weight: 800; color: #0369a1; }
+    .speaker-teacher { font-weight: 800; color: #b45309; }
+    .en-line { font-weight: 600; color: #0f172a; }
+    .om-line { font-size: 8.5pt; color: #047857; margin-left: 12px; font-style: italic; }
+    .blank {
+      display: inline-block;
+      min-width: 105px;
+      border-bottom: 1.5px solid #0f172a;
+      margin: 0 3px;
+    }
+    .write-line {
+      border-bottom: 1.2px dashed #94a3b8;
+      height: 22px;
+      margin-bottom: 4px;
+    }
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      font-size: 8.2pt;
+      margin-top: 6px;
+    }
+    .check-item {
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      padding: 4px 6px;
+      background: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PAGE 1: VISUAL SIGNS 1 - 8 -->
+  <div class="header-banner">
+    <div>
+      <h1>Directions Lesson &amp; Homework — Abdi</h1>
+      <p>Complete Visual Signage Guide, Sentence Structure, Roleplay &amp; Homework (English + Afaan Oromoo)</p>
+    </div>
+    <span class="badge">Part 1: Signs 1–8</span>
+  </div>
+
+  <div class="flash-grid">
+    <div class="flash-card">
+      <img src="images/01-where-is.jpg" alt="Where is?" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">1. Where is...?</span><span class="flash-om">... eessa jira?</span></div>
+        <div class="flash-ex">"Excuse me, where is the café?"</div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <img src="images/02-start-of-the-road.jpg" alt="Start of the road" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">2. Start of the road</span><span class="flash-om">Jalqaba daandii</span></div>
+        <div class="flash-ex">"Meet me at the start of the road."</div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <img src="images/03-go-forward.jpg" alt="Go forward" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">3. Go forward / forwards</span><span class="flash-om">Fuulduratti deemi</span></div>
+        <div class="flash-ex">"Go forward for two blocks."</div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <img src="images/04-keep-going.jpg" alt="Keep going" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">4. Keep going</span><span class="flash-om">Deemuu itti fufi</span></div>
+        <div class="flash-ex">"Keep going until you see the park."</div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <img src="images/05-turn-right.jpg" alt="Turn right" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">5. Turn right</span><span class="flash-om">Mirgatti gori</span></div>
+        <div class="flash-ex">"Turn right at the traffic lights."</div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <img src="images/06-turn-left.jpg" alt="Turn left" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">6. Turn left</span><span class="flash-om">Bitaatti gori</span></div>
+        <div class="flash-ex">"Turn left onto Main Street."</div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <img src="images/07-turn-around.jpg" alt="Turn around" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">7. Turn around</span><span class="flash-om">Of duuba deebi'i</span></div>
+        <div class="flash-ex">"We went the wrong way—turn around!"</div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <img src="images/08-go-backwards.jpg" alt="Go backwards" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">8. Go backwards</span><span class="flash-om">Duubatti deemi</span></div>
+        <div class="flash-ex">"Take two steps and go backwards."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: VISUAL SIGNS 9 - 16 -->
+  <div class="page-break"></div>
+  <div class="header-banner">
+    <div>
+      <h1>Visual Signage Guide (Signs 9–16)</h1>
+      <p>Stopping, Sides, and Positions (English + Afaan Oromoo)</p>
+    </div>
+    <span class="badge">Part 2: Signs 9–16</span>
+  </div>
+
+  <div class="flash-grid">
+    <div class="flash-card">
+      <img src="images/09-stop.jpg" alt="Stop" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">9. Stop</span><span class="flash-om">Dhaabbadhu</span></div>
+        <div class="flash-ex">"Stop at the red sign!"</div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <img src="images/10-stop-over-there.jpg" alt="Stop over there" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">10. Stop over there</span><span class="flash-om">Achitti dhaabbadhu</span></div>
+        <div class="flash-ex">"Please stop over there by the pin."</div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <img src="images/11-end-of-the-road.jpg" alt="End of the road" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">11. End of the road</span><span class="flash-om">Dhuma daandii</span></div>
+        <div class="flash-ex">"Walk to the end of the road."</div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <img src="images/12-left-hand-side.jpg" alt="Left-hand side" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">12. Left-hand side</span><span class="flash-om">Gara bitaa</span></div>
+        <div class="flash-ex">"The café is on your left-hand side."</div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <img src="images/13-right-hand-side.jpg" alt="Right-hand side" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">13. Right-hand side</span><span class="flash-om">Gara mirgaa</span></div>
+        <div class="flash-ex">"The bookshop is on your right-hand side."</div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <img src="images/14-next-to.jpg" alt="Next to" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">14. Next to</span><span class="flash-om">Cinaa / Biratti</span></div>
+        <div class="flash-ex">"The café is next to the bookshop."</div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <img src="images/15-in-between.jpg" alt="In between" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">15. In between</span><span class="flash-om">Gidduu</span></div>
+        <div class="flash-ex">"The café is in between the bank and library."</div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <img src="images/16-opposite.jpg" alt="Opposite" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">16. Opposite</span><span class="flash-om">Fuullee / Gama biraa</span></div>
+        <div class="flash-ex">"The library is opposite the café."</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3: VISUAL SIGNS 17 - 20 + NOUNS -->
+  <div class="page-break"></div>
+  <div class="header-banner">
+    <div>
+      <h1>Visual Signs (17–20) &amp; Useful Town Names</h1>
+      <p>Distance, Landmarks, Bridge, Road, Bus &amp; Places (English + Afaan Oromoo)</p>
+    </div>
+    <span class="badge">Part 3: Signs &amp; Nouns</span>
+  </div>
+
+  <div class="flash-grid" style="margin-bottom: 12px;">
+    <div class="flash-card">
+      <img src="images/17-nearby.jpg" alt="Nearby" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">17. Nearby</span><span class="flash-om">Dhihoo</span></div>
+        <div class="flash-ex">"Don't worry, the café is nearby!"</div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <img src="images/18-far-away.jpg" alt="Far away" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">18. Far away</span><span class="flash-om">Fagoo</span></div>
+        <div class="flash-ex">"The train station is far away."</div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <img src="images/19-on-the-corner.jpg" alt="On the corner" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">19. On the corner</span><span class="flash-om">Golee daandii irratti</span></div>
+        <div class="flash-ex">"The bakery is on the corner."</div>
+      </div>
+    </div>
+    <div class="flash-card">
+      <img src="images/20-go-past.jpg" alt="Go past" />
+      <div class="flash-body">
+        <div class="flash-top"><span class="flash-en">20. Go past</span><span class="flash-om">Biratti darbi</span></div>
+        <div class="flash-ex">"Go past the bakery and keep going."</div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Useful Names: Bridge, Road, Bus &amp; Places (English ↔ Afaan Oromoo)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>English</th>
+        <th>Afaan Oromoo (Oromo)</th>
+        <th>English</th>
+        <th>Afaan Oromoo (Oromo)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Bridge</strong></td><td class="oromo-text">Riqicha</td><td><strong>Bus</strong></td><td class="oromo-text">Baasii</td></tr>
+      <tr><td><strong>Road / Street</strong></td><td class="oromo-text">Daandii</td><td><strong>Bus stop</strong></td><td class="oromo-text">Buufata baasii</td></tr>
+      <tr><td><strong>Sidewalk / Pavement</strong></td><td class="oromo-text">Daandii lafoo</td><td><strong>Car / Taxi</strong></td><td class="oromo-text">Konkolaataa / Taaksii</td></tr>
+      <tr><td><strong>Traffic lights</strong></td><td class="oromo-text">Ibsaa tiraafikaa</td><td><strong>Train / Train station</strong></td><td class="oromo-text">Baabura / Buufata baaburaa</td></tr>
+      <tr><td><strong>Crosswalk / Crossing</strong></td><td class="oromo-text">Bakka qaxxaamuraa</td><td><strong>Shop / Bank</strong></td><td class="oromo-text">Suuqii / Baankii</td></tr>
+      <tr><td><strong>Roundabout / Corner</strong></td><td class="oromo-text">Marfata daandii / Golee</td><td><strong>Hospital / School</strong></td><td class="oromo-text">Hospitaala / Mana barumsaa</td></tr>
+      <tr><td><strong>Road sign</strong></td><td class="oromo-text">Mallattoo daandii</td><td><strong>Park / Building</strong></td><td class="oromo-text">Paarkii / Gamoo</td></tr>
+    </tbody>
+  </table>
+
+  <!-- PAGE 4: SENTENCE STRUCTURE & GUIDED ROLEPLAYS 1-3 -->
+  <div class="page-break"></div>
+  <div class="header-banner">
+    <div>
+      <h1>Sentence Structure &amp; Guided Roleplays</h1>
+      <p>Read the English out loud and check the Afaan Oromoo meaning below each line</p>
+    </div>
+    <span class="badge">Part 4: Speaking</span>
+  </div>
+
+  <h2>1. How to Form Sentences (3 Easy Patterns)</h2>
+  <div class="formula-grid">
+    <div class="formula-box">
+      <div class="formula-title">A. Asking ("Where is...?")</div>
+      <div class="formula-pattern">Excuse me, where is + the [Place]?</div>
+      <div><strong>EN:</strong> "Excuse me, where is the café?"</div>
+      <div class="oromo-text">OM: "Dhiifama, kaafeen eessa jira?"</div>
+    </div>
+    <div class="formula-box">
+      <div class="formula-title">B. Giving Directions (Action)</div>
+      <div class="formula-pattern">[Action Verb] + at / past + [Place]</div>
+      <div><strong>EN:</strong> "Go forward, then turn right."</div>
+      <div class="oromo-text">OM: "Fuulduratti deemi, sana booda mirgatti gori."</div>
+    </div>
+    <div class="formula-box">
+      <div class="formula-title">C. Position &amp; Distance</div>
+      <div class="formula-pattern">The [A] + is + [Preposition] + [B]</div>
+      <div><strong>EN:</strong> "The café is next to the bookshop."</div>
+      <div class="oromo-text">OM: "Kaafeen mana kitaabaa cinaa jira."</div>
+    </div>
+  </div>
+
+  <div class="roleplay-card">
+    <div class="roleplay-header">
+      <span class="roleplay-title">Roleplay 1: Finding the Bus Stop</span>
+      <span class="roleplay-focus">Where is • Nearby • On the corner • Left-hand side</span>
+    </div>
+    <div class="line">
+      <div class="en-line"><span class="speaker-abdi">Abdi:</span> Excuse me, where is the bus stop?</div>
+      <div class="om-line">Dhiifama, buufanni baasii eessa jira?</div>
+    </div>
+    <div class="line">
+      <div class="en-line"><span class="speaker-teacher">Guide:</span> Don't worry, it is nearby! Go forward from the start of the road.</div>
+      <div class="om-line">Hin yaadda'in, dhihoo jira! Jalqaba daandii irraa fuulduratti deemi.</div>
+    </div>
+    <div class="line">
+      <div class="en-line"><span class="speaker-abdi">Abdi:</span> Do I turn left or turn right?</div>
+      <div class="om-line">Bitaatti goraa moo mirgatti gora?</div>
+    </div>
+    <div class="line">
+      <div class="en-line"><span class="speaker-teacher">Guide:</span> Turn right at the corner. The bus stop is on your left-hand side.</div>
+      <div class="om-line">Golee irratti mirgatti gori. Buufanni baasii gara bitaa keetti argama.</div>
+    </div>
+  </div>
+
+  <div class="roleplay-card">
+    <div class="roleplay-header">
+      <span class="roleplay-title">Roleplay 2: Looking for the Bookshop</span>
+      <span class="roleplay-focus">Go past • Keep going • In between • Next to</span>
+    </div>
+    <div class="line">
+      <div class="en-line"><span class="speaker-abdi">Abdi:</span> Excuse me, where is the bookshop?</div>
+      <div class="om-line">Dhiifama, manni kitaabaa eessa jira?</div>
+    </div>
+    <div class="line">
+      <div class="en-line"><span class="speaker-teacher">Guide:</span> Go past the bridge and keep going on Main Street.</div>
+      <div class="om-line">Riqicha biratti darbiitii Daandii Guddicha (Main Street) irratti deemuu itti fufi.</div>
+    </div>
+    <div class="line">
+      <div class="en-line"><span class="speaker-abdi">Abdi:</span> Is it next to the café?</div>
+      <div class="om-line">Kaafee cinaa jiraa?</div>
+    </div>
+    <div class="line">
+      <div class="en-line"><span class="speaker-teacher">Guide:</span> Yes! It is next to the café, and in between the café and the cinema.</div>
+      <div class="om-line">Eeyyee! Kaafee cinaa jira, akkasumas kaafee fi siinimaa gidduu jira.</div>
+    </div>
+  </div>
+
+  <div class="roleplay-card">
+    <div class="roleplay-header">
+      <span class="roleplay-title">Roleplay 3: Going the Wrong Way!</span>
+      <span class="roleplay-focus">End of the road • Stop • Go backwards • Turn around • Opposite</span>
+    </div>
+    <div class="line">
+      <div class="en-line"><span class="speaker-abdi">Abdi:</span> Oh no! This is the end of the road. Where is the library?</div>
+      <div class="om-line">Wayyoo! Kun dhuma daandii ti. Manni kitaabaa guddichi eessa jira?</div>
+    </div>
+    <div class="line">
+      <div class="en-line"><span class="speaker-teacher">Guide:</span> Stop! Go backwards two steps and turn around.</div>
+      <div class="om-line">Dhaabbadhu! Tarkaanfii lama duubatti deemiitii of duuba deebi'i.</div>
+    </div>
+    <div class="line">
+      <div class="en-line"><span class="speaker-teacher">Guide:</span> Go forward, then stop over there. The library is opposite the bakery.</div>
+      <div class="om-line">Fuulduratti deemi, sana booda achitti dhaabbadhu. Manni kitaabaa mana daabboo fuullee jira.</div>
+    </div>
+  </div>
+
+  <!-- PAGE 5: HOMEWORK EXERCISES & CHECKLIST -->
+  <div class="page-break"></div>
+  <div class="header-banner">
+    <div>
+      <h1>Homework Practice — Abdi</h1>
+      <p>Complete these exercises at home using your slides and vocabulary guide</p>
+    </div>
+    <span class="badge">Part 5: Homework</span>
+  </div>
+
+  <h2>Homework A: Fill in the Missing English Words (Use the Oromo Hints)</h2>
+  <div class="roleplay-card">
+    <div class="line"><div class="en-line">1. Excuse me, <span class="blank"></span> the bank? <span class="oromo-text">(... eessa jira?)</span></div></div>
+    <div class="line"><div class="en-line">2. <span class="blank"></span> at the corner, then <span class="blank"></span> straight. <span class="oromo-text">(Mirgatti gori / Deemuu itti fufi)</span></div></div>
+    <div class="line"><div class="en-line">3. Go past the <span class="blank"></span> and cross the <span class="blank"></span>. <span class="oromo-text">(Riqicha / Daandii)</span></div></div>
+    <div class="line"><div class="en-line">4. The bakery is <span class="blank"></span> the bank and the park. <span class="oromo-text">(Gidduu)</span></div></div>
+    <div class="line"><div class="en-line">5. The library is <span class="blank"></span> the bakery, across the street. <span class="oromo-text">(Fuullee)</span></div></div>
+    <div class="line"><div class="en-line">6. Please <span class="blank"></span>! We reached the <span class="blank"></span>. <span class="oromo-text">(Dhaabbadhu / Dhuma daandii)</span></div></div>
+    <div class="line"><div class="en-line">7. The café is <span class="blank"></span> the bookshop, on your <span class="blank"></span>. <span class="oromo-text">(Cinaa / Gara bitaa)</span></div></div>
+    <div class="line"><div class="en-line">8. Is the <span class="blank"></span> <span class="blank"></span> or <span class="blank"></span>? <span class="oromo-text">(Buufata baasii / Dhihoo / Fagoo)</span></div></div>
+  </div>
+
+  <h2>Homework B: Write Your Own Directions!</h2>
+  <div class="roleplay-card">
+    <p style="margin: 0 0 8px 0; font-size: 9pt; color: #334155;">
+      Write 3 sentences explaining how to get from your house (or the Start of the Road) to a bus stop, shop, or park. Try to use <strong>go forward</strong>, <strong>turn left/right</strong>, <strong>next to</strong>, and <strong>opposite</strong>!
+    </p>
+    <div style="font-weight: 700; font-size: 9pt; margin-bottom: 2px;">Sentence 1:</div>
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+    <div style="font-weight: 700; font-size: 9pt; margin: 6px 0 2px 0;">Sentence 2:</div>
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+    <div style="font-weight: 700; font-size: 9pt; margin: 6px 0 2px 0;">Sentence 3:</div>
+    <div class="write-line"></div>
+    <div class="write-line"></div>
+  </div>
+
+  <h2>Mastery Checklist (Check ☑ when you know it!)</h2>
+  <div class="checklist">
+    <div class="check-item">☐ Where is...?</div>
+    <div class="check-item">☐ Start of the road</div>
+    <div class="check-item">☐ End of the road</div>
+    <div class="check-item">☐ Go forward(s)</div>
+    <div class="check-item">☐ Keep going</div>
+    <div class="check-item">☐ Turn right</div>
+    <div class="check-item">☐ Turn left</div>
+    <div class="check-item">☐ Turn around</div>
+    <div class="check-item">☐ Go backwards</div>
+    <div class="check-item">☐ Stop</div>
+    <div class="check-item">☐ Stop over there</div>
+    <div class="check-item">☐ Go past</div>
+    <div class="check-item">☐ Left-hand side</div>
+    <div class="check-item">☐ Right-hand side</div>
+    <div class="check-item">☐ Next to</div>
+    <div class="check-item">☐ In between</div>
+    <div class="check-item">☐ Opposite</div>
+    <div class="check-item">☐ Nearby</div>
+    <div class="check-item">☐ Far away</div>
+    <div class="check-item">☐ On the corner</div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgOnRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="100%" stop-color="#ffedd5"/>
+    </linearGradient>
+    <filter id="glowR" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#c2410c" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <rect width="500" height="500" rx="40" fill="url(#bgOnRight)"/>
+
+  <!-- Center Road -->
+  <polygon points="185,140 265,140 315,410 135,410" fill="#334155" stroke="#cbd5e1" stroke-width="5"/>
+  <line x1="225" y1="150" x2="225" y2="402" stroke="#facc15" stroke-width="6" stroke-dasharray="18 14"/>
+
+  <!-- Dimmed Building on Left (for contrast) -->
+  <g opacity="0.35">
+    <rect x="33" y="195" width="95" height="145" rx="10" fill="#cbd5e1" stroke="#64748b" stroke-width="3"/>
+    <rect x="51" y="220" width="24" height="28" rx="4" fill="#f8fafc"/>
+    <rect x="87" y="220" width="24" height="28" rx="4" fill="#f8fafc"/>
+  </g>
+
+  <!-- Highlighted Building ON THE RIGHT -->
+  <g filter="url(#glowR)">
+    <rect x="304" y="145" width="168" height="205" rx="16" fill="#ffedd5" stroke="#ea580c" stroke-width="6"/>
+    <!-- Awning -->
+    <path d="M296 198 L310 155 L466 155 L480 198 Z" fill="#ea580c"/>
+    <rect x="322" y="112" width="132" height="36" rx="10" fill="#9a3412"/>
+    <text x="388" y="136" font-family="'Outfit',sans-serif" font-size="16" font-weight="800" text-anchor="middle" fill="#fde047">👉 RIGHT SIDE</text>
+    <!-- Door & Window -->
+    <rect x="400" y="235" width="48" height="115" rx="6" fill="#7c2d12"/>
+    <rect x="324" y="235" width="62" height="65" rx="8" fill="#bae6fd" stroke="#9a3412" stroke-width="3"/>
+  </g>
+
+  <!-- Pointing Arrow from Road to Right Building -->
+  <path d="M232 310 L305 310 L305 288 L345 322 L305 356 L305 334 L232 334 Z" fill="#ea580c" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- Bottom Label Banner -->
+  <rect x="35" y="422" width="430" height="60" rx="18" fill="#9a3412"/>
+  <text x="250" y="452" font-family="'Outfit','Plus Jakarta Sans',sans-serif" font-size="24" font-weight="800" text-anchor="middle" fill="#ffffff" letter-spacing="1">👉 ON THE RIGHT</text>
+  <text x="250" y="473" font-family="'Plus Jakarta Sans',sans-serif" font-size="14" font-weight="700" text-anchor="middle" fill="#fed7aa">🇪🇹 Mirga irra jira</text>
+</svg>

@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Directions in Town — Abdi’s Interactive Lesson</title>
+<style>
+  :root {
+    --ink: #0f172a; --ink2: #334155; --mute: #64748b; --line: #e2e8f0; --bg: #f1f5f9;
+    --blue: #2563eb; --green: #059669; --red: #dc2626; --amber: #f59e0b; --pink: #db2777; --violet: #7c3aed; --teal: #0d9488; --orange: #ea580c;
+    --om: #047857;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif; background: var(--bg); color: var(--ink); font-size: 18px; }
+  button { font: inherit; cursor: pointer; }
+  .hidden { display: none !important; }
+  body.no-om .om { display: none !important; }
+  body:not(.teacher) .tip { display: none !important; }
+
+  /* ---------- Top bar ---------- */
+  #top { position: sticky; top: 0; z-index: 20; background: #0f172a; color: #fff; display: flex; align-items: center; gap: 8px; padding: 8px 12px; }
+  #top .ttl { font-weight: 800; font-size: 17px; white-space: nowrap; }
+  #top .pbar { flex: 1; height: 10px; background: #334155; border-radius: 99px; overflow: hidden; min-width: 60px; }
+  #top .pbar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #34d399, #60a5fa); transition: width .4s; }
+  .tb { background: #1e293b; color: #fff; border: 1px solid #334155; border-radius: 10px; padding: 7px 10px; font-weight: 700; font-size: 15px; min-height: 40px; }
+  .tb.on { background: #2563eb; border-color: #3b82f6; }
+  #xp { font-weight: 800; background: #facc15; color: #422006; border-radius: 10px; padding: 7px 10px; font-size: 15px; white-space: nowrap; }
+  #xp.pop { animation: pop .5s; }
+  @keyframes pop { 50% { transform: scale(1.35); } }
+  @media (max-width: 640px) { #top .ttl { display: none; } }
+
+  /* ---------- Main ---------- */
+  main { max-width: 1120px; margin: 0 auto; padding: 16px 14px 110px; }
+  .stephead { display: flex; align-items: center; gap: 12px; margin: 4px 0 14px; flex-wrap: wrap; }
+  .tag { color: #fff; font-weight: 800; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; padding: 6px 12px; border-radius: 8px; }
+  .stephead h1 { margin: 0; font-size: clamp(24px, 4vw, 34px); line-height: 1.15; }
+  .instr { font-size: 20px; font-weight: 600; color: var(--ink2); margin: 0 0 14px; }
+  .tip { background: #fefce8; border: 2px dashed #facc15; border-radius: 12px; padding: 10px 14px; font-size: 16px; margin: 0 0 14px; color: #713f12; }
+  .tip::before { content: "👨‍🏫 Tutor: "; font-weight: 800; }
+  .card { background: #fff; border-radius: 18px; border: 2px solid var(--line); padding: 18px; }
+  .om { color: var(--om); font-style: italic; font-weight: 600; }
+  .split { display: grid; gap: 16px; }
+  @media (min-width: 900px) { .split { grid-template-columns: 1.15fr 1fr; align-items: start; } .split.mapfirst { grid-template-columns: 1.25fr 1fr; } }
+
+  .say { cursor: pointer; border-bottom: 2px dotted #93c5fd; }
+  .say:hover { background: #eff6ff; }
+  .play { border: 0; background: #dbeafe; color: #1d4ed8; border-radius: 12px; min-width: 46px; min-height: 46px; font-size: 22px; font-weight: 800; }
+  .play.big { min-width: 84px; min-height: 84px; font-size: 40px; border-radius: 50%; box-shadow: 0 6px 0 #93c5fd; }
+  .play.big:active { transform: translateY(4px); box-shadow: 0 2px 0 #93c5fd; }
+  .btn { border: 0; border-radius: 14px; padding: 12px 20px; font-weight: 800; font-size: 18px; min-height: 52px; color: #fff; background: var(--blue); box-shadow: 0 4px 0 #1e40af; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #1e40af; }
+  .btn.green { background: var(--green); box-shadow: 0 4px 0 #065f46; }
+  .btn.ghost { background: #fff; color: var(--ink2); border: 2px solid var(--line); box-shadow: 0 4px 0 #cbd5e1; }
+  .btn.pink { background: var(--pink); box-shadow: 0 4px 0 #9d174d; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+  /* ---------- Bottom nav ---------- */
+  #nav { position: fixed; bottom: 0; left: 0; right: 0; z-index: 20; background: #fff; border-top: 2px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; }
+  #nav .btn { min-width: 110px; }
+  #stepLbl { font-weight: 700; color: var(--mute); font-size: 15px; text-align: center; }
+
+  /* ---------- Menu ---------- */
+  #menu { position: fixed; inset: 0; z-index: 40; background: rgba(15,23,42,.6); display: flex; justify-content: flex-start; }
+  #menu .panel { background: #fff; width: min(380px, 92vw); height: 100%; overflow-y: auto; padding: 16px; }
+  #menu h3 { margin: 4px 0 12px; }
+  #menu .mi { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; border: 0; background: none; padding: 10px; border-radius: 10px; font-size: 16px; font-weight: 600; }
+  #menu .mi:hover, #menu .mi.cur { background: #eff6ff; }
+  #menu .mi .d { width: 26px; text-align: center; }
+  #menu .mi .st { margin-left: auto; color: #f59e0b; font-size: 14px; white-space: nowrap; }
+  #menu .opts2 { border-top: 2px solid var(--line); margin-top: 12px; padding-top: 12px; display: grid; gap: 8px; }
+
+  /* ---------- Welcome ---------- */
+  .hero { background: linear-gradient(135deg, #0f172a, #1e3a8a); color: #fff; border-radius: 22px; padding: 24px; display: grid; gap: 20px; }
+  @media (min-width: 860px) { .hero { grid-template-columns: 1.1fr 1fr; align-items: center; padding: 34px; } }
+  .hero h1 { font-size: clamp(32px, 6vw, 52px); margin: 8px 0 10px; line-height: 1.05; }
+  .hero img { width: 100%; border-radius: 16px; display: block; }
+  .hero .om { color: #6ee7b7; }
+  .pill { display: inline-block; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); padding: 6px 12px; border-radius: 99px; font-weight: 700; font-size: 14px; margin: 0 6px 6px 0; }
+  .goals { display: grid; gap: 12px; margin-top: 16px; }
+  @media (min-width: 760px) { .goals { grid-template-columns: repeat(3, 1fr); } }
+  .goal { background: #fff; border: 2px solid var(--line); border-radius: 16px; padding: 16px; }
+  .goal b { font-size: 20px; display: block; margin: 6px 0; }
+  .goal .gex { background: #eff6ff; color: #1d4ed8; font-weight: 700; border-radius: 10px; padding: 8px 10px; margin-top: 8px; }
+
+  /* ---------- Vocab cards ---------- */
+  .vgrid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  .vcard { background: #fff; border: 2px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+  .vcard img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; cursor: pointer; }
+  .vcard .t { padding: 10px 12px 12px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .vcard .en { font-size: 22px; font-weight: 800; }
+  .vcard .eg { color: var(--mute); font-size: 16px; }
+  .vcard .acts { display: flex; gap: 6px; margin-top: auto; padding-top: 8px; }
+  .vcard .acts button { flex: 1; border: 0; border-radius: 10px; min-height: 42px; font-size: 18px; background: #f1f5f9; }
+  .vcard.said { border-color: #34d399; box-shadow: 0 0 0 3px #a7f3d0; }
+  .heard { font-size: 15px; color: var(--mute); min-height: 20px; }
+
+  /* ---------- Exercise frame ---------- */
+  .ex { background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 16px; }
+  .exhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .qn { font-weight: 800; color: var(--mute); font-size: 15px; }
+  .dots { display: flex; gap: 5px; flex-wrap: wrap; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; background: #e2e8f0; display: block; }
+  .dots i.ok { background: #10b981; } .dots i.meh { background: #f59e0b; } .dots i.cur { outline: 3px solid #93c5fd; }
+  .prompt { font-size: clamp(21px, 3vw, 26px); font-weight: 700; margin: 6px 0 14px; line-height: 1.35; }
+  .prompt .blank { display: inline-block; min-width: 90px; border-bottom: 3px solid #94a3b8; }
+  .hint { font-size: 17px; color: var(--mute); font-weight: 600; }
+  .vis { margin-bottom: 12px; }
+  .vis svg { width: 100%; height: auto; display: block; border-radius: 14px; }
+  .bigicon { display: grid; place-items: center; background: #f8fafc; border-radius: 16px; padding: 10px; }
+  .bigicon svg { width: 200px; height: 170px; }
+  .opts { display: grid; gap: 10px; }
+  @media (min-width: 600px) { .opts.two { grid-template-columns: 1fr 1fr; } }
+  .opts.iconopts { grid-template-columns: 1fr 1fr; }
+  .opt { text-align: left; background: #fff; border: 3px solid #cbd5e1; border-radius: 14px; padding: 12px 16px; font-size: 20px; font-weight: 700; min-height: 58px; box-shadow: 0 4px 0 #cbd5e1; color: var(--ink); }
+  .opt:hover:not(:disabled) { border-color: #60a5fa; }
+  .opt:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #cbd5e1; }
+  .iconopts .opt { display: grid; place-items: center; padding: 6px; }
+  .iconopts .opt svg { width: 100%; max-width: 150px; max-height: 120px; height: auto; }
+  .opt.right { border-color: #10b981; background: #ecfdf5; box-shadow: 0 4px 0 #6ee7b7; }
+  .opt.wrong { border-color: #fca5a5; background: #fef2f2; opacity: .6; animation: shake .35s; }
+  .opt:disabled { cursor: default; }
+  @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+  .shake { animation: shake .35s; }
+  .fb { min-height: 64px; margin-top: 14px; }
+  .fbok, .fbno { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-radius: 14px; padding: 10px 14px; font-weight: 800; font-size: 20px; flex-wrap: wrap; }
+  .fbok { background: #d1fae5; color: #065f46; }
+  .fbno { background: #fee2e2; color: #991b1b; }
+  .fbok .full { font-weight: 600; font-size: 17px; color: #047857; width: 100%; }
+  .result { text-align: center; padding: 18px 10px; }
+  .result .stars { font-size: 60px; letter-spacing: 6px; }
+  .result h2 { margin: 6px 0; font-size: 30px; }
+
+  /* tiles */
+  .tray { min-height: 66px; border: 3px dashed #cbd5e1; border-radius: 14px; padding: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; background: #f8fafc; }
+  .tray.ans { border-color: #93c5fd; background: #eff6ff; }
+  .tile { border: 0; background: #ecfdf5; border: 2px solid #6ee7b7; border-radius: 12px; padding: 8px 14px; font-size: 20px; font-weight: 700; box-shadow: 0 3px 0 #a7f3d0; color: var(--ink); }
+  .tray.ans .tile { background: #fff; border-color: #93c5fd; box-shadow: 0 3px 0 #bfdbfe; }
+  .tile.used { visibility: hidden; }
+  .words { display: flex; flex-wrap: wrap; gap: 8px; font-size: 24px; margin: 8px 0 6px; }
+  .words button { background: #fff; border: 3px solid #e2e8f0; border-radius: 12px; padding: 6px 12px; font-size: 24px; font-weight: 700; color: var(--ink); }
+  .words button.bad { background: #fee2e2; border-color: #f87171; text-decoration: line-through; color: #b91c1c; }
+  .words button.nope { animation: shake .35s; border-color: #fca5a5; }
+
+  /* gaps */
+  .gapline { font-size: 22px; line-height: 2.2; font-weight: 600; }
+  .gapslot { display: inline-block; min-width: 110px; border: 0; border-bottom: 3px solid #94a3b8; background: #f8fafc; border-radius: 8px 8px 0 0; padding: 0 10px; font-size: 21px; font-weight: 800; color: #1d4ed8; height: 40px; vertical-align: middle; }
+  .gapslot.ok { color: #047857; border-color: #10b981; background: #ecfdf5; }
+  .gapslot.bad { border-color: #ef4444; background: #fee2e2; animation: shake .35s; }
+  .bank { display: flex; flex-wrap: wrap; gap: 8px; background: #fffbeb; border: 2px dashed #f59e0b; border-radius: 14px; padding: 10px; margin: 10px 0; }
+  .bank .tile { background: #fff; border-color: #fcd34d; box-shadow: 0 3px 0 #fde68a; }
+
+  /* map */
+  svg.map { width: 100%; height: auto; display: block; border-radius: 14px; border: 2px solid var(--line); background: #e7efe1; }
+  svg.map.interactive .bld { cursor: pointer; }
+  svg.map.interactive .bld:hover rect { stroke-width: 5; }
+  .bld.hl rect, .sb.hl rect { stroke: #2563eb !important; stroke-width: 7 !important; }
+  .bld.hl, .sb.hl { animation: glow 1.2s infinite alternate; }
+  @keyframes glow { to { opacity: .75; } }
+  .bld.good rect { stroke: #10b981 !important; stroke-width: 7 !important; fill: #a7f3d0 !important; }
+  .bld.badp rect { stroke: #ef4444 !important; stroke-width: 7 !important; }
+  .maplabel { font-size: 15px; color: var(--mute); margin-top: 6px; }
+  .bubble { background: #eff6ff; border: 2px solid #bfdbfe; border-radius: 14px; padding: 12px 14px; font-size: 19px; font-weight: 600; min-height: 54px; margin-top: 10px; }
+
+  /* builder */
+  .bstep { margin-bottom: 12px; }
+  .bstep .lbl { font-size: 14px; font-weight: 800; color: var(--mute); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { border: 3px solid #cbd5e1; background: #fff; border-radius: 12px; padding: 8px 12px; font-size: 18px; font-weight: 700; color: var(--ink); }
+  .chip.sel { border-color: #2563eb; background: #dbeafe; }
+  .chip.fixed { border-color: #10b981; background: #ecfdf5; cursor: default; }
+  .sentence { background: #0f172a; color: #fff; border-radius: 14px; padding: 12px 16px; font-size: 21px; font-weight: 700; min-height: 54px; margin: 10px 0; }
+  .target { display: inline-flex; align-items: center; gap: 8px; background: #fef3c7; border: 2px solid #fcd34d; border-radius: 12px; padding: 6px 12px; font-weight: 800; }
+
+  /* language focus */
+  .lf { display: grid; gap: 14px; }
+  @media (min-width: 860px) { .lf { grid-template-columns: 1fr 1.2fr; } }
+  .lfp { border-radius: 16px; padding: 16px 18px; }
+  .lfp h3 { margin: 0 0 10px; text-transform: uppercase; letter-spacing: .06em; font-size: 17px; }
+  .lfl { font-size: 23px; font-weight: 800; margin: 6px 0 2px; }
+  .stp { display: grid; grid-template-columns: 40px 1fr; gap: 10px; margin-bottom: 10px; align-items: start; }
+  .stp .n { width: 38px; height: 38px; border-radius: 10px; background: var(--teal); color: #fff; font-weight: 800; display: grid; place-items: center; }
+  .stp .w { font-size: 13px; font-weight: 800; color: var(--mute); text-transform: uppercase; letter-spacing: .06em; }
+  .rules { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-top: 14px; }
+  .rule { background: #fefce8; border: 2px solid #fde68a; border-radius: 14px; padding: 12px; font-size: 18px; }
+  .rule .bad { color: #b91c1c; font-weight: 700; }
+  .rule .good { color: #047857; font-weight: 800; }
+  .rule button { margin-top: 8px; border: 0; background: #fde68a; border-radius: 10px; padding: 6px 12px; font-weight: 800; }
+
+  /* dialogue */
+  .dl { display: grid; grid-template-columns: 84px 1fr; gap: 6px 10px; font-size: 21px; align-items: baseline; }
+  .dl .who { font-weight: 800; text-align: right; }
+  .dl .a { color: var(--blue); } .dl .b { color: var(--pink); }
+  .dl .line { padding: 6px 10px; border-radius: 10px; cursor: pointer; }
+  .dl .line.now { background: #fef9c3; }
+  .dl .line.mask { background: #eff6ff; color: #1d4ed8; font-weight: 700; }
+
+  /* roleplay */
+  .rpgrid { display: grid; gap: 12px; }
+  .rpc { border-radius: 16px; padding: 14px; border: 3px solid; }
+  .rpc.a { border-color: #93c5fd; background: #eff6ff; }
+  .rpc.b { border-color: #f9a8d4; background: #fdf2f8; }
+  .rpc h3 { margin: 0 0 8px; }
+  .dest { display: flex; align-items: center; gap: 10px; background: #fff; border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-weight: 700; font-size: 19px; flex-wrap: wrap; }
+  .dest .model { width: 100%; font-weight: 600; color: #047857; font-size: 17px; }
+
+  /* my town */
+  .form { display: grid; gap: 12px; }
+  .form label { font-weight: 800; color: var(--ink2); font-size: 15px; text-transform: uppercase; letter-spacing: .05em; }
+  .form select, .form input { width: 100%; font: inherit; font-size: 19px; padding: 10px 12px; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; }
+
+  /* finish */
+  .scores { display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .sc { background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; justify-content: space-between; gap: 6px; font-weight: 600; font-size: 16px; }
+  .sc b { color: #f59e0b; white-space: nowrap; }
+  .can { display: grid; gap: 8px; }
+  @media (min-width: 760px) { .can { grid-template-columns: 1fr 1fr; } }
+  .can label { display: flex; gap: 10px; align-items: center; background: #fff; border: 2px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 18px; font-weight: 600; cursor: pointer; }
+  .can input { width: 24px; height: 24px; accent-color: #10b981; }
+
+  /* modal */
+  #modal { position: fixed; inset: 0; z-index: 50; background: rgba(15,23,42,.6); display: grid; place-items: center; padding: 14px; }
+  #modal .box { background: #fff; border-radius: 18px; padding: 18px; width: min(560px, 100%); }
+  #modal textarea { width: 100%; height: 240px; font: inherit; font-size: 15px; border-radius: 12px; border: 2px solid var(--line); padding: 10px; }
+
+  /* confetti */
+  .cf { position: fixed; top: -20px; width: 10px; height: 14px; z-index: 60; pointer-events: none; animation: fall 2.4s linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+  .toast { position: fixed; left: 50%; top: 70px; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 12px; font-weight: 700; z-index: 70; }
+</style>
+</head>
+<body class="">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker>
+  </defs>
+</svg>
+
+<header id="top">
+  <button class="tb" id="menuBtn" title="All steps">☰</button>
+  <span class="ttl">🧭 Directions in Town</span>
+  <div class="pbar"><i id="pfill"></i></div>
+  <button class="tb" id="slowBtn" title="Slow voice">🐢</button>
+  <button class="tb on" id="omBtn" title="Show Afaan Oromoo">🇪🇹</button>
+  <span id="xp">⭐ 0</span>
+</header>
+
+<main id="main"></main>
+
+<nav id="nav">
+  <button class="btn ghost" id="prev">◀ Back</button>
+  <span id="stepLbl"></span>
+  <button class="btn" id="next">Next ▶</button>
+</nav>
+
+<div id="menu" class="hidden"><div class="panel">
+  <h3>🧭 Lesson steps</h3>
+  <div id="menuList"></div>
+  <div class="opts2">
+    <button class="btn ghost" id="teachBtn">👨‍🏫 Tutor tips: OFF</button>
+    <button class="btn ghost" id="resetBtn">↺ Start again (clear scores)</button>
+  </div>
+</div></div>
+
+<div id="modal" class="hidden"><div class="box">
+  <h2 style="margin:0 0 6px">📨 Send to Lewis</h2>
+  <p style="margin:0 0 10px; color:#64748b">Tap <b>Copy</b>, then paste it in the Preply chat.</p>
+  <textarea id="msg" readonly></textarea>
+  <div class="row" style="margin-top:10px; justify-content:flex-end">
+    <button class="btn ghost" onclick="closeModal()">Close</button>
+    <button class="btn green" id="copyBtn">📋 Copy</button>
+  </div>
+</div></div>
+
+<script>
+/* =====================================================================
+   STATE + HELPERS
+   ===================================================================== */
+const KEY = 'abdi_dir2';
+const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+const S = {
+  step: saved.step || 0,
+  scores: saved.scores || {},
+  visited: saved.visited || {},
+  can: saved.can || {},
+  mytown: saved.mytown || '',
+  slow: false, om: true, teacher: location.search.includes('teacher'),
+  xp: parseInt(localStorage.getItem('abdi_xp') || '0', 10)
+};
+function save() { localStorage.setItem(KEY, JSON.stringify({ step: S.step, scores: S.scores, visited: S.visited, can: S.can, mytown: S.mytown })); }
+const $ = (q, el = document) => el.querySelector(q);
+const $$ = (q, el = document) => [...el.querySelectorAll(q)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const strip = h => String(h).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+function addXP(n) {
+  S.xp += n; localStorage.setItem('abdi_xp', S.xp);
+  const el = $('#xp'); el.textContent = '⭐ ' + S.xp; el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+}
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 1800); }
+
+/* ---------- Voice ---------- */
+let VOICE = null;
+function pickVoice() {
+  const vs = speechSynthesis.getVoices();
+  VOICE = vs.find(v => /en-GB/i.test(v.lang) && /female|libby|sonia|hazel|google uk english female/i.test(v.name))
+       || vs.find(v => /en-GB/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)) || null;
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text, opt = {}) {
+  if (!('speechSynthesis' in window) || !text) { opt.onend && opt.onend(); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(strip(text).replace(/_{2,}/g, 'blank'));
+  u.lang = 'en-GB'; if (VOICE) u.voice = VOICE;
+  u.rate = opt.rate || (S.slow ? 0.68 : 0.9); u.pitch = opt.pitch || 1;
+  if (opt.onend) u.onend = opt.onend;
+  speechSynthesis.speak(u);
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-say]');
+  if (t) speak(t.dataset.say, { pitch: t.dataset.pitch ? +t.dataset.pitch : 1 });
+});
+
+/* ---------- Sound effects ---------- */
+let AC = null;
+function sfx(ok) {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = ok ? [660, 880] : [220, 180];
+    notes.forEach((f, i) => {
+      const o = AC.createOscillator(), g = AC.createGain();
+      o.type = ok ? 'sine' : 'square'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, AC.currentTime + i * .11);
+      g.gain.exponentialRampToValueAtTime(ok ? .18 : .06, AC.currentTime + i * .11 + .02);
+      g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + i * .11 + .16);
+      o.connect(g).connect(AC.destination); o.start(AC.currentTime + i * .11); o.stop(AC.currentTime + i * .11 + .18);
+    });
+  } catch (e) {}
+}
+function confetti() {
+  const cols = ['#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#facc15', '#078930', '#da121a'];
+  for (let i = 0; i < 60; i++) {
+    const d = document.createElement('div'); d.className = 'cf';
+    d.style.left = Math.random() * 100 + 'vw'; d.style.background = cols[i % cols.length];
+    d.style.animationDelay = Math.random() * .6 + 's'; d.style.animationDuration = 1.8 + Math.random() * 1.4 + 's';
+    document.body.appendChild(d); setTimeout(() => d.remove(), 3600);
+  }
+}
+
+/* ---------- Speech recognition (optional) ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+function norm(s) { return strip(s).toLowerCase().replace(/[^a-z' ]/g, ' ').replace(/\bit is\b/g, "it's").replace(/\s+/g, ' ').trim(); }
+function sayCheck(target, btn, outEl, onOk) {
+  if (!SR) { toast('🎤 Use Chrome to talk to the app. Say it to Lewis!'); return; }
+  const r = new SR(); r.lang = 'en-GB'; r.interimResults = false; r.maxAlternatives = 3;
+  btn.textContent = '👂'; outEl && (outEl.textContent = 'Listening…');
+  r.onresult = e => {
+    const alts = [...e.results[0]].map(a => a.transcript);
+    const tw = norm(target).split(' ').filter(w => w.length > 1);
+    let best = 0, heard = alts[0];
+    alts.forEach(a => { const hw = norm(a).split(' '); const hit = tw.filter(w => hw.includes(w)).length / tw.length; if (hit > best) { best = hit; heard = a; } });
+    if (best >= 0.7) { outEl && (outEl.innerHTML = '✅ “' + esc(heard) + '”'); sfx(true); addXP(5); onOk && onOk(); }
+    else { outEl && (outEl.innerHTML = '🔁 I heard: “' + esc(heard) + '”. Try again!'); sfx(false); }
+  };
+  r.onerror = () => { outEl && (outEl.textContent = '🎤 Try again.'); };
+  r.onend = () => { btn.textContent = '🎤'; };
+  r.start();
+}
+
+/* =====================================================================
+   PICTURES: arrow icons, shop street, town map
+   ===================================================================== */
+function icon(k) {
+  const road = '<rect x="60" y="0" width="50" height="150" fill="#cbd5e1"/>';
+  const A = d => `<path d="${d}" stroke="#f59e0b" stroke-width="13" fill="none" stroke-linecap="round" marker-end="url(#ah)"/>`;
+  const svg = c => `<svg viewBox="0 0 170 150" xmlns="http://www.w3.org/2000/svg">${c}</svg>`;
+  if (k === 'straight') return svg(road + A('M85 140 L85 25'));
+  if (k === 'right') return svg(road + '<rect x="110" y="20" width="60" height="50" fill="#cbd5e1"/>' + A('M85 140 L85 70 Q85 45 110 45 L145 45'));
+  if (k === 'left') return svg(road + '<rect x="0" y="20" width="60" height="50" fill="#cbd5e1"/>' + A('M85 140 L85 70 Q85 45 60 45 L25 45'));
+  if (k === 'stop') return svg('<polygon points="60,15 110,15 145,50 145,100 110,135 60,135 25,100 25,50" fill="#dc2626" stroke="#fff" stroke-width="4"/><text x="85" y="93" text-anchor="middle" font-size="48">✋</text>');
+  if (k === 'past') return svg('<rect x="104" y="0" width="40" height="150" fill="#cbd5e1"/><rect x="14" y="45" width="70" height="66" rx="8" fill="#fed7aa" stroke="#ea580c" stroke-width="3"/><text x="49" y="90" text-anchor="middle" font-size="30">🥖</text>' + A('M124 142 L124 22'));
+  if (k === 'lights') return svg('<rect x="62" y="8" width="46" height="120" rx="10" fill="#111827"/><circle cx="85" cy="32" r="13" fill="#ef4444"/><circle cx="85" cy="68" r="13" fill="#facc15"/><circle cx="85" cy="104" r="13" fill="#22c55e"/><rect x="80" y="128" width="10" height="22" fill="#475569"/>');
+  return '';
+}
+const KINDS = ['straight', 'left', 'right', 'stop', 'past'];
+
+const SHOPS = {
+  bank: { n: 'Bank', e: '🏦', x: 20, y: 30, w: 190, h: 115, f: '#e2e8f0', s: '#475569' },
+  cafe: { n: 'Café', e: '☕', x: 225, y: 30, w: 190, h: 115, f: '#fef3c7', s: '#b45309' },
+  bakery: { n: 'Bakery', e: '🥖', x: 430, y: 30, w: 195, h: 115, f: '#fed7aa', s: '#ea580c' },
+  park: { n: 'Park', e: '🌳', x: 20, y: 245, w: 190, h: 125, f: '#bbf7d0', s: '#16a34a' },
+  gym: { n: 'Gym', e: '💪', x: 225, y: 245, w: 190, h: 125, f: '#bfdbfe', s: '#2563eb' },
+  hotel: { n: 'Hotel', e: '🏨', x: 430, y: 245, w: 195, h: 125, f: '#fbcfe8', s: '#db2777' }
+};
+function shopStreet(hl = []) {
+  let b = '';
+  for (const [k, p] of Object.entries(SHOPS)) {
+    b += `<g class="sb ${hl.includes(k) ? 'hl' : ''}"><rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="12" fill="${p.f}" stroke="${p.s}" stroke-width="2"/><text x="${p.x + p.w / 2}" y="${p.y + p.h / 2 - 2}" text-anchor="middle" font-size="36">${p.e}</text><text x="${p.x + p.w / 2}" y="${p.y + p.h / 2 + 40}" text-anchor="middle" font-size="22" font-weight="800" font-family="Segoe UI, sans-serif">${p.n}</text></g>`;
+  }
+  return `<svg viewBox="0 0 760 400" class="map"><rect width="760" height="400" fill="#e7efe1"/><rect x="0" y="160" width="760" height="70" fill="#64748b"/><rect x="640" y="0" width="70" height="400" fill="#64748b"/><g stroke="#fff" stroke-width="3" stroke-dasharray="16 12"><line x1="0" y1="195" x2="630" y2="195"/><line x1="675" y1="0" x2="675" y2="150"/><line x1="675" y1="240" x2="675" y2="400"/></g>${b}</svg>`;
+}
+
+/* Town map places: route r = S (before lights) / L / R (turn at lights) / N (past lights); side = left/right/end */
+const P = {
+  market:      { n: 'market',      e: '🧺', x: 180, y: 140, w: 120, h: 82, f: '#fde68a', s: '#d97706', t: '#78350f', r: 'L', side: 'right', stop: [240, 265] },
+  hospital:    { n: 'hospital',    e: '🏥', x: 320, y: 140, w: 100, h: 82, f: '#fecaca', s: '#dc2626', t: '#7f1d1d', r: 'N', side: 'left',  stop: [480, 181] },
+  library:     { n: 'library',     e: '📚', x: 540, y: 140, w: 100, h: 82, f: '#c7d2fe', s: '#4f46e5', t: '#312e81', r: 'N', side: 'right', stop: [480, 181] },
+  pharmacy:    { n: 'pharmacy',    e: '💊', x: 660, y: 140, w: 100, h: 82, f: '#bbf7d0', s: '#16a34a', t: '#14532d', r: 'R', side: 'left',  stop: [710, 265] },
+  school:      { n: 'school',      e: '🏫', x: 780, y: 140, w: 120, h: 82, f: '#fed7aa', s: '#ea580c', t: '#7c2d12', r: 'R', side: 'left',  stop: [840, 265] },
+  restaurant:  { n: 'restaurant',  e: '🍽️', x: 180, y: 318, w: 120, h: 74, f: '#fbcfe8', s: '#db2777', t: '#831843', r: 'L', side: 'left',  stop: [240, 265] },
+  cafe:        { n: 'café',        e: '☕', x: 320, y: 318, w: 100, h: 74, f: '#fef3c7', s: '#b45309', t: '#78350f', r: 'S', side: 'left',  stop: [480, 355] },
+  bank:        { n: 'bank',        e: '🏦', x: 320, y: 410, w: 100, h: 74, f: '#e2e8f0', s: '#475569', t: '#1e293b', r: 'S', side: 'left',  stop: [480, 447] },
+  busstop:     { n: 'bus stop',    e: '🚌', x: 540, y: 318, w: 100, h: 74, f: '#bae6fd', s: '#0284c7', t: '#0c4a6e', r: 'S', side: 'right', stop: [480, 355] },
+  cinema:      { n: 'cinema',      e: '🎬', x: 700, y: 318, w: 120, h: 74, f: '#ddd6fe', s: '#7c3aed', t: '#4c1d95', r: 'R', side: 'right', stop: [760, 265] },
+  supermarket: { n: 'supermarket', e: '🛒', x: 540, y: 410, w: 120, h: 74, f: '#a7f3d0', s: '#059669', t: '#064e3b', r: 'S', side: 'right', stop: [480, 447] },
+  park:        { n: 'park',        e: '🌳', r: 'N', side: 'end', stop: [480, 92] }
+};
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const DESC = {
+  bank: "This is the bank. It's next to the café. It's opposite the supermarket.",
+  supermarket: "This is the supermarket. It's opposite the bank.",
+  cafe: "This is the café. It's on the corner. It's opposite the bus stop.",
+  busstop: "This is the bus stop. It's on the corner. It's opposite the café.",
+  restaurant: "This is the restaurant. It's next to the café.",
+  market: "This is the market. It's next to the hospital.",
+  hospital: "This is the hospital. It's on the corner. It's opposite the library.",
+  library: "This is the library. It's on the corner. It's opposite the hospital.",
+  pharmacy: "This is the pharmacy. It's in between the library and the school.",
+  school: "This is the school. It's next to the pharmacy.",
+  cinema: "This is the cinema. It's on Main Street, on the right.",
+  park: "This is the park. It's at the end of the road."
+};
+const DIR = {
+  bank: "Go straight. It's on the left, next to the café.",
+  supermarket: "Go straight. It's on the right, opposite the bank.",
+  cafe: "Go straight. It's on the left, on the corner.",
+  busstop: "Go straight. It's on the right, on the corner.",
+  restaurant: "Go straight. Turn left at the traffic lights. It's on the left.",
+  market: "Go straight. Turn left at the traffic lights. It's on the right, next to the hospital.",
+  hospital: "Go straight. Go past the traffic lights. It's on the left.",
+  library: "Go straight. Go past the traffic lights. It's on the right.",
+  pharmacy: "Go straight. Turn right at the traffic lights. It's on the left, next to the library.",
+  school: "Go straight. Turn right at the traffic lights. Go past the pharmacy. It's on the left.",
+  cinema: "Go straight. Turn right at the traffic lights. It's on the right.",
+  park: "Go straight. Go past the traffic lights. It's at the end of the road."
+};
+const START = [480, 505], LIGHTS = [480, 265];
+function routePts(r, stop) {
+  if (r === 'L' || r === 'R') return [START, LIGHTS, stop];
+  return [START, stop];
+}
+const ROUTE_END = { S: [480, 300], L: [40, 265], R: [920, 265], N: [480, 92] };
+
+function townMap({ hl = [], interactive = false } = {}) {
+  let g = '';
+  for (const [k, p] of Object.entries(P)) {
+    if (k === 'park') continue;
+    const cx = p.x + p.w / 2;
+    g += `<g class="bld ${hl.includes(k) ? 'hl' : ''}" data-p="${k}"><rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="10" fill="${p.f}" stroke="${p.s}" stroke-width="2"/><text x="${cx}" y="${p.y + (p.h > 78 ? 36 : 32)}" text-anchor="middle" font-size="26">${p.e}</text><text x="${cx}" y="${p.y + p.h - 14}" text-anchor="middle" font-size="${p.n.length > 9 ? 15 : 16}" font-weight="800" fill="${p.t}" font-family="Segoe UI, sans-serif">${cap(p.n)}</text></g>`;
+  }
+  const park = `<g class="bld ${hl.includes('park') ? 'hl' : ''}" data-p="park"><rect x="0" y="0" width="960" height="60" fill="#86efac" stroke="#16a34a" stroke-width="0"/><g font-size="26" text-anchor="middle"><text x="120" y="42">🌳</text><text x="260" y="42">🌳</text><text x="700" y="42">🌳</text><text x="840" y="42">🌳</text></g><text x="480" y="40" text-anchor="middle" font-size="22" font-weight="800" fill="#14532d" font-family="Segoe UI, sans-serif">🌳 PARK 🌳</text></g>`;
+  const light = (x, y) => `<g transform="translate(${x},${y})"><rect width="14" height="34" rx="3" fill="#111827"/><circle cx="7" cy="7" r="4" fill="#ef4444"/><circle cx="7" cy="17" r="4" fill="#facc15"/><circle cx="7" cy="27" r="4" fill="#22c55e"/></g>`;
+  return `<svg viewBox="0 0 960 540" class="map ${interactive ? 'interactive' : ''}">
+    <rect width="960" height="540" fill="#e7efe1"/>${park}
+    <rect x="0" y="230" width="960" height="70" fill="#64748b"/><rect x="440" y="60" width="80" height="480" fill="#64748b"/><rect x="440" y="60" width="80" height="10" fill="#ef4444"/>
+    <g stroke="#fff" stroke-width="3" stroke-dasharray="18 14"><line x1="0" y1="265" x2="40" y2="265"/><line x1="250" y1="265" x2="430" y2="265"/><line x1="530" y1="265" x2="960" y2="265"/><line x1="480" y1="80" x2="480" y2="220"/><line x1="480" y1="310" x2="480" y2="470"/></g>
+    <text x="145" y="272" text-anchor="middle" font-size="17" font-weight="800" fill="#fff" letter-spacing="2" font-family="Segoe UI, sans-serif">MAIN STREET</text>
+    <g fill="#fff" opacity=".85"><rect x="448" y="303" width="8" height="14"/><rect x="462" y="303" width="8" height="14"/><rect x="476" y="303" width="8" height="14"/><rect x="490" y="303" width="8" height="14"/><rect x="504" y="303" width="8" height="14"/></g>
+    ${light(423, 304)}${light(523, 192)}${g}
+    <circle cx="480" cy="505" r="24" fill="#dc2626" stroke="#fff" stroke-width="4"/><text x="480" y="511" text-anchor="middle" font-size="15" font-weight="800" fill="#fff" font-family="Segoe UI, sans-serif">YOU</text>
+    <text x="530" y="512" font-size="17" font-weight="800" fill="#991b1b" font-family="Segoe UI, sans-serif">START ⬆</text>
+    <polyline class="trail" points="" fill="none" stroke="#2563eb" stroke-width="7" stroke-dasharray="1 13" stroke-linecap="round"/>
+    <text class="walker" x="480" y="515" text-anchor="middle" font-size="40" style="display:none">🚶🏾‍♂️</text>
+  </svg>`;
+}
+function wireMap(svg, onTap) {
+  $$('.bld', svg).forEach(g => g.addEventListener('click', () => onTap(g.dataset.p, g)));
+}
+function animateRoute(svg, pts, cb) {
+  const w = $('.walker', svg), tr = $('.trail', svg);
+  w.style.display = '';
+  const segs = []; let L = 0;
+  for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(d); L += d; }
+  const dur = Math.max(900, L * 5.5); let t0 = null, finished = false;
+  const finish = () => { if (finished) return; finished = true; const e = pts[pts.length - 1]; w.setAttribute('x', e[0]); w.setAttribute('y', e[1] + 14); tr.setAttribute('points', pts.map(q => q.join(',')).join(' ')); cb && cb(); };
+  setTimeout(() => { if (svg.isConnected) finish(); }, dur + 400);
+  function frame(t) {
+    if (!svg.isConnected || finished) return;
+    t0 = t0 || t; const p = Math.min(1, (t - t0) / dur); let d = p * L; const done = [pts[0]]; let cur = pts[0];
+    for (let i = 0; i < segs.length; i++) {
+      if (d <= segs[i]) { const f = segs[i] ? d / segs[i] : 1; cur = [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * f, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * f]; break; }
+      d -= segs[i]; done.push(pts[i + 1]); cur = pts[i + 1];
+    }
+    w.setAttribute('x', cur[0]); w.setAttribute('y', cur[1] + 14);
+    tr.setAttribute('points', [...done, cur].map(q => q.join(',')).join(' '));
+    if (p < 1) requestAnimationFrame(frame); else finish();
+  }
+  requestAnimationFrame(frame);
+}
+function resetWalker(svg) { const w = $('.walker', svg); w.style.display = 'none'; $('.trail', svg).setAttribute('points', ''); $$('.bld', svg).forEach(b => b.classList.remove('good', 'badp')); }
+
+/* =====================================================================
+   EXERCISE ENGINE
+   ===================================================================== */
+const PRAISE = ['Great!', 'Excellent!', 'Yes! 👏', 'Perfect!', 'Well done!', 'Super!', 'Amazing!'];
+const fillBlank = (prompt, opt) => prompt && /___/.test(prompt) ? strip(prompt).replace(/_{3,}/, strip(opt)) : null;
+
+const R = {};
+R.mc = (box, q, done) => {
+  const idx = q.opts.map((_, i) => i); const order = q.noShuffle ? idx : shuffle(idx);
+  const vis = typeof q.visual === 'function' ? q.visual() : (q.visual || '');
+  box.innerHTML = `${vis ? `<div class="split mapfirst"><div class="vis">${vis}</div><div>` : ''}
+    ${q.say ? `<div class="row" style="margin-bottom:8px"><button class="play big" data-say="${esc(q.say)}">🔊</button>${q.prompt ? '' : '<span class="hint">Listen. Tap the answer.</span>'}</div>` : ''}
+    ${q.prompt ? `<div class="prompt">${q.prompt}</div>` : ''}
+    <div class="opts ${q.icons ? 'iconopts' : (!vis && (q.opts.length <= 2 || q.two) ? 'two' : '')}">${order.map(i => `<button class="opt" data-i="${i}">${q.opts[i]}</button>`).join('')}</div>${vis ? '</div></div>' : ''}`;
+  if (q.say && q.auto !== false) setTimeout(() => speak(q.say), 350);
+  $$('.opt', box).forEach(b => b.onclick = () => {
+    const i = +b.dataset.i;
+    if (i === q.a) {
+      b.classList.add('right'); $$('.opt', box).forEach(x => x.disabled = true);
+      const full = q.full || fillBlank(q.prompt, q.opts[i]);
+      if (full) speak(full);
+      done(true, full);
+    } else { b.classList.add('wrong'); b.disabled = true; done(false); }
+  });
+};
+R.order = (box, q, done) => {
+  const tiles = q.tiles || q.s.split(' ');
+  const pool = shuffle(tiles.map((w, i) => ({ w, i })));
+  let ans = [];
+  box.innerHTML = `<div class="row" style="margin-bottom:10px"><button class="play" data-say="${esc(q.s)}" title="Hear it">🔊</button><span class="hint">Tap the words in the right order.</span></div>
+    <div class="tray ans"></div><div class="tray pool"></div>
+    <div class="row"><button class="btn ghost" data-act="undo">↺ Clear</button><button class="btn green" data-act="check" disabled>✔ Check</button></div>`;
+  const A = $('.tray.ans', box), Pl = $('.tray.pool', box), chk = $('[data-act=check]', box);
+  function draw() {
+    A.innerHTML = ans.map((t, k) => `<button class="tile" data-k="${k}">${esc(t.w)}</button>`).join('') || '<span class="hint">👆 …</span>';
+    Pl.innerHTML = pool.map(t => `<button class="tile ${ans.includes(t) ? 'used' : ''}" data-i="${t.i}">${esc(t.w)}</button>`).join('');
+    chk.disabled = ans.length !== tiles.length;
+    $$('.tile', Pl).forEach(b => b.onclick = () => { const t = pool.find(x => x.i == b.dataset.i); if (!ans.includes(t)) { ans.push(t); draw(); } });
+    $$('.tile', A).forEach(b => b.onclick = () => { ans.splice(+b.dataset.k, 1); draw(); });
+  }
+  $('[data-act=undo]', box).onclick = () => { ans = []; draw(); };
+  chk.onclick = () => {
+    if (ans.map(t => t.w).join(' ') === tiles.join(' ')) { chk.disabled = true; $$('button', box).forEach(b => b.disabled = true); speak(q.s); done(true, q.s); }
+    else { A.classList.remove('shake'); void A.offsetWidth; A.classList.add('shake'); done(false); }
+  };
+  draw();
+};
+R.wrong = (box, q, done) => {
+  const words = q.s.split(' ');
+  box.innerHTML = `<div class="hint">👆 Tap the <b>wrong</b> word.</div><div class="words">${words.map((w, i) => `<button data-i="${i}">${esc(w)}</button>`).join('')}</div><div class="fixed"></div>`;
+  $$('.words button', box).forEach(b => b.onclick = () => {
+    if (box.dataset.solved) return;
+    if (+b.dataset.i === q.w) {
+      box.dataset.solved = 1; b.classList.add('bad');
+      $('.fixed', box).innerHTML = `<div class="prompt" style="color:#047857">✔ ${esc(q.fix)}</div>`;
+      speak(q.fix); done(true, q.fix);
+    } else { b.classList.remove('nope'); void b.offsetWidth; b.classList.add('nope'); done(false); }
+  });
+};
+R.gap = (box, q, done) => {
+  const n = q.ans.length; const vals = Array(n).fill(null);
+  const bank = shuffle(q.ans.concat(q.extra || []).map((w, i) => ({ w, i })));
+  let parts = q.text.split('{}');
+  box.innerHTML = `${q.label ? `<div class="target" style="margin-bottom:8px">${q.label}</div>` : ''}<div class="gapline"></div><div class="bank"></div>
+    <div class="row"><button class="btn green" data-act="check" disabled>✔ Check</button></div>`;
+  const line = $('.gapline', box), bk = $('.bank', box), chk = $('[data-act=check]', box);
+  function draw() {
+    line.innerHTML = parts.map((p, k) => esc(p) + (k < n ? `<button class="gapslot" data-k="${k}">${vals[k] ? esc(vals[k].w) : ''}</button>` : '')).join('');
+    bk.innerHTML = bank.map(t => `<button class="tile ${vals.includes(t) ? 'used' : ''}" data-i="${t.i}">${esc(t.w)}</button>`).join('');
+    chk.disabled = vals.some(v => !v);
+    $$('.gapslot', line).forEach(b => b.onclick = () => { vals[+b.dataset.k] = null; draw(); });
+    $$('.tile', bk).forEach(b => b.onclick = () => { const t = bank.find(x => x.i == b.dataset.i); const k = vals.indexOf(null); if (k >= 0 && !vals.includes(t)) { vals[k] = t; draw(); } });
+  }
+  chk.onclick = () => {
+    const bad = vals.map((v, k) => v.w !== q.ans[k]);
+    if (!bad.some(Boolean)) {
+      const full = parts.map((p, k) => p + (k < n ? q.ans[k] : '')).join('');
+      $$('.gapslot', line).forEach(s => s.classList.add('ok')); $$('button', box).forEach(b => b.disabled = true);
+      speak(full); done(true, full);
+    } else {
+      $$('.gapslot', line).forEach((s, k) => bad[k] && s.classList.add('bad'));
+      done(false);
+      setTimeout(() => { bad.forEach((b, k) => b && (vals[k] = null)); draw(); }, 900);
+    }
+  };
+  draw();
+};
+R.map = (box, q, done) => {
+  box.innerHTML = `<div class="split mapfirst"><div>${townMap({ interactive: true })}</div><div>
+      ${q.say ? `<div class="row" style="margin-bottom:6px"><button class="play big" data-say="${esc(q.say)}">🔊</button>${q.hideText ? '<button class="btn ghost" data-act="show">👀 Show words</button>' : ''}</div>` : ''}
+      <div class="prompt ${q.hideText ? 'hidden' : ''}">${q.prompt}</div>
+      <div class="hint">👆 Tap the place on the map.</div><div class="bubble hidden"></div></div></div>`;
+  if (q.say) setTimeout(() => speak(q.say), 350);
+  const sb = $('[data-act=show]', box); if (sb) sb.onclick = () => { $('.prompt', box).classList.remove('hidden'); sb.remove(); };
+  const svg = $('svg', box);
+  wireMap(svg, (k, g) => {
+    if (box.dataset.solved) return;
+    const bub = $('.bubble', box); bub.classList.remove('hidden');
+    if (k === q.a) {
+      box.dataset.solved = 1; g.classList.add('good');
+      const line = `Yes! The ${P[k].n}.`;
+      bub.innerHTML = '✅ ' + esc(line);
+      if (q.walk) { speak(DIR[k]); animateRoute(svg, routePts(P[k].r, P[k].stop), () => done(true, DIR[k])); }
+      else { speak(DESC[k]); done(true, DESC[k]); }
+    } else {
+      g.classList.add('badp'); setTimeout(() => g.classList.remove('badp'), 900);
+      bub.innerHTML = '❌ ' + esc(`That's the ${P[k].n}. Try again!`); speak(`That's the ${P[k].n}.`); done(false);
+    }
+  });
+};
+R.build = (box, q, done) => {
+  const T = P[q.target];
+  const MID = [['', '— (no turn)'], ['L', 'Turn left at the traffic lights.'], ['R', 'Turn right at the traffic lights.'], ['N', 'Go past the traffic lights.']];
+  const END = [['left', "It's on the left."], ['right', "It's on the right."], ['end', "It's at the end of the road."]];
+  let mid = null, end = null;
+  box.innerHTML = `<div class="split mapfirst"><div>${townMap({ hl: [q.target] })}</div><div>
+    <div class="prompt">🙋🏽‍♀️ “Excuse me, where is the <span class="target">${T.e} ${T.n}</span>?”</div>
+    <div class="bstep"><div class="lbl">1 · Move</div><div class="chips"><span class="chip fixed">Go straight.</span></div></div>
+    <div class="bstep"><div class="lbl">2 · Turn?</div><div class="chips" data-g="mid">${MID.map(m => `<button class="chip" data-v="${m[0]}">${m[1]}</button>`).join('')}</div></div>
+    <div class="bstep"><div class="lbl">3 · Where</div><div class="chips" data-g="end">${END.map(m => `<button class="chip" data-v="${m[0]}">${m[1]}</button>`).join('')}</div></div>
+    <div class="sentence">Go straight.</div>
+    <div class="row"><button class="btn green" data-act="go" disabled>🚶🏾‍♂️ Go!</button></div>
+    <div class="bubble hidden"></div></div></div>`;
+  const svg = $('svg', box), sent = $('.sentence', box), go = $('[data-act=go]', box), bub = $('.bubble', box);
+  const text = () => ['Go straight.', mid && mid !== 'S' ? MID.find(m => m[0] === mid)[1] : '', end ? END.find(m => m[0] === end)[1] : ''].filter(Boolean).join(' ');
+  $$('.chips[data-g] .chip', box).forEach(c => c.onclick = () => {
+    if (box.dataset.solved) return;
+    const g = c.parentElement.dataset.g;
+    $$('.chip', c.parentElement).forEach(x => x.classList.remove('sel')); c.classList.add('sel');
+    if (g === 'mid') mid = c.dataset.v || 'S'; else end = c.dataset.v;
+    sent.textContent = text(); go.disabled = !(mid && end);
+  });
+  go.onclick = () => {
+    go.disabled = true; resetWalker(svg); speak(text());
+    const r = (mid === 'S' && end === 'end') ? 'N' : mid;
+    const match = Object.keys(P).filter(k => P[k].r === r && P[k].side === end);
+    const ok = r === T.r && end === T.side;
+    const dest = ok ? T.stop : (match.length ? P[match[0]].stop : ROUTE_END[r]);
+    animateRoute(svg, routePts(r, dest), () => {
+      bub.classList.remove('hidden');
+      if (ok) {
+        box.dataset.solved = 1; $(`.bld[data-p="${q.target}"]`, svg)?.classList.add('good');
+        bub.innerHTML = `✅ You found the ${esc(T.n)}!<br><span class="om" style="font-style:normal;color:#047857">${esc(DIR[q.target])}</span>`;
+        done(true, DIR[q.target]);
+      } else {
+        const where = match.length ? 'the ' + match.map(k => P[k].n).join(' / the ') : 'nowhere — there is no place there';
+        bub.innerHTML = `❌ Oops! That goes to <b>${esc(where)}</b>. Try again!`;
+        match.forEach(k => $(`.bld[data-p="${k}"]`, svg)?.classList.add('badp'));
+        done(false); go.disabled = false;
+      }
+    });
+  };
+};
+
+function Exercise(el, cfg) {
+  const qs = cfg.qs; let qi = 0, results = [], tried = false;
+  function show() {
+    tried = false;
+    el.innerHTML = `<div class="ex"><div class="exhead"><span class="qn">${cfg.label || 'Question'} ${qi + 1} / ${qs.length}</span><span class="dots">${qs.map((_, k) => `<i class="${results[k] === 1 ? 'ok' : results[k] === 0 ? 'meh' : ''} ${k === qi ? 'cur' : ''}"></i>`).join('')}</span></div><div class="qbody"></div><div class="fb"></div></div>`;
+    const q = qs[qi]; window.__q = q;
+    R[q.type](el.querySelector('.qbody'), q, answered);
+  }
+  function answered(ok, full) {
+    const fb = el.querySelector('.fb');
+    if (ok) {
+      results[qi] = tried ? 0 : 1; addXP(tried ? 2 : 10); sfx(true);
+      fb.innerHTML = `<div class="fbok"><span>✅ ${PRAISE[Math.floor(Math.random() * PRAISE.length)]}</span><button class="btn green nq">${qi + 1 < qs.length ? 'Next ▶' : 'Finish 🏁'}</button>${full && !/^yes!/i.test(full) ? `<div class="full say" data-say="${esc(full)}">🔊 ${esc(full)}</div>` : ''}</div>`;
+      fb.querySelector('.nq').onclick = () => { qi++; qi < qs.length ? show() : finish(); };
+      fb.querySelector('.nq').focus({ preventScroll: true });
+    } else {
+      tried = true; sfx(false);
+      fb.innerHTML = `<div class="fbno">❌ Try again!</div>`;
+    }
+  }
+  function finish() {
+    const good = results.filter(r => r === 1).length, pct = good / qs.length;
+    const stars = pct >= .9 ? 3 : pct >= .6 ? 2 : 1;
+    const prev = S.scores[cfg.id];
+    if (!prev || good > prev.good) S.scores[cfg.id] = { good, total: qs.length, stars, name: cfg.name };
+    save(); renderMenu(); if (stars === 3) confetti();
+    el.innerHTML = `<div class="ex result"><div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+      <h2>${stars === 3 ? 'Fantastic, Abdi!' : stars === 2 ? 'Good job, Abdi!' : 'Keep going, Abdi!'}</h2>
+      <p style="font-size:20px">${good} / ${qs.length} right the first time.</p>
+      <div class="row" style="justify-content:center"><button class="btn ghost" data-act="again">↺ Try again</button>${cfg.after === false ? '' : '<button class="btn green" data-act="next">Next step ▶</button>'}</div></div>`;
+    $('[data-act=again]', el).onclick = () => { qi = 0; results = []; if (cfg.reshuffle) cfg.reshuffle(); show(); };
+    const n = $('[data-act=next]', el); if (n) n.onclick = () => go(S.step + 1);
+    cfg.onDone && cfg.onDone(good);
+  }
+  show();
+}
+
+/* =====================================================================
+   QUESTION BANKS
+   ===================================================================== */
+const PHRASE = { straight: 'Go straight.', left: 'Turn left.', right: 'Turn right.', stop: 'Stop.', past: 'Go past the bakery.' };
+function listenIconQ(kind, say) {
+  const others = shuffle(KINDS.filter(k => k !== kind)).slice(0, 3);
+  return { type: 'mc', say, opts: [kind, ...others].map(icon), a: 0, icons: true, full: say };
+}
+function picQ(kind) {
+  const others = shuffle(KINDS.filter(k => k !== kind)).slice(0, 2);
+  return { type: 'mc', visual: `<div class="bigicon">${icon(kind)}</div>`, prompt: 'What is it?', opts: [kind, ...others].map(k => PHRASE[k]), a: 0, full: PHRASE[kind] };
+}
+const BANK = {
+  exA: () => shuffle([
+    listenIconQ('left', 'Turn left at the traffic lights.'), listenIconQ('straight', 'Go straight.'), listenIconQ('right', 'Turn right at the bank.'),
+    listenIconQ('stop', 'Stop here, please.'), listenIconQ('past', 'Go past the bakery.'), listenIconQ('right', 'Turn right.'), listenIconQ('left', 'Turn left at the café.')
+  ]),
+  exB: () => shuffle(['straight', 'left', 'right', 'stop', 'past', 'left'].map(picQ)),
+  exC: () => [
+    { type: 'mc', visual: () => shopStreet(['cafe', 'bank']), prompt: 'The café is ___ the bank.', opts: ['next to', 'opposite'], a: 0 },
+    { type: 'mc', visual: () => shopStreet(['park', 'bank']), prompt: 'The park is ___ the bank.', opts: ['next to', 'opposite'], a: 1 },
+    { type: 'mc', visual: () => shopStreet(['bakery']), prompt: 'The bakery is ___.', opts: ['on the corner', 'in between'], a: 0 },
+    { type: 'mc', visual: () => shopStreet(['cafe']), prompt: 'The café is ___ the bank and the bakery.', opts: ['in between', 'opposite', 'on the corner'], a: 0 },
+    { type: 'mc', visual: () => shopStreet(['gym', 'cafe']), prompt: 'The gym is ___ the café.', opts: ['opposite', 'next to', 'on the corner'], a: 0 },
+    { type: 'mc', visual: () => shopStreet(['hotel', 'gym']), prompt: 'The hotel is ___ the gym.', opts: ['next to', 'opposite'], a: 0 },
+    { type: 'mc', visual: () => shopStreet(['gym']), prompt: 'The gym is ___ the park and the hotel.', opts: ['in between', 'opposite', 'on the corner'], a: 0 },
+    { type: 'mc', visual: () => shopStreet([]), prompt: 'Where is the hotel?', opts: ["It's opposite the bakery.", "It's next to the bank.", "It's opposite the café."], a: 0 }
+  ],
+  exD: () => shuffle([
+    ['The bank is next to the café.', 0], ['The park is opposite the gym.', 1], ['The bakery is on the corner.', 0],
+    ['The hotel is opposite the bakery.', 0], ['The café is in between the park and the gym.', 1], ['The gym is next to the hotel.', 0]
+  ]).map(([s, a]) => ({ type: 'mc', visual: () => shopStreet([]), say: s, prompt: '<span class="hint">🔊 Listen. True or false?</span>', opts: ['✅ True', '❌ False'], a, noShuffle: true, full: s + (a ? ' — No!' : ' — Yes!') })),
+  exE: () => [
+    { type: 'order', s: 'Excuse me, where is the bank?', tiles: ['Excuse me,', 'where', 'is', 'the bank?'] },
+    { type: 'order', s: 'Turn left at the traffic lights.', tiles: ['Turn', 'left', 'at', 'the traffic lights.'] },
+    { type: 'order', s: "It's on the right.", tiles: ["It's", 'on', 'the', 'right.'] },
+    { type: 'order', s: 'Go past the hospital.', tiles: ['Go', 'past', 'the', 'hospital.'] },
+    { type: 'order', s: 'The café is opposite the bus stop.', tiles: ['The café', 'is', 'opposite', 'the bus stop.'] },
+    { type: 'order', s: 'Is it far?', tiles: ['Is', 'it', 'far?'] },
+    { type: 'order', s: 'The pharmacy is next to the library.', tiles: ['The pharmacy', 'is', 'next', 'to', 'the library.'] },
+    { type: 'order', s: "No, it's near. Two minutes.", tiles: ['No,', "it's", 'near.', 'Two', 'minutes.'] }
+  ],
+  exF: () => [
+    { type: 'wrong', s: 'It is in the right.', w: 2, fix: 'It is on the right.' },
+    { type: 'mc', prompt: 'Which one is correct? ✔', opts: ['Excuse me, where is the bank?', 'Excuse me, where is bank?'], a: 0 },
+    { type: 'wrong', s: 'Turn left in the traffic lights.', w: 2, fix: 'Turn left at the traffic lights.' },
+    { type: 'wrong', s: 'The café is next of the bank.', w: 4, fix: 'The café is next to the bank.' },
+    { type: 'mc', prompt: 'Which one is correct? ✔', opts: ['Go straight. Turn left.', 'Go left straight.'], a: 0 },
+    { type: 'wrong', s: 'Where are the hospital?', w: 1, fix: 'Where is the hospital?' },
+    { type: 'wrong', s: 'The pharmacy is in between the library or the school.', w: 7, fix: 'The pharmacy is in between the library and the school.' },
+    { type: 'mc', prompt: 'Which one is correct? ✔', opts: ["It's at the end of the road.", "It's in the end of road."], a: 0 }
+  ],
+  exMap: () => shuffle(['cinema', 'hospital', 'pharmacy', 'busstop', 'market', 'park', 'supermarket']).map(k => ({ type: 'map', a: k, say: `Where is the ${P[k].n}?`, prompt: `Where is the <b>${P[k].e} ${P[k].n}</b>?` })),
+  exG: () => [
+    { type: 'mc', visual: () => townMap({ hl: ['pharmacy'] }), prompt: 'The pharmacy is ___ the library and the school.', opts: ['in between', 'opposite', 'on the corner'], a: 0 },
+    { type: 'mc', visual: () => townMap({ hl: ['bank', 'supermarket'] }), prompt: 'The bank is ___ the supermarket.', opts: ['opposite', 'next to'], a: 0 },
+    { type: 'mc', visual: () => townMap({ hl: ['market', 'hospital'] }), prompt: 'The market is ___ the hospital.', opts: ['next to', 'opposite'], a: 0 },
+    { type: 'mc', visual: () => townMap({ hl: ['hospital', 'library'] }), prompt: 'The hospital is ___ the library.', opts: ['opposite', 'in between', 'next to'], a: 0 },
+    { type: 'mc', visual: () => townMap({ hl: ['cafe'] }), prompt: 'The café is ___.', opts: ['on the corner', 'at the end of the road'], a: 0 },
+    { type: 'mc', visual: () => townMap({ hl: ['park'] }), prompt: 'The park is ___.', opts: ['at the end of the road', 'next to the bank', 'on the corner'], a: 0 },
+    { type: 'mc', visual: () => townMap({ hl: ['restaurant', 'cafe'] }), prompt: 'The restaurant is ___ the café.', opts: ['next to', 'opposite'], a: 0 },
+    { type: 'mc', visual: () => townMap({ hl: ['busstop'] }), prompt: 'Where is the bus stop?', opts: ["It's opposite the café.", "It's next to the bank.", "It's at the end of the road."], a: 0 }
+  ],
+  exH: () => shuffle([
+    ['The bank is opposite the supermarket.', 0], ['The café is on the corner.', 0], ['The hospital is next to the cinema.', 1],
+    ['The pharmacy is in between the library and the school.', 0], ['The park is at the end of the road.', 0], ['The bus stop is opposite the hospital.', 1],
+    ['The school is next to the market.', 1], ['The library is opposite the hospital.', 0]
+  ]).map(([s, a]) => ({ type: 'mc', visual: () => townMap(), say: s, prompt: s, opts: ['✅ True', '❌ False'], a, noShuffle: true, full: s + (a ? ' — False!' : ' — True!') })),
+  exI: () => ['library', 'restaurant', 'school', 'park', 'market', 'supermarket'].map(k => ({ type: 'map', a: k, walk: true, say: DIR[k], prompt: `<span class="hint">Start at YOU. Read and follow:</span><br>${DIR[k]}` })),
+  exJ: () => shuffle(['cinema', 'hospital', 'pharmacy', 'busstop', 'bank']).map(k => ({ type: 'map', a: k, walk: true, say: DIR[k], hideText: true, prompt: DIR[k] })),
+  exK: () => [
+    { type: 'gap', label: '🎬 the cinema', text: "Go {}. Turn {} {} the traffic lights. It's on the right.", ans: ['straight', 'right', 'at'], extra: ['left', 'in'] },
+    { type: 'gap', label: '🧺 the market', text: "Go straight. Turn {} at the traffic lights. It's on the right, {} the hospital.", ans: ['left', 'next to'], extra: ['right', 'opposite'] },
+    { type: 'gap', label: '🛒 the supermarket', text: "Go straight. It's on the {}, {} the bank.", ans: ['right', 'opposite'], extra: ['left', 'next to'] },
+    { type: 'gap', label: '🏥 the hospital', text: "Go straight. Go {} the traffic lights. It's on the left, on the {}.", ans: ['past', 'corner'], extra: ['at', 'right'] },
+    { type: 'gap', label: '💊 the pharmacy', text: "Go straight. Turn right at the traffic lights. It's {} the library {} the school.", ans: ['in between', 'and'], extra: ['opposite', 'or'] },
+    { type: 'gap', label: '🙋🏾‍♂️ asking', text: 'Excuse me, {} is {} park? Is it {}?', ans: ['where', 'the', 'far'], extra: ['what', 'a'] }
+  ],
+  exL: () => shuffle(['cinema', 'market', 'restaurant', 'library', 'hospital', 'park', 'supermarket']).map(k => ({ type: 'build', target: k }))
+};
+function dialogueQs() {
+  return [
+    { type: 'mc', prompt: 'Where does Abdi want to go?', opts: ['the pharmacy', 'the hospital', 'the bank'], a: 0, full: 'He wants to go to the pharmacy.' },
+    { type: 'mc', prompt: 'At the traffic lights, turn ___.', opts: ['right', 'left'], a: 0 },
+    { type: 'mc', prompt: 'The pharmacy is on the ___.', opts: ['left', 'right'], a: 0 },
+    { type: 'mc', prompt: 'It is next to the ___.', opts: ['library', 'school', 'cinema'], a: 0 },
+    { type: 'mc', prompt: 'Is it far?', opts: ["No, it's near. Two minutes.", "Yes, it's far."], a: 0 }
+  ];
+}
+
+/* =====================================================================
+   STEPS
+   ===================================================================== */
+const C = { warm: '#ea580c', vocab: '#2563eb', prac: '#059669', lang: '#0d9488', map: '#0891b2', read: '#7c3aed', speak: '#db2777', rev: '#475569' };
+function head(tag, color, title, instr, tip) {
+  return `<div class="stephead"><span class="tag" style="background:${color}">${tag}</span><h1>${title}</h1></div>${tip ? `<p class="tip">${tip}</p>` : ''}${instr ? `<p class="instr">${instr}</p>` : ''}`;
+}
+function exStep(id, name, tag, title, instr, tip, bankKey, extra = {}) {
+  return {
+    id, name, icon: extra.icon || '✏️', render(el) {
+      el.innerHTML = head(tag, extra.color || C.prac, title, instr, tip) + (extra.top || '') + '<div class="exw"></div>';
+      const cfg = { id, name, qs: BANK[bankKey](), ...extra.cfg };
+      cfg.reshuffle = () => { cfg.qs.splice(0, cfg.qs.length, ...BANK[bankKey]()); };
+      Exercise($('.exw', el), cfg);
+    }
+  };
+}
+function vocabCards(list) {
+  return `<div class="vgrid">${list.map((v, i) => `<div class="vcard" data-i="${i}">
+      <img src="images/${v.img}" alt="${esc(v.en)}" data-say="${esc(v.en)}">
+      <div class="t"><div class="en say" data-say="${esc(v.en)}">${v.en}</div><div class="om">${v.om}</div><div class="eg say" data-say="${esc(v.eg)}">“${v.eg}”</div>
+      <div class="heard"></div>
+      <div class="acts"><button data-say="${esc(v.en)}" title="Listen">🔊</button><button class="slowb" title="Slow">🐢</button><button class="mic" title="Say it">🎤</button></div></div></div>`).join('')}</div>`;
+}
+function wireVocab(el, list) {
+  $$('.vcard', el).forEach(c => {
+    const v = list[+c.dataset.i];
+    $('.slowb', c).onclick = () => speak(v.eg, { rate: .62 });
+    $('.mic', c).onclick = e => sayCheck(v.en, e.currentTarget, $('.heard', c), () => c.classList.add('said'));
+  });
+}
+const V1 = [
+  { en: 'Go straight', om: 'Qajeelaa deemi', eg: 'Go straight.', img: '03-go-forward.jpg' },
+  { en: 'Turn left', om: 'Gara bitaatti gori', eg: 'Turn left at the bank.', img: '06-turn-left.jpg' },
+  { en: 'Turn right', om: 'Gara mirgaatti gori', eg: 'Turn right at the café.', img: '05-turn-right.jpg' },
+  { en: 'Go past', om: 'Biratti darbi', eg: 'Go past the bakery.', img: '20-go-past.jpg' },
+  { en: 'Stop', om: 'Dhaabbadhu', eg: 'Stop here.', img: '09-stop.jpg' },
+  { en: 'Traffic lights', om: 'Ibsaa tiraafikaa', eg: 'Turn left at the traffic lights.', img: '23-traffic-lights.jpg' }
+];
+const V2 = [
+  { en: 'on the left', om: 'Gara bitaa', eg: "It's on the left.", img: '12-left-hand-side.jpg' },
+  { en: 'on the right', om: 'Gara mirgaa', eg: "It's on the right.", img: '13-right-hand-side.jpg' },
+  { en: 'next to', om: 'Cinaa', eg: 'The café is next to the bookshop.', img: '14-next-to.jpg' },
+  { en: 'opposite', om: 'Fuullee', eg: 'The library is opposite the café.', img: '16-opposite.jpg' },
+  { en: 'in between', om: 'Gidduu', eg: 'The café is in between the bank and the library.', img: '15-in-between.jpg' },
+  { en: 'on the corner', om: 'Golee irratti', eg: 'The bakery is on the corner.', img: '19-on-the-corner.jpg' },
+  { en: 'at the end of the road', om: 'Dhuma daandii', eg: 'The park is at the end of the road.', img: '11-end-of-the-road.jpg' },
+  { en: 'near / far', om: 'Dhihoo / Fagoo', eg: "Is it far? No, it's near.", img: '17-nearby.jpg' }
+];
+
+const STEPS = [
+  { id: 'welcome', name: 'Welcome', icon: '👋', render(el) {
+    el.innerHTML = `<div class="hero"><div>
+        <span class="pill">🇬🇧 English A1</span><span class="pill">🇪🇹 Afaan Oromoo help</span>
+        <h1>Where is the bank? <br>Directions in Town</h1>
+        <p style="font-size:20px; color:#cbd5e1; margin:0 0 6px">Ask for a place. Give easy directions.</p>
+        <p class="om" style="font-size:18px; margin:0 0 16px">Dhiifama, ... eessa jira?</p>
+        <div class="row"><button class="btn green" id="startBtn">▶ Start</button><button class="btn ghost" data-say="Hello Abdi! Today we learn directions. Where is the bank? Let's go!">🔊 Listen</button></div>
+      </div><img src="images/01-where-is.jpg" alt=""></div>
+      <div class="goals">
+        <div class="goal">🙋🏾‍♂️<b>1. Ask</b>Ask for a place in town.<div class="gex say" data-say="Excuse me, where is the bank?">“Excuse me, where is <u>the</u> bank?”</div></div>
+        <div class="goal">🧭<b>2. Give directions</b>Say the way in 2–3 short steps.<div class="gex say" data-say="Go straight. Turn left at the traffic lights.">“Go straight. Turn left at the traffic lights.”</div></div>
+        <div class="goal">📍<b>3. Say where it is</b>on the left, next to, opposite…<div class="gex say" data-say="It's on the right, next to the café.">“It’s on the right, next to the café.”</div></div>
+      </div>
+      <p class="hint" style="margin-top:14px">🔊 Tap any blue-dotted words to hear them · 🐢 = slow voice · 🇪🇹 = show/hide Afaan Oromoo · 🎤 = say it (Chrome)</p>`;
+    $('#startBtn').onclick = () => go(1);
+  } },
+
+  { id: 'warm', name: 'Warm-up', icon: '☕', render(el) {
+    const Q = [
+      ['Is there a café near your home?', ['Yes, there is.', "No, there isn't."]],
+      ['Where do you buy food?', ['I go to the market.', 'I go to the supermarket.', 'I go to a small shop.']],
+      ['Do you walk or take the bus?', ['I walk.', 'I take the bus.', 'I take a taxi.']],
+      ['Is the market near or far?', ["It's near.", "It's far."]]
+    ];
+    el.innerHTML = head('Warm-up', C.warm, 'Let’s talk: your town 🏘️', '🔊 Listen to the question. Tap <b>your</b> answer and say it.', 'Give 5 seconds thinking time. After he taps, ask a follow-up: “Why?” “How long?”') +
+      `<div class="split"><div style="display:grid; gap:12px">${Q.map((q, i) => `<div class="card"><div class="row" style="margin-bottom:8px"><button class="play" data-say="${esc(q[0])}">🔊</button><b style="font-size:21px">${q[0]}</b></div><div class="chips" data-q="${i}">${q[1].map(a => `<button class="chip" data-say="${esc(a)}">${a}</button>`).join('')}</div></div>`).join('')}</div>
+      <div style="display:grid; gap:12px; grid-template-columns:1fr 1fr">${[['17-nearby.jpg', 'near', 'Dhihoo'], ['18-far-away.jpg', 'far', 'Fagoo']].map(v => `<div class="vcard"><img src="images/${v[0]}" data-say="${v[1]}"><div class="t"><div class="en say" data-say="${v[1]}">${v[1]}</div><div class="om">${v[2]}</div></div></div>`).join('')}</div></div>`;
+    $$('.chips[data-q] .chip', el).forEach(c => c.addEventListener('click', () => { $$('.chip', c.parentElement).forEach(x => x.classList.remove('sel')); c.classList.add('sel'); addXP(2); }));
+  } },
+
+  { id: 'v1', name: 'Words 1: How to move', icon: '🧭', render(el) {
+    el.innerHTML = head('Vocabulary 1', C.vocab, 'How to move 🧭', 'Tap a picture to hear it. Say it 2 times. Show the move with your hand ✋. Tap 🎤 to check your voice.', 'TPR: you do the gesture, Abdi says the phrase. Then swap.') + vocabCards(V1);
+    wireVocab(el, V1);
+  } },
+  exStep('exA', 'Listen & tap the arrow', 'Exercise 1', '👂 Listen and tap the picture', '🔊 Listen. Tap the right picture.', 'Play 🐢 slow first time if needed.', 'exA', { icon: '👂' }),
+  exStep('exB', 'Picture → words', 'Exercise 2', '👀 Look and choose the words', null, 'After each answer Abdi reads the sentence aloud.', 'exB', { icon: '🖼️' }),
+
+  { id: 'v2', name: 'Words 2: Where is it?', icon: '📍', render(el) {
+    el.innerHTML = head('Vocabulary 2', C.vocab, 'Where is it? 📍', 'Tap to hear. Read the example. Tap 🎤 and say it.', 'Point at a picture, Abdi says the phrase. Then hide the words (🇪🇹 off) and point again.') + vocabCards(V2);
+    wireVocab(el, V2);
+  } },
+  exStep('exC', 'Shop street', 'Exercise 3', '🏪 Look at the street. Choose.', 'Look at the <b>blue</b> buildings.', 'Ask: “Where is the hotel?” after the exercise — free answer.', 'exC', { icon: '🏪' }),
+  exStep('exD', 'Listen: true or false', 'Exercise 4', '👂 Listen: true or false?', 'Look at the street. Listen. Is it true?', null, 'exD', { icon: '👂' }),
+
+  { id: 'lang', name: 'Ask → answer (3 steps)', icon: '💬', render(el) {
+    const rules = [['where is bank?', 'where is <u>the</u> bank?'], ['turn left in the lights', 'turn left <u>at</u> the lights'], ['in the right', '<u>on</u> the right'], ['next the café', 'next <u>to</u> the café']];
+    el.innerHTML = head('Language', C.lang, 'Ask → answer in 3 steps 💬', 'Tap each line to hear it. Say it 2 times.', 'Drill the question first. Then Abdi gives the 3 steps for a place you choose on the map.') +
+      `<div class="lf"><div class="lfp" style="background:#f0fdfa; border:2px solid #99f6e4"><h3 style="color:#0f766e">🙋🏾‍♂️ Ask</h3>
+        <div class="lfl say" data-say="Excuse me, where is the bank?">Excuse me, where is the bank?</div><div class="om">Dhiifama, baankiin eessa jira?</div>
+        <div class="lfl say" data-say="Is it far?">Is it far?</div><div class="om">Fagoo dha?</div>
+        <div class="lfl say" data-say="Thank you!">Thank you!</div><div class="om">Galatoomi!</div></div>
+      <div class="lfp" style="background:#f8fafc; border:2px solid #e2e8f0"><h3 style="color:#334155">🧭 Answer</h3>
+        <div class="stp"><span class="n">1</span><div><div class="w">Move</div><div class="lfl say" data-say="Go straight.">Go straight.</div></div></div>
+        <div class="stp"><span class="n">2</span><div><div class="w">Turn</div><div class="lfl say" data-say="Turn left at the traffic lights.">Turn left <span style="background:#ccfbf1">at the traffic lights</span>.</div></div></div>
+        <div class="stp"><span class="n">3</span><div><div class="w">Where</div><div class="lfl say" data-say="It's on the right, next to the café.">It’s on the right, <span style="background:#ccfbf1">next to</span> the café.</div></div></div>
+        <div class="stp"><span class="n" style="background:#64748b">+</span><div><div class="lfl say" data-say="No, it's near. You're welcome.">No, it’s near. · You’re welcome.</div></div></div></div></div>
+      <h3 style="margin:18px 0 0">⚠️ Careful! Tap “Fix it”.</h3>
+      <div class="rules">${rules.map(r => `<div class="rule"><div class="bad">✗ ${r[0]}</div><div class="good hidden say" data-say="${esc(strip(r[1]))}">✔ ${r[1]}</div><button>Fix it ✨</button></div>`).join('')}</div>`;
+    $$('.rule button', el).forEach(b => b.onclick = () => { const g = b.previousElementSibling; g.classList.remove('hidden'); speak(strip(g.textContent.slice(1))); b.remove(); addXP(2); });
+  } },
+  exStep('exE', 'Sentence builder', 'Exercise 5', '🧱 Put the words in order', null, 'Abdi says the full sentence after each one.', 'exE', { icon: '🧱' }),
+  exStep('exF', 'Find the mistake', 'Exercise 6', '🔍 Find the mistake', 'These are real mistakes. Can you find them?', 'These come from Abdi’s earlier lessons — praise every fix.', 'exF', { icon: '🔍' }),
+
+  { id: 'mapx', name: 'Our town map', icon: '🗺️', render(el) {
+    el.innerHTML = head('Town map', C.map, 'Our town 🗺️ — explore!', 'Tap the buildings. Listen. Then do the mission below.', 'Name a place; Abdi taps it and says one “where” sentence (next to / opposite).') +
+      `<div class="split mapfirst"><div id="xmap">${townMap({ interactive: true })}</div><div><div class="bubble" id="xb">👆 Tap a building!</div>
+      <p class="hint" style="margin-top:10px">You are at <b style="color:#dc2626">START</b>. You look up ⬆.</p></div></div>
+      <h2 style="margin:20px 0 10px">🎯 Mission: find the places</h2><div class="exw"></div>`;
+    const seen = new Set();
+    wireMap($('#xmap svg'), (k, g) => {
+      speak(DESC[k]); $('#xb').innerHTML = `${P[k].e} ${esc(DESC[k])}`;
+      $$('#xmap .bld').forEach(b => b.classList.remove('hl')); g.classList.add('hl');
+      if (!seen.has(k)) { seen.add(k); addXP(1); }
+    });
+    const cfg = { id: 'exMap', name: 'Map mission', qs: BANK.exMap(), label: 'Find' };
+    cfg.reshuffle = () => cfg.qs.splice(0, cfg.qs.length, ...BANK.exMap());
+    Exercise($('.exw', el), cfg);
+  } },
+  exStep('exG', 'Map: where is it?', 'Exercise 7', '📍 Look at the map. Choose.', 'Look at the <b>blue</b> buildings.', null, 'exG', { icon: '📍', color: C.map }),
+  exStep('exH', 'Map: true or false', 'Exercise 8', '✅❌ True or false?', 'Listen and look at the map.', 'For every “False”, Abdi says the correct sentence.', 'exH', { icon: '✅', color: C.map }),
+
+  { id: 'dlg', name: 'Dialogue', icon: '🎭', render(el) {
+    const L = [
+      ['a', 'Excuse me, where is the pharmacy?'], ['b', 'Go straight. Turn right at the traffic lights.'], ['a', 'Turn right?'],
+      ['b', "Yes. It's on the left, next to the library."], ['a', 'Is it far?'], ['b', "No, it's near. Two minutes."], ['a', 'Thank you!'], ['b', "You're welcome."]
+    ];
+    el.innerHTML = head('Read & listen', C.read, 'Abdi asks for directions 🎭', '1) ▶ Listen to everything. 2) 🎭 Be Abdi: say his lines. 3) Answer the questions.', 'Second time: role-play mode — Abdi says his lines, then swap (Abdi = the woman).') +
+      `<div class="split"><div class="card">
+        <div class="row" style="margin-bottom:12px"><button class="btn" id="playAll">▶ Listen</button><button class="btn pink" id="roleBtn">🎭 I am Abdi</button><button class="btn ghost" id="routeBtn">🚶🏾‍♂️ Show the route</button></div>
+        <div class="dl">${L.map((l, i) => `<span class="who ${l[0]}">${l[0] === 'a' ? 'Abdi' : 'Woman'}:</span><span class="line" data-i="${i}">${l[1]}</span>`).join('')}</div></div>
+        <div>${townMap({ hl: [] })}</div></div>
+      <h2 style="margin:20px 0 10px">❓ Questions</h2><div class="exw"></div>`;
+    const lines = $$('.dl .line', el); let role = false;
+    function drawLines() { lines.forEach((ln, i) => { const a = L[i][0] === 'a'; ln.classList.toggle('mask', role && a); ln.textContent = role && a ? '🎤 Your turn! (tap to see)' : L[i][1]; }); }
+    lines.forEach((ln, i) => ln.onclick = () => { if (ln.classList.contains('mask')) { ln.classList.remove('mask'); ln.textContent = L[i][1]; } speak(L[i][1], { pitch: L[i][0] === 'a' ? .85 : 1.25 }); });
+    $('#playAll').onclick = () => {
+      let i = 0; const next = () => { lines.forEach(x => x.classList.remove('now')); if (i >= L.length || !el.isConnected) return; const ln = lines[i]; ln.classList.add('now'); const isA = L[i][0] === 'a';
+        if (role && isA) { i++; setTimeout(next, 3200); return; }
+        speak(L[i][1], { pitch: isA ? .85 : 1.25, onend: () => { i++; setTimeout(next, 450); } }); };
+      next();
+    };
+    $('#roleBtn').onclick = () => { role = !role; $('#roleBtn').textContent = role ? '📖 Show all lines' : '🎭 I am Abdi'; drawLines(); };
+    $('#routeBtn').onclick = () => { const svg = $('.split svg', el); resetWalker(svg); animateRoute(svg, routePts('R', P.pharmacy.stop), () => $('.bld[data-p="pharmacy"]', svg).classList.add('good')); };
+    Exercise($('.exw', el), { id: 'dlgQ', name: 'Dialogue questions', qs: dialogueQs() });
+  } },
+
+  exStep('exI', 'Follow the directions', 'Exercise 9', '🚶🏾‍♂️ Follow the directions', 'Read (and listen). Where do you go? Tap the place.', 'Read the directions aloud slowly first; then Abdi reads them.', 'exI', { icon: '🚶🏾‍♂️', color: C.map }),
+  exStep('exJ', 'Listen & find', 'Exercise 10', '👂 Listen only — where is it?', 'No words this time! Listen and tap the place. (👀 = help)', 'Harder: listening only. Use 🐢 if needed.', 'exJ', { icon: '👂', color: C.map }),
+  exStep('exK', 'Complete the directions', 'Exercise 11', '🧩 Complete the directions', 'Tap a word to put it in the gap. Tap a gap to remove a word.', null, 'exK', { icon: '🧩', top: `<details class="card" style="margin-bottom:12px"><summary style="font-weight:800; cursor:pointer">🗺️ Show the map</summary><div style="margin-top:10px">${townMap()}</div></details>` }),
+  exStep('exL', 'Be the GPS!', 'Exercise 12', '📡 Be the GPS!', 'Someone asks you. Build the directions. Then press <b>Go!</b> — does the walker arrive?', 'After each one, Abdi says the full directions without looking.', 'exL', { icon: '📡', color: C.speak }),
+
+  { id: 'role', name: 'Roleplay', icon: '🗣️', render(el) {
+    const A = ['bank', 'cinema', 'park'], B = ['market', 'library', 'busstop'];
+    el.innerHTML = head('Speaking', C.speak, 'Roleplay: in our town 🗣️', 'Round 1: you ask Lewis. Round 2: Lewis asks you — you answer in 3 steps.', 'Make one mistake on purpose in Round 1 (“Turn right!” when it is left). Abdi must catch it.') +
+      `<div class="split mapfirst"><div id="rmap">${townMap({ interactive: true })}</div><div class="rpgrid">
+        <div class="rpc a"><h3>Round 1 · Abdi asks</h3>${A.map(k => `<div class="dest">${P[k].e} <span class="say" data-say="Excuse me, where is the ${P[k].n}?">“Excuse me, where is the ${P[k].n}?”</span></div>`).join('')}</div>
+        <div class="rpc b"><h3>Round 2 · Abdi answers</h3>${B.map(k => `<div class="dest">${P[k].e} the ${P[k].n} <button class="btn ghost" style="min-height:40px;padding:6px 12px;font-size:16px" data-k="${k}">👀 Check my answer</button><div class="model hidden"></div></div>`).join('')}</div>
+        <div class="card" style="background:#fefce8; border-color:#fde68a"><b>💬 Useful</b><div class="chips" style="margin-top:8px">${['Sorry, again please?', 'Turn left or right?', 'Is it far?', 'Thank you!', "You're welcome."].map(p => `<button class="chip" data-say="${esc(p)}">${p}</button>`).join('')}</div></div>
+      </div></div>`;
+    const svg = $('#rmap svg');
+    wireMap(svg, k => { speak(DESC[k]); });
+    $$('[data-k]', el).forEach(b => b.onclick = () => {
+      const k = b.dataset.k, m = b.nextElementSibling; m.classList.remove('hidden'); m.textContent = '✔ ' + DIR[k]; speak(DIR[k]); addXP(3);
+      resetWalker(svg); animateRoute(svg, routePts(P[k].r, P[k].stop), () => $(`.bld[data-p="${k}"]`, svg).classList.add('good'));
+    });
+  } },
+
+  { id: 'mytown', name: 'My directions', icon: '🏠', render(el) {
+    el.innerHTML = head('Real life', C.speak, 'From my home 🏠', 'Imagine Lewis is outside your house. Make your directions. Listen. Then say them!', 'Ask about his real street in Ethiopia. Type a landmark he names (a shop, a mosque, a church, a school…).') +
+      `<div class="split"><div class="card form">
+        <div><label>Place</label><select id="f-place">${['café', 'market', 'bus stop', 'shop', 'school', 'hospital', 'park'].map(p => `<option>${p}</option>`).join('')}</select></div>
+        <div><label>Step 1</label><select id="f-1"><option>Go straight.</option><option>Turn left.</option><option>Turn right.</option></select></div>
+        <div><label>Step 2</label><select id="f-2"><option value="">(nothing)</option><option>Turn left at the</option><option>Turn right at the</option><option>Go past the</option></select>
+          <input id="f-2b" placeholder="traffic lights / school / big shop…" style="margin-top:6px"></div>
+        <div><label>Step 3</label><select id="f-3"><option>It's on the left</option><option>It's on the right</option><option>It's at the end of the road</option></select></div>
+        <div><label>Extra (optional)</label><select id="f-4"><option value="">(nothing)</option><option>next to the</option><option>opposite the</option></select><input id="f-4b" placeholder="bank / mosque / church / school…" style="margin-top:6px"></div>
+        <div><label>Near or far?</label><select id="f-5"><option>It's near.</option><option>It's far.</option></select></div>
+      </div><div>
+        <div class="card"><div class="hint">Lewis: “Excuse me, Abdi. Where is the <span id="f-pl">café</span>?”</div><div class="sentence" id="f-out" style="margin-top:10px"></div>
+        <div class="row"><button class="btn" id="f-play">🔊 Listen</button><button class="btn ghost" id="f-slow">🐢 Slow</button><button class="btn pink" id="f-mic">🎤</button><button class="btn green" id="f-save">💾 Save</button></div><div class="heard" id="f-heard" style="margin-top:8px"></div></div>
+        <div class="card" style="margin-top:12px"><b>✏️ Draw it!</b> In Preply, draw your street on the whiteboard and show the way.</div>
+      </div></div>`;
+    const ids = ['f-place', 'f-1', 'f-2', 'f-2b', 'f-3', 'f-4', 'f-4b', 'f-5'];
+    const v = id => $('#' + id).value.trim();
+    function build() {
+      $('#f-pl').textContent = v('f-place');
+      let s = v('f-1');
+      if (v('f-2')) s += ' ' + v('f-2') + ' ' + (v('f-2b') || '___') + '.';
+      let s3 = v('f-3'); if (v('f-4')) s3 += ', ' + v('f-4') + ' ' + (v('f-4b') || '___'); s += ' ' + s3 + '. ' + v('f-5');
+      $('#f-out').textContent = s; return s;
+    }
+    ids.forEach(id => $('#' + id).addEventListener('input', build)); build();
+    $('#f-play').onclick = () => speak(build()); $('#f-slow').onclick = () => speak(build(), { rate: .62 });
+    $('#f-mic').onclick = e => sayCheck(build(), e.currentTarget, $('#f-heard'));
+    $('#f-save').onclick = () => { S.mytown = `Where is the ${v('f-place')}? ${build()}`; save(); addXP(10); sfx(true); toast('💾 Saved for Lewis!'); };
+  } },
+
+  { id: 'final', name: 'Final challenge', icon: '🏆', render(el) {
+    el.innerHTML = head('Final challenge', '#b45309', 'Final challenge 🏆', '10 mixed questions. Can you get 3 stars?', 'Let Abdi do this alone; you only cheer.') + '<div class="exw"></div>';
+    const mk = () => shuffle([...shuffle(BANK.exA()).slice(0, 2), ...shuffle(BANK.exC()).slice(0, 2), ...shuffle(BANK.exE()).slice(0, 1), ...shuffle(BANK.exF()).slice(0, 1), ...shuffle(BANK.exG()).slice(0, 2), ...shuffle(BANK.exI()).slice(0, 1), ...shuffle(BANK.exL()).slice(0, 1)]);
+    const cfg = { id: 'final', name: 'Final challenge', qs: mk() };
+    cfg.reshuffle = () => cfg.qs.splice(0, cfg.qs.length, ...mk());
+    Exercise($('.exw', el), cfg);
+  } },
+
+  { id: 'finish', name: 'Finish & homework', icon: '🎉', render(el) {
+    const ex = STEPS.filter(s => s.id.startsWith('ex') || s.id === 'final' || s.id === 'mapx' || s.id === 'dlg');
+    const ids = { mapx: 'exMap', dlg: 'dlgQ' };
+    const stars = ex.reduce((a, s) => a + ((S.scores[ids[s.id] || s.id] || {}).stars || 0), 0);
+    const CAN = ['I can ask: “Excuse me, where is the ___?”', 'I can say: go straight · turn left · turn right', 'I can say: go past the ___ · at the traffic lights', 'I can say: on the left · on the right',
+      'I can say: next to · opposite · in between', 'I can say: on the corner · at the end of the road', 'I can ask: “Is it far?” — “No, it’s near.”', 'I can give directions from my home'];
+    el.innerHTML = head('Finish', C.rev, 'Well done, Abdi! 🎉', null, 'Praise 2 specific wins. Copy his saved “My directions” sentence into the Preply chat.') +
+      `<div class="card" style="text-align:center; margin-bottom:14px"><div style="font-size:46px">⭐ ${S.xp} XP</div><div style="font-size:22px; font-weight:700">${stars} / ${ex.length * 3} stars</div>
+        <div class="row" style="justify-content:center; margin-top:12px"><button class="btn pink" id="sendBtn">📨 Send to Lewis</button></div></div>
+      <h2>📊 My scores</h2><div class="scores">${ex.map(s => { const sc = S.scores[ids[s.id] || s.id]; return `<button class="sc" data-go="${STEPS.indexOf(s)}" style="text-align:left; cursor:pointer"><span>${s.icon} ${s.name}</span><b>${sc ? '⭐'.repeat(sc.stars) + ' ' + sc.good + '/' + sc.total : '—'}</b></button>`; }).join('')}</div>
+      <h2>✅ I can…</h2><div class="can">${CAN.map((c, i) => `<label><input type="checkbox" data-c="${i}" ${S.can[i] ? 'checked' : ''}> ${c}</label>`).join('')}</div>
+      <h2>🏡 Homework</h2><div class="card" style="font-size:19px"><ol style="margin:0; padding-left:24px; line-height:1.7">
+        <li>Do <b>Exercise 12 (Be the GPS)</b> and the <b>Final challenge</b> again. Try for ⭐⭐⭐.</li>
+        <li>Write directions from YOU to 🍽️ the restaurant and 🏫 the school.</li>
+        <li>🎙️ Send Lewis a 30-second voice message on Preply: “Excuse me, where is the café?” + your 3 steps + near/far.</li>
+        <li>⭐ Bonus: walk outside and name 3 things in English (road, traffic lights, bus stop…).</li></ol></div>`;
+    $$('.sc', el).forEach(b => b.onclick = () => go(+b.dataset.go));
+    $$('.can input', el).forEach(c => c.onchange = () => { S.can[c.dataset.c] = c.checked; save(); if (c.checked) { addXP(1); sfx(true); } });
+    $('#sendBtn').onclick = () => openModal(CAN);
+    if (stars >= ex.length * 2) confetti();
+  } }
+];
+
+/* =====================================================================
+   NAV + MENU + MODAL
+   ===================================================================== */
+function go(i) {
+  i = Math.max(0, Math.min(STEPS.length - 1, i));
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  S.step = i; S.visited[STEPS[i].id] = 1; save();
+  const el = $('#main'); el.innerHTML = ''; STEPS[i].render(el);
+  $('#pfill').style.width = ((i + 1) / STEPS.length * 100) + '%';
+  $('#stepLbl').textContent = `${STEPS[i].icon} ${i + 1} / ${STEPS.length}`;
+  $('#prev').disabled = i === 0; $('#next').textContent = i === STEPS.length - 1 ? '🏁' : 'Next ▶';
+  history.replaceState(null, '', '#' + (i + 1));
+  window.scrollTo({ top: 0 }); renderMenu();
+}
+function renderMenu() {
+  const ids = { mapx: 'exMap', dlg: 'dlgQ' };
+  $('#menuList').innerHTML = STEPS.map((s, i) => { const sc = S.scores[ids[s.id] || s.id];
+    return `<button class="mi ${i === S.step ? 'cur' : ''}" data-i="${i}"><span class="d">${S.visited[s.id] ? '✔' : s.icon}</span>${i + 1}. ${s.name}<span class="st">${sc ? '⭐'.repeat(sc.stars) : ''}</span></button>`; }).join('');
+  $$('#menuList .mi').forEach(b => b.onclick = () => { $('#menu').classList.add('hidden'); go(+b.dataset.i); });
+}
+function openModal(CAN) {
+  const lines = ['🧭 Abdi — Directions in Town', `⭐ XP: ${S.xp}`, ''];
+  const ids = { mapx: 'exMap', dlg: 'dlgQ' };
+  STEPS.forEach(s => { const sc = S.scores[ids[s.id] || s.id]; if (sc) lines.push(`${'⭐'.repeat(sc.stars)} ${s.name}: ${sc.good}/${sc.total}`); });
+  if (S.mytown) lines.push('', '🏠 My directions:', S.mytown);
+  const can = CAN.filter((_, i) => S.can[i]); if (can.length) lines.push('', '✅ ' + can.join('\n✅ '));
+  $('#msg').value = lines.join('\n'); $('#modal').classList.remove('hidden');
+}
+function closeModal() { $('#modal').classList.add('hidden'); }
+$('#copyBtn').onclick = () => {
+  const t = $('#msg'); t.select();
+  (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).catch(() => document.execCommand('copy')).finally(() => { toast('✅ Copied! Paste it in Preply chat.'); });
+};
+$('#prev').onclick = () => go(S.step - 1);
+$('#next').onclick = () => go(S.step + 1);
+$('#menuBtn').onclick = () => { renderMenu(); $('#menu').classList.remove('hidden'); };
+$('#menu').onclick = e => { if (e.target.id === 'menu') $('#menu').classList.add('hidden'); };
+$('#slowBtn').onclick = () => { S.slow = !S.slow; $('#slowBtn').classList.toggle('on', S.slow); toast(S.slow ? '🐢 Slow voice ON' : '🐇 Normal voice'); };
+$('#omBtn').onclick = () => { S.om = !S.om; document.body.classList.toggle('no-om', !S.om); $('#omBtn').classList.toggle('on', S.om); };
+function setTeacher(on) { S.teacher = on; document.body.classList.toggle('teacher', on); $('#teachBtn').textContent = '👨‍🏫 Tutor tips: ' + (on ? 'ON' : 'OFF'); }
+$('#teachBtn').onclick = () => setTeacher(!S.teacher);
+$('#resetBtn').onclick = () => { if (confirm('Clear all scores for this lesson?')) { S.scores = {}; S.visited = {}; S.can = {}; S.mytown = ''; save(); $('#menu').classList.add('hidden'); go(0); } };
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input, select, textarea')) return;
+  if (e.key === 'ArrowRight') go(S.step + 1); if (e.key === 'ArrowLeft') go(S.step - 1);
+});
+
+$('#xp').textContent = '⭐ ' + S.xp;
+setTeacher(S.teacher);
+const h = parseInt(location.hash.slice(1)); go(h ? h - 1 : S.step);
+</script>
+</body>
+</html>

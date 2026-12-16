@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>🚗 Abdi's 3D Highway Gate Runner • Fix Mistakes &amp; Directions (Three.js)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+    }
+  }
+  </script>
+
+  <style>
+    body {
+      margin: 0;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: #93c5fd;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-display { font-family: 'Outfit', sans-serif; }
+    .btn-tap { transition: transform 0.1s ease; }
+    .btn-tap:active { transform: scale(0.95); }
+    #runner-canvas { position: fixed; inset: 0; z-index: 0; }
+    .hud-box {
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+    }
+  </style>
+</head>
+<body class="text-stone-900">
+
+  <div id="runner-canvas"></div>
+
+  <!-- TOP BAR -->
+  <header class="fixed top-0 inset-x-0 z-20 p-2.5 sm:p-3 pointer-events-none">
+    <div class="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="hud-box rounded-2xl px-2.5 py-1.5 flex items-center gap-2 pointer-events-auto">
+        <a href="index.html" class="btn-tap px-2.5 py-1.5 rounded-xl bg-emerald-700 text-white text-xs font-extrabold flex items-center gap-1">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>Lesson 8</span>
+        </a>
+        <a href="games_3d.html" class="btn-tap px-2.5 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold flex items-center gap-1">
+          <i class="fa-solid fa-gamepad"></i>
+          <span class="hidden sm:inline">3D Hub</span>
+        </a>
+        <div class="pr-1">
+          <div class="font-display font-extrabold text-xs sm:text-sm text-blue-950 leading-tight">🚗 3D Gate Runner</div>
+          <div class="text-[10px] font-bold text-stone-500 leading-tight">Left • Straight • Right</div>
+        </div>
+      </div>
+
+      <div class="hud-box rounded-2xl px-2.5 py-1.5 flex items-center gap-1.5 pointer-events-auto">
+        <button id="pace-btn" type="button" class="btn-tap px-2.5 py-1.5 rounded-xl bg-emerald-100 border border-emerald-400 text-emerald-950 text-xs font-extrabold">
+          ⏸️ Calm Mode
+        </button>
+        <button id="speed-btn" type="button" class="btn-tap px-2 py-1.5 rounded-xl bg-teal-50 border border-teal-300 text-teal-900 text-xs font-extrabold">
+          🐢 Slow
+        </button>
+        <div class="px-2.5 py-1.5 rounded-xl bg-amber-300 text-stone-950 text-xs font-extrabold">
+          🏆 <span id="gate-score">0</span> / 10
+        </div>
+      </div>
+    </div>
+
+    <!-- QUESTION OVERHEAD BOARD -->
+    <div class="max-w-xl mx-auto mt-2 pointer-events-auto">
+      <div class="hud-box rounded-2xl p-3 text-center space-y-1">
+        <div class="flex items-center justify-between text-xs font-extrabold">
+          <span id="gate-counter" class="px-2.5 py-0.5 rounded-full bg-blue-700 text-white">Gate 1 / 10</span>
+          <button id="speak-gate-btn" type="button" class="btn-tap px-2.5 py-1 rounded-lg bg-blue-100 text-blue-900">
+            🔊 Read Clue
+          </button>
+        </div>
+        <h2 id="gate-question" class="font-display font-extrabold text-base sm:text-xl text-stone-900">
+          Excuse me, where is ___ coffee shop?
+        </h2>
+        <p id="gate-oromo" class="text-xs font-bold text-emerald-800">
+          🇪🇹 Dhiifama, manni bunaa eessa jira?
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- BOTTOM LANE DRIVE CONTROLS -->
+  <footer class="fixed bottom-0 inset-x-0 z-20 p-2.5 sm:p-4 pointer-events-none">
+    <div class="max-w-xl mx-auto hud-box rounded-3xl p-3 pointer-events-auto space-y-2">
+      <div id="gate-feedback" class="text-center text-xs sm:text-sm font-extrabold px-3 py-1.5 rounded-xl bg-stone-100 text-stone-800">
+        Pick the clean lane (⬅️ Left, ⬆️ Straight, or ➡️ Right) to drive through the gate!
+      </div>
+
+      <div class="grid grid-cols-3 gap-2">
+        <button id="lane-0" type="button" class="btn-tap min-h-[60px] p-2 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-display font-extrabold flex flex-col items-center justify-center border-b-4 border-blue-900">
+          <span class="text-xs opacity-90">⬅️ LEFT</span>
+          <span id="opt-0" class="text-sm sm:text-base mt-0.5">a</span>
+        </button>
+
+        <button id="lane-1" type="button" class="btn-tap min-h-[60px] p-2 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-extrabold flex flex-col items-center justify-center border-b-4 border-emerald-900">
+          <span class="text-xs opacity-90">⬆️ STRAIGHT</span>
+          <span id="opt-1" class="text-sm sm:text-base mt-0.5">the</span>
+        </button>
+
+        <button id="lane-2" type="button" class="btn-tap min-h-[60px] p-2 rounded-2xl bg-amber-500 hover:bg-amber-600 text-stone-950 font-display font-extrabold flex flex-col items-center justify-center border-b-4 border-amber-800">
+          <span class="text-xs opacity-90">➡️ RIGHT</span>
+          <span id="opt-2" class="text-sm sm:text-base mt-0.5">on</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import * as THREE from 'three';
+
+    let isSlow = true;
+    let calmMode = true; // Waits at gate until Abdi taps a lane!
+    let score = 0;
+    let gateIdx = 0;
+    let carLane = 1; // 0 = Left (-4), 1 = Middle (0), 2 = Right (+4)
+    let gateZ = -34;
+    let smashing = false;
+
+    const LANE_X = [-4.2, 0, 4.2];
+
+    const GATES = [
+      {
+        q: 'Excuse me, where is ___ coffee shop?',
+        oromo: '🇪🇹 Dhiifama, manni bunaa eessa jira? (Town places use THE!)',
+        opts: ['a', 'the', 'on'],
+        ans: 1,
+        full: 'Excuse me, where is the coffee shop?'
+      },
+      {
+        q: 'I go to the market ___ Friday.',
+        oromo: '🇪🇹 Jimaata gabaa nan deema. (Days use ON!)',
+        opts: ['at', 'on', 'in'],
+        ans: 1,
+        full: 'I go to the market on Friday.'
+      },
+      {
+        q: 'Do you drink coffee? (🟢 YES)',
+        oromo: '🇪🇹 Buna ni dhugdaa? Eeyyee! (Never "Yes, I don\'t"!)',
+        opts: ["Yes, I don't.", 'Yes, I do.', 'No, I do.'],
+        ans: 1,
+        full: 'Yes, I do. I drink coffee.'
+      },
+      {
+        q: 'Does she cook dinner? (🔴 NO)',
+        oromo: '🇪🇹 Isheen irbaata ni bilcheessitii? Lakki!',
+        opts: ["No, she doesn't.", "Yes, she doesn't.", "No, she don't."],
+        ans: 0,
+        full: "No, she doesn't. She doesn't cook dinner."
+      },
+      {
+        q: 'I ___ YouTube every day.',
+        oromo: '🇪🇹 Guyyaa hunda YouTube nan ilaala. (Screens = WATCH!)',
+        opts: ['look', 'see', 'watch'],
+        ans: 2,
+        full: 'I watch YouTube every day.'
+      },
+      {
+        q: 'He drives a taxi. He is ___ taxi driver.',
+        oromo: '🇪🇹 Inni konkolaachisaa taaksii ti. (Jobs need A / AN!)',
+        opts: ['a', 'an', 'on'],
+        ans: 0,
+        full: 'He is a taxi driver.'
+      },
+      {
+        q: '⬆️ Walk forward on Main Street:',
+        oromo: '🇪🇹 Qajeelaa deemi!',
+        opts: ['Turn left.', 'Go straight.', 'Turn right.'],
+        ans: 1,
+        full: 'Go straight.'
+      },
+      {
+        q: '☕ The coffee shop is ___ the park.',
+        oromo: '🇪🇹 Manni bunaa paarkii BIRA jira.',
+        opts: ['under', 'in', 'next to'],
+        ans: 2,
+        full: 'The coffee shop is next to the park.'
+      },
+      {
+        q: '🎬 Turn right. The cinema is ___ the right.',
+        oromo: '🇪🇹 Gara mirgaatti gori. Siinimaan mirga irra jira.',
+        opts: ['in', 'on', 'at'],
+        ans: 1,
+        full: 'Turn right. The cinema is on the right.'
+      },
+      {
+        q: '🇯🇵 Country Rule: I go ___ Japan.',
+        oromo: '🇪🇹 Biyya dura "the" hin galu!',
+        opts: ['to', 'to the', 'in'],
+        ans: 0,
+        full: 'I go to Japan.'
+      }
+    ];
+
+    function addXP(pts) {
+      const xp = parseInt(localStorage.getItem('abdi_xp') || '0', 10) + pts;
+      localStorage.setItem('abdi_xp', String(xp));
+    }
+
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = isSlow ? 0.78 : 0.95;
+      window.speechSynthesis.speak(u);
+    }
+
+    /* ================= THREE.JS HIGHWAY ================= */
+    const wrap = document.getElementById('runner-canvas');
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x93c5fd);
+    scene.fog = new THREE.Fog(0x93c5fd, 35, 85);
+
+    const camera = new THREE.PerspectiveCamera(52, window.innerWidth / window.innerHeight, 0.5, 120);
+    camera.position.set(0, 6.8, 12.5);
+    camera.lookAt(0, 1.8, -10);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    wrap.appendChild(renderer.domElement);
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x86efac, 0.95));
+    const sun = new THREE.DirectionalLight(0xfffbeb, 1.1);
+    sun.position.set(12, 24, 16);
+    scene.add(sun);
+
+    // Grass & 3-Lane Highway
+    const grass = new THREE.Mesh(
+      new THREE.PlaneGeometry(140, 180),
+      new THREE.MeshLambertMaterial({ color: 0x4ade80 })
+    );
+    grass.rotation.x = -Math.PI / 2;
+    scene.add(grass);
+
+    const road = new THREE.Mesh(
+      new THREE.PlaneGeometry(13.5, 180),
+      new THREE.MeshLambertMaterial({ color: 0x334155 })
+    );
+    road.rotation.x = -Math.PI / 2;
+    road.position.y = 0.03;
+    scene.add(road);
+
+    // Scrolling Lane Dashes & Roadside Trees
+    const stripes = [];
+    const dashGeo = new THREE.BoxGeometry(0.22, 0.05, 3.0);
+    const dashMat = new THREE.MeshBasicMaterial({ color: 0xfacc15 });
+    for (let z = -80; z <= 20; z += 8) {
+      [-2.1, 2.1].forEach(lx => {
+        const d = new THREE.Mesh(dashGeo, dashMat);
+        d.position.set(lx, 0.06, z);
+        scene.add(d);
+        stripes.push(d);
+      });
+    }
+
+    const trees = [];
+    for (let z = -80; z <= 15; z += 12) {
+      [-10, 10].forEach(tx => {
+        const g = new THREE.Group();
+        const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.4, 1.8, 8), new THREE.MeshLambertMaterial({ color: 0x78350f }));
+        trunk.position.y = 0.9;
+        const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(1.6), new THREE.MeshLambertMaterial({ color: 0x16a34a }));
+        crown.position.y = 2.6;
+        g.add(trunk, crown);
+        g.position.set(tx, 0, z);
+        scene.add(g);
+        trees.push(g);
+      });
+    }
+
+    // Player Car (Emerald Sports Taxi)
+    const car = new THREE.Group();
+    const carBody = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.95, 4.0), new THREE.MeshLambertMaterial({ color: 0x16a34a }));
+    carBody.position.y = 0.75;
+    const carTop = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.85, 2.1), new THREE.MeshLambertMaterial({ color: 0xfef08a }));
+    carTop.position.set(0, 1.55, 0.2);
+    car.add(carBody, carTop);
+    car.position.set(0, 0, 4);
+    scene.add(car);
+
+    // 3D Overhead Highway Gate Group
+    const gateGroup = new THREE.Group();
+    const pillarGeo = new THREE.CylinderGeometry(0.3, 0.3, 5.5, 12);
+    const pillarMat = new THREE.MeshLambertMaterial({ color: 0xe2e8f0 });
+    [-6.6, 6.6].forEach(px => {
+      const p = new THREE.Mesh(pillarGeo, pillarMat);
+      p.position.set(px, 2.75, 0);
+      gateGroup.add(p);
+    });
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(14.0, 0.45, 0.45), pillarMat);
+    beam.position.set(0, 5.3, 0);
+    gateGroup.add(beam);
+
+    let panelMeshes = [];
+
+    function makeGateSprite(label, bgColor) {
+      const c = document.createElement('canvas');
+      c.width = 256;
+      c.height = 160;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = bgColor;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 10;
+      ctx.beginPath();
+      ctx.roundRect(8, 8, 240, 144, 24);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 34px "Outfit", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, 128, 82, 220);
+
+      const mat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true });
+      return new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.3), mat);
+    }
+
+    scene.add(gateGroup);
+
+    function loadGate() {
+      const g = GATES[gateIdx % GATES.length];
+      document.getElementById('gate-counter').textContent = `Gate ${(gateIdx % GATES.length) + 1} / ${GATES.length}`;
+      document.getElementById('gate-question').textContent = g.q;
+      document.getElementById('gate-oromo').textContent = g.oromo;
+      document.getElementById('opt-0').textContent = g.opts[0];
+      document.getElementById('opt-1').textContent = g.opts[1];
+      document.getElementById('opt-2').textContent = g.opts[2];
+
+      panelMeshes.forEach(m => gateGroup.remove(m));
+      panelMeshes = [];
+      const colors = ['#2563eb', '#15803d', '#d97706'];
+      g.opts.forEach((txt, i) => {
+        const m = makeGateSprite(txt, colors[i]);
+        m.position.set(LANE_X[i], 3.5, 0.25);
+        gateGroup.add(m);
+        panelMeshes.push(m);
+      });
+
+      gateZ = -34;
+      gateGroup.position.z = gateZ;
+      smashing = false;
+    }
+
+    function chooseLane(lane) {
+      carLane = lane;
+      if (calmMode && !smashing) {
+        // Drive forward through the gate right now!
+        smashing = true;
+      }
+    }
+
+    function evaluateGateHit() {
+      const g = GATES[gateIdx % GATES.length];
+      const fb = document.getElementById('gate-feedback');
+      if (carLane === g.ans) {
+        score = Math.min(10, score + 1);
+        document.getElementById('gate-score').textContent = score;
+        addXP(15);
+        fb.className = 'text-center text-xs sm:text-sm font-extrabold px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-950';
+        fb.innerHTML = `✅ <strong>"${g.full}"</strong> — Say it twice!`;
+        speak(`Correct! ${g.full}`);
+        if (typeof confetti === 'function') confetti({ particleCount: 40, spread: 55, origin: { y: 0.7 } });
+        gateIdx++;
+        loadGate();
+      } else {
+        fb.className = 'text-center text-xs sm:text-sm font-extrabold px-3 py-1.5 rounded-xl bg-rose-100 text-rose-900';
+        fb.innerHTML = `❌ Oops! Look for <strong>"${g.opts[g.ans]}"</strong> and try this gate again!`;
+        speak(`Try again! Listen: ${g.full}`);
+        gateZ = -26;
+        smashing = false;
+      }
+    }
+
+    [0, 1, 2].forEach(i => {
+      document.getElementById(`lane-${i}`).addEventListener('click', () => chooseLane(i));
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a') chooseLane(0);
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === ' ') chooseLane(1);
+      if (e.key === 'ArrowRight' || e.key === 'd') chooseLane(2);
+    });
+
+    document.getElementById('pace-btn').addEventListener('click', () => {
+      calmMode = !calmMode;
+      document.getElementById('pace-btn').textContent = calmMode ? '⏸️ Calm Mode' : '🏃 Cruise Mode';
+    });
+
+    document.getElementById('speed-btn').addEventListener('click', () => {
+      isSlow = !isSlow;
+      document.getElementById('speed-btn').textContent = isSlow ? '🐢 Slow' : '🔊 Normal';
+    });
+
+    document.getElementById('speak-gate-btn').addEventListener('click', () => {
+      const g = GATES[gateIdx % GATES.length];
+      speak(g.q.replace('___', 'blank'));
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    const clock = new THREE.Clock();
+    loadGate();
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const dt = Math.min(clock.getDelta(), 0.05);
+
+      // Smoothly move car to chosen lane
+      car.position.x += (LANE_X[carLane] - car.position.x) * (1 - Math.pow(0.0005, dt));
+
+      // Scroll road stripes & trees gently
+      const roadSpeed = smashing ? 28 : (calmMode && gateZ >= -7 ? 2.5 : 13);
+      stripes.forEach(s => {
+        s.position.z += roadSpeed * dt;
+        if (s.position.z > 20) s.position.z -= 100;
+      });
+      trees.forEach(t => {
+        t.position.z += roadSpeed * dt;
+        if (t.position.z > 18) t.position.z -= 96;
+      });
+
+      // Move 3D Gate
+      if (calmMode && !smashing) {
+        if (gateZ < -7.5) gateZ += 14 * dt;
+      } else {
+        gateZ += (smashing ? 28 : 11) * dt;
+      }
+      gateGroup.position.z = gateZ;
+
+      if (gateZ >= 4.0) {
+        evaluateGateHit();
+      }
+
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

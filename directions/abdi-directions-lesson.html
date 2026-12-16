@@ -1,0 +1,552 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Directions &amp; Signage — Abdi's English Lesson</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      margin: 0;
+      overflow: hidden;
+      user-select: none;
+    }
+    .slide-stage {
+      width: 100vw;
+      height: calc(100vh - 64px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 24px;
+    }
+    .slide-card {
+      width: 100%;
+      max-width: 1180px;
+      aspect-ratio: 16 / 9;
+      max-height: 100%;
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 20px;
+      box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .slide-visual {
+      flex: 1;
+      min-height: 0;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .slide-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .quiz-hidden .caption-bar {
+      display: none !important;
+    }
+    .quiz-hidden .quiz-badge {
+      display: inline-flex !important;
+    }
+    @media print {
+      body { background: #fff; overflow: visible; }
+      .toolbar, .grid-modal { display: none !important; }
+      .slide-stage { height: auto; padding: 0; display: block; }
+      .slide-card { page-break-after: always; box-shadow: none; border: 1px solid #cbd5e1; margin-bottom: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top / Bottom Control Bar -->
+  <header class="toolbar h-16 bg-slate-900/95 border-b border-slate-800 px-4 sm:px-6 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <span class="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-lg">🧭</span>
+      <div>
+        <h1 class="text-sm sm:text-base font-bold text-white leading-tight">Directions &amp; Signage — Abdi's Lesson</h1>
+        <p id="slide-category" class="text-xs text-slate-400">Overview</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <a href="map.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white transition">
+        🗺️ Grid Map
+      </a>
+      <a href="grid-game.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-purple-600 hover:bg-purple-500 text-white transition">
+        🎲 Grid Game
+      </a>
+      <a href="canvas.html" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 transition">
+        🧩 Canvas &amp; Oromo
+      </a>
+      <button id="btn-quiz" onclick="toggleQuizMode()" title="Hide/Show phrase &amp; example sentence (T)"
+        class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+        👁️ Quiz Mode: <span id="quiz-status">OFF</span>
+      </button>
+      <button onclick="toggleGrid()" title="All slides grid (G)"
+        class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+        ⊞ Grid
+      </button>
+      <button onclick="toggleFullscreen()" title="Fullscreen (F)"
+        class="hidden sm:inline-flex px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+        ⛶ Fullscreen
+      </button>
+      <div class="flex items-center gap-1 ml-2 bg-slate-800 rounded-lg p-1 border border-slate-700">
+        <button onclick="prevSlide()" class="px-2.5 py-1 rounded hover:bg-slate-700 text-white font-bold text-sm" title="Previous (←)">←</button>
+        <span id="slide-counter" class="px-2 text-xs font-mono text-slate-300 min-w-[54px] text-center">1 / 22</span>
+        <button onclick="nextSlide()" class="px-2.5 py-1 rounded hover:bg-slate-700 text-white font-bold text-sm" title="Next (→)">→</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="slide-stage">
+    <div id="slide-container" class="slide-card"></div>
+  </main>
+
+  <!-- Grid Overview Modal -->
+  <div id="grid-modal" class="grid-modal fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-50 hidden overflow-y-auto p-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="text-2xl font-extrabold text-white">All Lesson Slides</h2>
+          <p class="text-sm text-slate-400">Click any card to jump straight to that sign</p>
+        </div>
+        <button onclick="toggleGrid()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700">
+          ✕ Close (G)
+        </button>
+      </div>
+      <div id="grid-items" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+    </div>
+  </div>
+
+  <script>
+    const slides = [
+      {
+        type: 'cover',
+        category: 'Lesson Start',
+        title: 'Directions & Signage',
+        subtitle: "Abdi's Visual English Lesson",
+        sections: [
+          { label: '1. Asking & Starting', jump: 1, color: 'bg-sky-100 text-sky-800 border-sky-200' },
+          { label: '2. Movement & Actions', jump: 3, color: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+          { label: '3. Sides & Positions', jump: 12, color: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
+          { label: '4. Distance & Landmarks', jump: 17, color: 'bg-amber-100 text-amber-800 border-amber-200' },
+          { label: '5. Practice Dialogue', jump: 21, color: 'bg-rose-100 text-rose-800 border-rose-200' }
+        ]
+      },
+      {
+        type: 'image',
+        category: '1. Asking & Starting',
+        phrase: 'Where is...?',
+        altPhrases: 'Excuse me, where is the...?',
+        example: '"Excuse me, where is the café?"',
+        tip: 'Start polite questions with "Excuse me, where is...?"',
+        img: 'images/01-where-is.jpg',
+        badgeColor: 'bg-sky-600'
+      },
+      {
+        type: 'image',
+        category: '1. Asking & Starting',
+        phrase: 'Start of the road',
+        altPhrases: 'At the beginning of the street',
+        example: '"Meet me at the start of the road."',
+        tip: 'The very beginning where a street starts.',
+        img: 'images/02-start-of-the-road.jpg',
+        badgeColor: 'bg-emerald-600'
+      },
+      {
+        type: 'image',
+        category: '2. Movement & Actions',
+        phrase: 'Go forward / Go forwards',
+        altPhrases: 'Go straight ahead',
+        example: '"Go forward for two blocks."',
+        tip: 'Both "go forward" and "go forwards" mean moving straight ahead.',
+        img: 'images/03-go-forward.jpg',
+        badgeColor: 'bg-emerald-600'
+      },
+      {
+        type: 'image',
+        category: '2. Movement & Actions',
+        phrase: 'Keep going',
+        altPhrases: 'Continue straight — don\'t stop!',
+        example: '"Keep going until you see the park."',
+        tip: 'Means do not stop or turn yet; continue moving forward.',
+        img: 'images/04-keep-going.jpg',
+        badgeColor: 'bg-emerald-600'
+      },
+      {
+        type: 'image',
+        category: '2. Movement & Actions',
+        phrase: 'Turn right',
+        altPhrases: 'Take a right',
+        example: '"Turn right at the traffic lights."',
+        tip: '90-degree turn to your right side.',
+        img: 'images/05-turn-right.jpg',
+        badgeColor: 'bg-blue-600'
+      },
+      {
+        type: 'image',
+        category: '2. Movement & Actions',
+        phrase: 'Turn left',
+        altPhrases: 'Take a left',
+        example: '"Turn left onto Main Street."',
+        tip: '90-degree turn to your left side.',
+        img: 'images/06-turn-left.jpg',
+        badgeColor: 'bg-blue-600'
+      },
+      {
+        type: 'image',
+        category: '2. Movement & Actions',
+        phrase: 'Turn around',
+        altPhrases: 'Go back the other way (U-turn)',
+        example: '"We went the wrong way—turn around!"',
+        tip: 'Turn 180 degrees to face the opposite direction.',
+        img: 'images/07-turn-around.jpg',
+        badgeColor: 'bg-amber-600'
+      },
+      {
+        type: 'image',
+        category: '2. Movement & Actions',
+        phrase: 'Go backwards',
+        altPhrases: 'Step back / Reverse',
+        example: '"Take two steps and go backwards."',
+        tip: 'Move behind you while still facing forward.',
+        img: 'images/08-go-backwards.jpg',
+        badgeColor: 'bg-orange-600'
+      },
+      {
+        type: 'image',
+        category: '2. Movement & Actions',
+        phrase: 'Stop',
+        altPhrases: 'Halt / Don\'t move',
+        example: '"Stop at the red sign!"',
+        tip: 'Come to a complete stop.',
+        img: 'images/09-stop.jpg',
+        badgeColor: 'bg-red-600'
+      },
+      {
+        type: 'image',
+        category: '2. Movement & Actions',
+        phrase: 'Stop over there',
+        altPhrases: 'Stop at that spot ahead',
+        example: '"Please stop over there by the pin."',
+        tip: 'Pointing to a specific place a short distance away.',
+        img: 'images/10-stop-over-there.jpg',
+        badgeColor: 'bg-red-600'
+      },
+      {
+        type: 'image',
+        category: '2. Movement & Actions',
+        phrase: 'End of the road',
+        altPhrases: 'Dead end',
+        example: '"Walk to the end of the road."',
+        tip: 'Where the road stops and you cannot go further straight.',
+        img: 'images/11-end-of-the-road.jpg',
+        badgeColor: 'bg-red-600'
+      },
+      {
+        type: 'image',
+        category: '3. Sides & Positions',
+        phrase: 'Left-hand side',
+        altPhrases: 'On the left side',
+        example: '"The café is on your left-hand side."',
+        tip: 'Look to your left as you walk forward.',
+        img: 'images/12-left-hand-side.jpg',
+        badgeColor: 'bg-indigo-600'
+      },
+      {
+        type: 'image',
+        category: '3. Sides & Positions',
+        phrase: 'Right-hand side',
+        altPhrases: 'On the right side',
+        example: '"The bookshop is on your right-hand side."',
+        tip: 'Look to your right as you walk forward.',
+        img: 'images/13-right-hand-side.jpg',
+        badgeColor: 'bg-indigo-600'
+      },
+      {
+        type: 'image',
+        category: '3. Sides & Positions',
+        phrase: 'Next to',
+        altPhrases: 'Beside / Right beside',
+        example: '"The café is next to the bookshop."',
+        tip: 'Two places right beside each other.',
+        img: 'images/14-next-to.jpg',
+        badgeColor: 'bg-indigo-600'
+      },
+      {
+        type: 'image',
+        category: '3. Sides & Positions',
+        phrase: 'In between',
+        altPhrases: 'In the middle of two places',
+        example: '"The café is in between the bank and the library."',
+        tip: 'One place in the middle, with one on each side.',
+        img: 'images/15-in-between.jpg',
+        badgeColor: 'bg-indigo-600'
+      },
+      {
+        type: 'image',
+        category: '3. Sides & Positions',
+        phrase: 'Opposite',
+        altPhrases: 'Across the street from',
+        example: '"The library is opposite the café."',
+        tip: 'Facing each other from across the road.',
+        img: 'images/16-opposite.jpg',
+        badgeColor: 'bg-indigo-600'
+      },
+      {
+        type: 'image',
+        category: '4. Distance & Landmarks',
+        phrase: 'Nearby',
+        altPhrases: 'Close by / A short walk',
+        example: '"Don\'t worry, the café is nearby!"',
+        tip: 'Very close—only a 1–5 minute walk.',
+        img: 'images/17-nearby.jpg',
+        badgeColor: 'bg-emerald-600'
+      },
+      {
+        type: 'image',
+        category: '4. Distance & Landmarks',
+        phrase: 'Far away',
+        altPhrases: 'A long way from here',
+        example: '"The station is far away—let\'s take a bus."',
+        tip: 'A long distance away.',
+        img: 'images/18-far-away.jpg',
+        badgeColor: 'bg-orange-600'
+      },
+      {
+        type: 'image',
+        category: '4. Distance & Landmarks',
+        phrase: 'On the corner',
+        altPhrases: 'At the corner (Bonus!)',
+        example: '"The bakery is on the corner."',
+        tip: 'Helpful extra: where two streets meet at 90°.',
+        img: 'images/19-on-the-corner.jpg',
+        badgeColor: 'bg-blue-600'
+      },
+      {
+        type: 'image',
+        category: '4. Distance & Landmarks',
+        phrase: 'Go past',
+        altPhrases: 'Walk past (Bonus!)',
+        example: '"Go past the bakery and keep going."',
+        tip: 'Helpful extra: walk by a landmark without stopping.',
+        img: 'images/20-go-past.jpg',
+        badgeColor: 'bg-emerald-600'
+      },
+      {
+        type: 'practice',
+        category: '5. Practice Dialogue',
+        title: 'Put It All Together!',
+        subtitle: 'Mini Roleplay for Abdi'
+      }
+    ];
+
+    let currentIndex = 0;
+    let quizMode = false;
+
+    function renderSlide() {
+      const slide = slides[currentIndex];
+      const container = document.getElementById('slide-container');
+      document.getElementById('slide-counter').textContent = `${currentIndex + 1} / ${slides.length}`;
+      document.getElementById('slide-category').textContent = slide.category;
+
+      if (quizMode) {
+        container.classList.add('quiz-hidden');
+      } else {
+        container.classList.remove('quiz-hidden');
+      }
+
+      if (slide.type === 'cover') {
+        container.innerHTML = `
+          <div class="w-full h-full bg-gradient-to-br from-sky-50 via-white to-emerald-50 p-10 sm:p-14 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="px-4 py-1.5 rounded-full bg-emerald-100 text-emerald-800 font-bold text-sm border border-emerald-200">
+                🧭 Visual Vocabulary Deck
+              </span>
+              <span class="text-sm font-semibold text-slate-500">20 Direction Signs + Practice</span>
+            </div>
+            <div class="my-auto">
+              <h2 class="text-4xl sm:text-6xl font-extrabold text-slate-900 tracking-tight mb-4">${slide.title}</h2>
+              <p class="text-xl sm:text-2xl text-slate-600 font-medium mb-8">${slide.subtitle}</p>
+              <div class="flex flex-wrap gap-3">
+                ${slide.sections.map(s => `
+                  <button onclick="goToSlide(${s.jump})" class="px-4 py-2.5 rounded-xl font-bold text-sm border ${s.color} hover:scale-105 transition shadow-sm">
+                    ${s.label} →
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+            <div class="flex items-center justify-between text-xs sm:text-sm text-slate-500 border-t border-slate-200 pt-4">
+              <span>Tip: Press <strong>→</strong> or <strong>Space</strong> to advance • Press <strong>T</strong> for Quiz Mode • Press <strong>G</strong> for Grid</span>
+              <span class="font-semibold text-slate-700">Ready to start!</span>
+            </div>
+          </div>
+        `;
+      } else if (slide.type === 'image') {
+        container.innerHTML = `
+          <div class="slide-visual">
+            <img src="${slide.img}" alt="${slide.phrase}" />
+            <span class="quiz-badge hidden absolute top-4 right-4 px-4 py-2 rounded-full bg-slate-900/85 text-white text-sm font-bold shadow-lg backdrop-blur">
+              ❓ Quiz Mode — What does this sign mean? (Press T to reveal)
+            </span>
+          </div>
+          <div class="caption-bar bg-white border-t border-slate-200 px-6 sm:px-8 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-3 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold text-white ${slide.badgeColor}">${slide.category}</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">${slide.phrase}</h2>
+                <span class="text-sm font-medium text-slate-500">(${slide.altPhrases})</span>
+              </div>
+              <p class="text-base sm:text-lg text-slate-700 font-medium mt-1">${slide.example}</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 max-w-xs shrink-0">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Teaching Tip</p>
+              <p class="text-xs sm:text-sm text-slate-700 font-medium mt-0.5">${slide.tip}</p>
+            </div>
+          </div>
+        `;
+      } else if (slide.type === 'practice') {
+        container.innerHTML = `
+          <div class="w-full h-full bg-gradient-to-br from-slate-50 via-white to-sky-50 p-8 sm:p-12 flex flex-col justify-between overflow-y-auto">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 font-bold text-xs border border-rose-200">5. Practice Dialogue</span>
+              <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">${slide.title}</h2>
+              <p class="text-slate-600 font-medium mt-1">Practice asking and giving directions using today's signs.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto py-4">
+              <div class="bg-white border-2 border-sky-200 rounded-2xl p-6 shadow-sm">
+                <h3 class="text-lg font-extrabold text-sky-900 mb-3">🗣️ Mini Dialogue</h3>
+                <div class="space-y-3 text-base">
+                  <p><strong class="text-sky-700">Abdi:</strong> "Excuse me, <span class="bg-sky-100 px-1.5 py-0.5 rounded font-bold">where is</span> the café?"</p>
+                  <p><strong class="text-emerald-700">Guide:</strong> "It's <span class="bg-emerald-100 px-1.5 py-0.5 rounded font-bold">nearby</span>! <span class="bg-emerald-100 px-1.5 py-0.5 rounded font-bold">Go forward</span> and <span class="bg-emerald-100 px-1.5 py-0.5 rounded font-bold">go past</span> the bakery."</p>
+                  <p><strong class="text-emerald-700">Guide:</strong> "<span class="bg-blue-100 px-1.5 py-0.5 rounded font-bold">Turn right</span> at the corner, then <span class="bg-emerald-100 px-1.5 py-0.5 rounded font-bold">keep going</span>."</p>
+                  <p><strong class="text-emerald-700">Guide:</strong> "<span class="bg-red-100 px-1.5 py-0.5 rounded font-bold">Stop over there</span>! It's on your <span class="bg-indigo-100 px-1.5 py-0.5 rounded font-bold">left-hand side</span>, <span class="bg-indigo-100 px-1.5 py-0.5 rounded font-bold">next to</span> the bookshop and <span class="bg-indigo-100 px-1.5 py-0.5 rounded font-bold">opposite</span> the library."</p>
+                </div>
+              </div>
+              <div class="bg-white border-2 border-emerald-200 rounded-2xl p-6 shadow-sm flex flex-col justify-between">
+                <div>
+                  <h3 class="text-lg font-extrabold text-emerald-900 mb-3">✅ Quick Checklist</h3>
+                  <div class="flex flex-wrap gap-2 text-xs font-bold">
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">Where is...?</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">Start / End of the road</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">Go forward(s)</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">Keep going</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">Turn right / left</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">Turn around</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">Go backwards</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">Stop / Stop over there</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">Left / Right-hand side</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">Next to / In between / Opposite</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">Nearby / Far away</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">On the corner / Go past</span>
+                  </div>
+                </div>
+                <button onclick="goToSlide(0)" class="mt-4 w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition">
+                  ↺ Back to Start
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function nextSlide() {
+      if (currentIndex < slides.length - 1) {
+        currentIndex++;
+        renderSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderSlide();
+      }
+    }
+
+    function goToSlide(idx) {
+      currentIndex = idx;
+      document.getElementById('grid-modal').classList.add('hidden');
+      renderSlide();
+    }
+
+    function toggleQuizMode() {
+      quizMode = !quizMode;
+      document.getElementById('quiz-status').textContent = quizMode ? 'ON' : 'OFF';
+      document.getElementById('btn-quiz').classList.toggle('bg-amber-500', quizMode);
+      document.getElementById('btn-quiz').classList.toggle('text-slate-950', quizMode);
+      renderSlide();
+    }
+
+    function toggleGrid() {
+      const modal = document.getElementById('grid-modal');
+      const isHidden = modal.classList.contains('hidden');
+      if (isHidden) {
+        const gridItems = document.getElementById('grid-items');
+        gridItems.innerHTML = slides.map((s, idx) => {
+          const thumb = s.img
+            ? `<img src="${s.img}" alt="${s.phrase}" class="w-full h-32 object-cover bg-slate-100" />`
+            : `<div class="w-full h-32 bg-gradient-to-br from-sky-100 to-emerald-100 flex items-center justify-center text-slate-800 font-extrabold text-sm p-3 text-center">${s.title}</div>`;
+          const label = s.phrase || s.title;
+          return `
+            <button onclick="goToSlide(${idx})" class="text-left rounded-xl overflow-hidden bg-slate-900 border ${idx === currentIndex ? 'border-emerald-400 ring-2 ring-emerald-400' : 'border-slate-700 hover:border-slate-500'} transition group">
+              ${thumb}
+              <div class="p-3">
+                <span class="text-[11px] font-mono text-slate-400">#${idx + 1} • ${s.category}</span>
+                <p class="text-sm font-bold text-white group-hover:text-emerald-300 truncate">${label}</p>
+              </div>
+            </button>
+          `;
+        }).join('');
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key.toLowerCase() === 't') {
+        toggleQuizMode();
+      } else if (e.key.toLowerCase() === 'g') {
+        toggleGrid();
+      } else if (e.key.toLowerCase() === 'f') {
+        toggleFullscreen();
+      } else if (e.key === 'Escape') {
+        document.getElementById('grid-modal').classList.add('hidden');
+      }
+    });
+
+    renderSlide();
+  </script>
+</body>
+</html>
