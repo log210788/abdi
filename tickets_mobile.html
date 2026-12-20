@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#c2410c">
+  <title>Buying tickets • English with Abdi (Ethiopia 🇪🇹)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --main: #ea580c; --main-dark: #9a3412; --soft: #ffedd5;
+      --green: #15803d; --green-dark: #14532d;
+      --page-bg: #fdf4ea; --card-border: #f1dcc6; --text: #2a1e14; --mute: #6b5a4b;
+      --amber: #fbbf24; --rose: #e11d48; --om: #047857;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--page-bg); color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 19px; line-height: 1.35;
+      -webkit-tap-highlight-color: transparent; overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    h1, h2, .big { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; }
+    button { font: inherit; color: inherit; touch-action: manipulation; cursor: pointer; }
+    button:active { transform: scale(0.97); }
+    .wrap { max-width: 480px; margin: 0 auto; padding: 10px 12px 28px; }
+
+    header { position: sticky; top: 0; z-index: 30; background: #fff; border-bottom: 2px solid #fed7aa; box-shadow: 0 2px 8px rgba(80,40,10,.07); }
+    .bar { max-width: 480px; margin: 0 auto; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .logo { width: 40px; height: 40px; border-radius: 12px; background: var(--main); color: #fff; display: grid; place-items: center; font-size: 22px; flex-shrink: 0; }
+    .brand h1 { font-size: 18px; margin: 0; font-weight: 800; color: #431407; white-space: nowrap; }
+    .brand p { font-size: 13px; margin: 0; color: var(--mute); font-weight: 700; }
+    .tools { display: flex; gap: 6px; }
+    .tool { min-width: 46px; height: 46px; border-radius: 14px; border: 2px solid #fed7aa; background: #fff7ed; font-size: 21px; font-weight: 800; padding: 0 8px; }
+    .tool.on { background: var(--main); border-color: var(--main-dark); color: #fff; }
+
+    .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; max-width: 480px; margin: 0 auto; padding: 0 10px 8px; }
+    .tab { min-height: 54px; border-radius: 13px; border: 2px solid var(--card-border); background: #fff; font-weight: 800; font-size: 12.5px; line-height: 1.1; padding: 3px 1px; }
+    .tab .ic { display: block; font-size: 21px; }
+    .tab.active { background: var(--main); color: #fff; border-color: var(--main-dark); box-shadow: 0 3px 8px rgba(234,88,12,.3); }
+
+    .card { background: #fff; border: 2px solid var(--card-border); border-radius: 20px; box-shadow: 0 4px 14px rgba(80,40,10,.07); padding: 14px; margin-bottom: 12px; }
+    .hidden { display: none !important; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .mute { color: var(--mute); font-size: 16px; font-weight: 700; }
+    .om { color: var(--om); font-size: 15px; font-weight: 700; font-style: italic; }
+    body.no-om .om { display: none; }
+    .sec { font-family: 'Outfit', sans-serif; font-size: 21px; font-weight: 900; margin: 16px 2px 8px; color: #431407; }
+
+    .btn { min-height: 56px; border-radius: 16px; border: 2px solid var(--card-border); background: #fff; font-weight: 800; font-size: 19px; padding: 8px 14px; }
+    .btn.main { background: var(--main); color: #fff; border-color: var(--main-dark); }
+    .btn.green { background: var(--green); color: #fff; border-color: var(--green-dark); }
+    .btn.amber { background: var(--amber); border-color: #d97706; color: #1c1917; }
+    .btn.wide { width: 100%; }
+    .btn.small { min-height: 44px; font-size: 16px; padding: 6px 12px; }
+    .play { width: 62px; height: 62px; border-radius: 50%; border: 0; background: var(--main); color: #fff; font-size: 28px; flex-shrink: 0; box-shadow: 0 3px 8px rgba(234,88,12,.3); }
+    .play.slow { background: #0f766e; font-size: 25px; }
+    .blur { filter: blur(8px); user-select: none; }
+    @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    .shake { animation: shake .35s; }
+
+    /* ---------- Scene: ticket office ---------- */
+    .scene { position: relative; height: 230px; border-radius: 20px; overflow: hidden; border: 2px solid var(--card-border);
+      background: linear-gradient(#bae6fd 0%, #e0f2fe 58%, #d6d3d1 58%, #a8a29e 100%); margin-bottom: 12px; }
+    .sun { position: absolute; top: 12px; right: 18px; font-size: 30px; }
+    .building { position: absolute; left: 5%; width: 64%; top: 18%; bottom: 28%; background: #fde68a; border: 3px solid #92400e; border-bottom: 0; border-radius: 10px 10px 0 0; }
+    .sign { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); background: var(--main-dark); color: #fff; font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 15px; padding: 3px 12px; border-radius: 9px; white-space: nowrap; letter-spacing: .5px; }
+    .window { position: absolute; left: 16%; right: 16%; top: 22%; bottom: 0; background: linear-gradient(#e0f2fe, #bfdbfe); border: 4px solid #78350f; border-bottom: 0; border-radius: 12px 12px 0 0; display: flex; align-items: flex-end; justify-content: center; font-size: 58px; line-height: 1; }
+    .counter { position: absolute; left: 2%; width: 70%; bottom: 20%; height: 9%; background: #b45309; border-radius: 4px; box-shadow: 0 3px 0 #78350f; }
+    .person { position: absolute; font-size: 60px; line-height: 1; transition: transform .2s; }
+    .person.cust { left: 44%; bottom: -4px; font-size: 96px; }
+    .person.talk { animation: bob .5s ease-in-out 2; }
+    .who-tag { position: absolute; font-size: 11px; font-weight: 800; background: #fff; border-radius: 8px; padding: 1px 6px; color: #431407; }
+    @keyframes bob { 50% { transform: translateY(-8px) scale(1.06); } }
+    .scene .bus { position: absolute; right: 2%; bottom: 14%; font-size: 64px; transition: transform 1.4s ease-in; }
+    .scene .bus.go { transform: translateX(160px); }
+    .scene .stop { position: absolute; right: 26%; bottom: 20%; font-size: 30px; }
+    .scene .say { position: absolute; max-width: 62%; background: #fff; border: 2px solid #431407; border-radius: 14px; padding: 4px 9px; font-size: 14px; font-weight: 800; z-index: 3; }
+    .scene .say.s { right: 3%; top: 4%; max-width: 40%; }
+    .scene .say.c { right: 3%; top: 4%; max-width: 40%; background: #ffedd5; }
+
+    /* ---------- Departure board ---------- */
+    .board { background: #111827; border-radius: 16px; padding: 10px 10px 8px; color: #fbbf24; font-family: 'Outfit', monospace; box-shadow: inset 0 0 0 3px #374151; }
+    .board .bt { display: flex; justify-content: space-between; align-items: center; color: #fff; font-weight: 900; font-size: 16px; margin-bottom: 6px; }
+    .board table { width: 100%; border-collapse: collapse; font-size: 16px; font-weight: 800; }
+    .board th { color: #9ca3af; font-size: 11px; text-align: left; padding: 2px 3px; font-weight: 800; letter-spacing: .5px; }
+    .board td { padding: 5px 3px; border-top: 1px solid #1f2937; white-space: nowrap; }
+    .board td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .board th.num { text-align: right; }
+    .board tr.hl td { background: #78350f; color: #fff; }
+    .board tr.hl td:first-child { border-radius: 8px 0 0 8px; }
+    .board tr.hl td:last-child { border-radius: 0 8px 8px 0; }
+    .board.tap tr[data-id] { cursor: pointer; }
+
+    /* ---------- Ticket ---------- */
+    .ticket { display: flex; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 16px rgba(80,40,10,.2); background: #fff7ed; border: 2px solid #fdba74; }
+    .ticket .tk { flex: 1; padding: 10px 12px; }
+    .ticket .tk-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 900; color: var(--main-dark); letter-spacing: 1px; }
+    .ticket .route { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 4px; font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 18px; line-height: 1.1; margin: 6px 0 8px; color: #1c1917; }
+    .ticket .route .arr { font-size: 24px; color: var(--main); }
+    .ticket .route small { font-size: 13px; color: var(--mute); }
+    .ticket .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+    .ticket .f > span { display: block; font-size: 10px; font-weight: 900; color: var(--mute); letter-spacing: .8px; }
+    .ticket .f b { font-size: 17px; }
+    .ticket .stub { width: 78px; border-left: 3px dashed #fdba74; background: var(--soft); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-weight: 900; font-size: 12px; color: var(--main-dark); position: relative; }
+    .ticket .stub .pic { font-size: 34px; }
+    .ticket .stub b { font-size: 22px; color: #1c1917; }
+    .badge { display: inline-block; border-radius: 8px; padding: 1px 8px; font-size: 13px; font-weight: 900; color: #fff; }
+    .badge.single { background: #2563eb; }
+    .badge.return { background: #7c3aed; }
+    .print { animation: printIn .9s ease-out; transform-origin: top; }
+    @keyframes printIn { from { transform: translateY(-30px) scaleY(.2); opacity: 0; } to { transform: none; opacity: 1; } }
+
+    .mini-ticket { width: 100%; border-radius: 12px; border: 2px dashed #fdba74; background: #fff7ed; padding: 6px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .mini-ticket .pl { font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 17px; }
+    .mini-ticket .ar { font-size: 22px; color: var(--main); line-height: 1; }
+
+    /* ---------- Birr notes ---------- */
+    .note { display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 96px; height: 50px; border-radius: 8px; padding: 0 8px; color: #fff; font-family: 'Outfit', sans-serif; font-weight: 900; font-size: 20px; border: 2px solid rgba(0,0,0,.2); box-shadow: 0 2px 4px rgba(0,0,0,.18); position: relative; }
+    .note small { font-size: 11px; font-weight: 800; opacity: .9; }
+    .note::before { content: ''; position: absolute; inset: 4px; border: 1px dashed rgba(255,255,255,.45); border-radius: 5px; pointer-events: none; }
+    .n10 { background: linear-gradient(135deg, #a16207, #ca8a04); }
+    .n50 { background: linear-gradient(135deg, #c2410c, #f97316); }
+    .n100 { background: linear-gradient(135deg, #15803d, #22c55e); }
+    .n200 { background: linear-gradient(135deg, #6d28d9, #a78bfa); }
+    .wallet { min-height: 64px; border: 2px dashed var(--card-border); border-radius: 14px; padding: 6px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; justify-content: center; }
+    .wallet .note { min-width: 0; height: 36px; font-size: 15px; animation: printIn .3s; }
+    .notes-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .notes-pick button { border: 0; background: none; padding: 0; }
+    .notes-pick .note { width: 100%; height: 58px; font-size: 24px; }
+
+    /* ---------- Words ---------- */
+    .words { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .wcard { min-height: 132px; border-radius: 18px; border: 3px solid var(--card-border); background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 8px 6px; text-align: center; }
+    .wcard .pic { font-size: 44px; line-height: 1.1; }
+    .wcard .pic.txt { font-family: 'Outfit', sans-serif; font-size: 26px; font-weight: 900; color: var(--main-dark); }
+    .wcard b { font-family: 'Outfit', sans-serif; font-size: 20px; font-weight: 900; line-height: 1.1; }
+    .wcard .ex { font-size: 13px; font-weight: 700; color: var(--mute); }
+    .wcard.lit { background: var(--soft); border-color: var(--main); }
+    .hscroll { display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 10px; scroll-snap-type: x mandatory; }
+    .hscroll > button { flex-shrink: 0; scroll-snap-align: start; border: 0; background: none; padding: 0; }
+    .clockbtn { width: 96px; border-radius: 16px; border: 3px solid var(--card-border) !important; background: #fff !important; padding: 6px !important; display: flex; flex-direction: column; align-items: center; font-weight: 800; font-size: 13px; }
+
+    /* ---------- Dialogue ---------- */
+    .chat { display: flex; flex-direction: column; gap: 8px; }
+    .bub { max-width: 84%; border-radius: 18px; padding: 8px 12px; font-size: 19px; font-weight: 800; line-height: 1.25; border: 2px solid var(--card-border); background: #fff; text-align: left; animation: printIn .35s; }
+    .bub .who { display: block; font-size: 12px; color: var(--mute); font-weight: 800; }
+    .bub.s { align-self: flex-start; border-bottom-left-radius: 4px; }
+    .bub.c { align-self: flex-end; background: var(--soft); border-color: #fdba74; border-bottom-right-radius: 4px; }
+    .bub.turn { border-style: dashed; border-color: var(--main); }
+    .bub .hint { display: block; font-size: 14px; color: var(--main-dark); }
+    .seg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .seg button { min-height: 48px; border-radius: 14px; border: 2px solid var(--card-border); background: #fff; font-weight: 800; font-size: 15px; }
+    .seg button.on { background: var(--main); color: #fff; border-color: var(--main-dark); }
+
+    /* ---------- Listen / Quiz ---------- */
+    .qnum { font-weight: 800; color: var(--mute); font-size: 16px; }
+    .choices { display: grid; gap: 10px; margin-top: 12px; }
+    .choices.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .choice { min-height: 100px; border-radius: 18px; border: 3px solid var(--card-border); background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; font-weight: 800; font-size: 16px; }
+    .choice.good { background: #dcfce7; border-color: var(--green); }
+    .choice.bad { background: #fee2e2; border-color: #fca5a5; opacity: .6; animation: shake .35s; }
+    .choice.txt { min-height: 66px; font-size: 20px; text-align: center; }
+    .choice .note { min-width: 0; width: 100%; font-size: 18px; padding: 0 5px; }
+    .reveal { margin-top: 10px; font-family: 'Outfit', sans-serif; font-size: 23px; font-weight: 900; text-align: center; color: #431407; }
+    .score { font-family: 'Outfit', sans-serif; font-size: 44px; font-weight: 900; color: var(--green); text-align: center; }
+    .stars { font-size: 40px; text-align: center; letter-spacing: 4px; }
+
+    /* ---------- Buy game ---------- */
+    .mission { background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 3px solid #fdba74; }
+    .mpics { display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 40px; margin: 6px 0; flex-wrap: wrap; }
+    .mpics .lbl { font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 900; background: #fff; border-radius: 12px; padding: 2px 10px; border: 2px solid #fdba74; }
+    .pick-lbl { font-weight: 900; font-size: 16px; margin: 10px 0 6px; color: #431407; }
+    .chips { display: grid; gap: 6px; }
+    .chips.c5 { grid-template-columns: repeat(3, 1fr); }
+    .chips.c2 { grid-template-columns: 1fr 1fr; }
+    .chips.c3 { grid-template-columns: repeat(3, 1fr); }
+    .chip { min-height: 58px; border-radius: 14px; border: 3px solid var(--card-border); background: #fff; font-weight: 800; font-size: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; padding: 4px; }
+    .chip .e { font-size: 22px; }
+    .chip.on { background: var(--soft); border-color: var(--main); box-shadow: 0 0 0 2px var(--main) inset; }
+    .seller { display: flex; gap: 8px; align-items: flex-start; }
+    .seller .face { font-size: 44px; line-height: 1; }
+
+    .toast { position: fixed; left: 50%; top: 84px; transform: translateX(-50%); background: #431407; color: #fff; padding: 10px 18px; border-radius: 14px; font-weight: 800; z-index: 60; font-size: 18px; max-width: 90vw; text-align: center; }
+    .burst { position: fixed; z-index: 70; pointer-events: none; font-size: 30px; animation: fly 1.1s ease-out forwards; }
+    @keyframes fly { to { transform: translate(var(--dx), var(--dy)) rotate(260deg); opacity: 0; } }
+    #help { position: fixed; inset: 0; z-index: 50; background: rgba(67,20,7,.55); display: grid; place-items: center; padding: 14px; }
+    #help .card { max-width: 440px; max-height: 88vh; overflow: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="brand">
+        <div class="logo">🎫</div>
+        <div>
+          <h1>Tickets</h1>
+          <p>Buy a ticket • How much? • What time?</p>
+        </div>
+      </div>
+      <div class="tools">
+        <button type="button" class="tool" id="slowBtn" aria-label="Slow voice">🐢</button>
+        <button type="button" class="tool on" id="omBtn" aria-label="Show Afaan Oromoo">🇪🇹</button>
+        <button type="button" class="tool" id="helpBtn" aria-label="Help">?</button>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button type="button" class="tab active" data-tab="words"><span class="ic">🎫</span>1 Words</button>
+      <button type="button" class="tab" data-tab="talk"><span class="ic">💬</span>2 Talk</button>
+      <button type="button" class="tab" data-tab="listen"><span class="ic">👂🏾</span>3 Listen</button>
+      <button type="button" class="tab" data-tab="buy"><span class="ic">🛒</span>4 Buy!</button>
+      <button type="button" class="tab" data-tab="quiz"><span class="ic">⭐</span>5 Quiz</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- ============ 1. WORDS ============ -->
+    <section id="tab-words">
+      <p class="mute" style="text-align:center;margin:4px 0 10px">Tap. Listen. Say it 2 times. 🗣️</p>
+      <div class="words" id="words"></div>
+
+      <div class="sec">💵 How much is it?</div>
+      <div class="hscroll" id="priceRow"></div>
+
+      <div class="sec">🕗 What time is the bus?</div>
+      <div class="hscroll" id="clockRow"></div>
+
+      <div class="sec">🚏 The board</div>
+      <div id="boardWords"></div>
+      <p class="mute" style="text-align:center">Tap a line. Listen. 👆</p>
+    </section>
+
+    <!-- ============ 2. TALK ============ -->
+    <section id="tab-talk" class="hidden">
+      <div class="seg" id="dlgPick" style="margin-bottom:10px"></div>
+      <div class="scene" id="scene">
+                <div class="building">
+          <div class="sign">🎫 TICKET OFFICE</div>
+          <div class="window"><span id="sellerFace">👩🏾‍💼</span></div>
+        </div>
+        <div class="counter"></div>
+        <div class="person cust" id="custFace">🧍🏾‍♂️</div>
+        <div class="stop">🚏</div>
+        <div class="bus" id="sceneBus">🚌</div>
+        <div class="say s hidden" id="sayS"></div>
+        <div class="say c hidden" id="sayC"></div>
+      </div>
+      <div class="row" style="margin-bottom:10px">
+        <button type="button" class="btn small" id="roleBtn" style="flex:1">🙋🏾‍♂️ I am the customer</button>
+        <button type="button" class="btn small" id="dlgRestart">🔁</button>
+      </div>
+      <div class="card">
+        <div class="chat" id="chat"></div>
+        <div id="dlgTicket" style="margin-top:12px"></div>
+        <button type="button" class="btn main wide" id="dlgNext" style="margin-top:12px">▶ Start</button>
+      </div>
+    </section>
+
+    <!-- ============ 3. LISTEN ============ -->
+    <section id="tab-listen" class="hidden">
+      <div class="card" id="lisCard">
+        <div class="row" style="justify-content:space-between">
+          <span class="qnum" id="lisNum">1 / 10</span>
+          <span class="qnum">⭐ <span id="lisScore">0</span></span>
+        </div>
+        <div class="row" style="margin-top:10px;justify-content:center;gap:16px">
+          <button type="button" class="play" id="lisPlay" aria-label="Listen">🔊</button>
+          <button type="button" class="play slow" id="lisSlow" aria-label="Listen slowly">🐢</button>
+        </div>
+        <p class="mute" style="text-align:center;margin:8px 0 0" id="lisAsk">Listen. Tap the picture.</p>
+        <div class="choices three" id="lisChoices"></div>
+        <div class="reveal hidden" id="lisReveal"></div>
+        <div class="row" style="margin-top:12px">
+          <button type="button" class="btn" id="lisShow" style="flex:1">👀 Show words</button>
+          <button type="button" class="btn main hidden" id="lisNext" style="flex:1">Next ▶</button>
+        </div>
+      </div>
+      <div class="card hidden" id="lisEnd">
+        <div class="score" id="lisFinal"></div>
+        <div class="stars" id="lisStars"></div>
+        <button type="button" class="btn main wide" id="lisAgain">🔁 Again</button>
+      </div>
+    </section>
+
+    <!-- ============ 4. BUY! ============ -->
+    <section id="tab-buy" class="hidden">
+      <div class="card mission">
+        <div class="row" style="justify-content:space-between">
+          <span class="qnum" id="mTitle">Mission 1 of 6</span>
+          <span class="qnum">🎫 <span id="mDone">0</span></span>
+        </div>
+        <div class="mpics" id="mPics"></div>
+        <div class="row" style="justify-content:center;gap:10px">
+          <button type="button" class="play" id="mPlay" aria-label="Listen">🔊</button>
+          <div class="big blur" id="mText" style="font-size:21px;font-weight:900;flex:1;min-width:180px"></div>
+        </div>
+        <div class="row" style="justify-content:space-between;margin-top:8px">
+          <span class="mute">🗣️ Say it to Lewis 2 times.</span>
+          <button type="button" class="btn small" id="mShow">👀 Words</button>
+        </div>
+      </div>
+
+      <div id="buyBoard" style="margin-bottom:12px"></div>
+
+      <div class="card" id="buildCard">
+        <div class="big" style="font-size:21px;font-weight:900">Make the ticket 🖨️</div>
+        <div class="pick-lbl">1. Where to?</div>
+        <div class="chips c5" id="pickDest"></div>
+        <div class="pick-lbl">2. Single or return?</div>
+        <div class="chips c2" id="pickType"></div>
+        <div class="pick-lbl">3. How many?</div>
+        <div class="chips c3" id="pickNum"></div>
+        <button type="button" class="btn main wide" id="buyBtn" style="margin-top:14px">🎫 Buy the ticket</button>
+      </div>
+
+      <div class="card hidden" id="payCard">
+        <div class="seller"><div class="face">👩🏾‍💼</div><div class="bub s" id="sellerSay" style="max-width:100%"></div></div>
+        <button type="button" class="btn amber wide" id="askPrice" style="margin-top:10px">🗣️ “How much is it?”</button>
+        <div id="payArea" class="hidden">
+          <div class="pick-lbl">Pay! Tap the money 👇🏾</div>
+          <div class="notes-pick" id="notesPick"></div>
+          <div class="pick-lbl" style="display:flex;justify-content:space-between"><span>You give:</span><span id="giveTotal">0 birr</span></div>
+          <div class="wallet" id="wallet"><span class="mute">💵 …</span></div>
+          <div class="row" style="margin-top:10px">
+            <button type="button" class="btn" id="clearPay">↩️</button>
+            <button type="button" class="btn green" id="payBtn" style="flex:1">✅ “Here you are.”</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card hidden" id="doneCard">
+        <div class="seller"><div class="face">👩🏾‍💼</div><div class="bub s" id="sellerBye" style="max-width:100%"></div></div>
+        <div id="printed" style="margin-top:12px"></div>
+        <button type="button" class="btn main wide" id="nextMission" style="margin-top:12px">Next mission ▶</button>
+      </div>
+    </section>
+
+    <!-- ============ 5. QUIZ ============ -->
+    <section id="tab-quiz" class="hidden">
+      <div class="card" id="quizCard">
+        <div class="row" style="justify-content:space-between">
+          <span class="qnum" id="qzNum">1 / 10</span>
+          <span class="qnum">⭐ <span id="qzScore">0</span></span>
+        </div>
+        <div id="qzPic" style="margin-top:10px"></div>
+        <div style="margin-top:10px;font-family:'Outfit',sans-serif;font-size:23px;font-weight:900;line-height:1.2" id="qzQ"></div>
+        <div class="om" id="qzOm"></div>
+        <div class="choices" id="qzChoices"></div>
+        <button type="button" class="btn main wide hidden" id="qzNext" style="margin-top:12px">Next ▶</button>
+      </div>
+      <div class="card hidden" id="qzEnd">
+        <div class="score" id="qzFinal"></div>
+        <div class="stars" id="qzStars"></div>
+        <p class="mute" style="text-align:center">Send your score to Lewis in the Preply chat 💬</p>
+        <button type="button" class="btn amber wide" id="copyBtn">📋 Copy my score</button>
+        <button type="button" class="btn wide" id="qzAgain" style="margin-top:8px">🔁 Again</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="help" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0;font-size:22px">Akkamitti? 🇪🇹</h2>
+        <button type="button" class="btn" id="helpClose" style="min-height:48px">✖</button>
+      </div>
+      <p class="mute">1 Words: tuqi, dhaggeeffadhu, irra deebi'ii jedhi. 2 Talk: haasaa dhaggeeffadhu; “I am the customer” — ati maamila. 3 Listen: dhaggeeffadhu, suuraa tuqi. 4 Buy: tikeetii bitadhu, qarshii kaffali. 5 Quiz: deebii sirrii filadhu.</p>
+      <p class="mute">🐢 = sagalee suuta. 🇪🇹 = Afaan Oromoo agarsiisi / dhoksi.</p>
+    </div>
+  </div>
+
+<script>
+'use strict';
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+const state = { slow: false, om: true };
+let VOICE = null;
+function pickVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices();
+  VOICE = vs.find(v => v.lang === 'en-GB' && /female|libby|sonia|serena|kate|martha|google uk english female/i.test(v.name)) ||
+          vs.find(v => /^en[-_]GB/i.test(v.lang)) || null;
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text, opt) {
+  opt = opt || {};
+  if (!('speechSynthesis' in window) || !text) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text.replace(/[^\x20-\x7E’]/g, ' '));
+  u.lang = 'en-GB';
+  if (VOICE) u.voice = VOICE;
+  u.rate = opt.rate || (state.slow ? 0.66 : 0.88);
+  if (opt.onend) u.onend = opt.onend;
+  speechSynthesis.speak(u);
+}
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 1700);
+}
+function celebrate() {
+  const em = ['🎫', '🎉', '⭐', '🇪🇹', '👏🏾', '💵'];
+  for (let i = 0; i < 16; i++) {
+    const b = document.createElement('div');
+    b.className = 'burst'; b.textContent = em[i % em.length];
+    b.style.left = (window.innerWidth / 2) + 'px'; b.style.top = (window.innerHeight / 2) + 'px';
+    b.style.setProperty('--dx', (Math.random() * 300 - 150) + 'px');
+    b.style.setProperty('--dy', (Math.random() * -320 - 40) + 'px');
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 1200);
+  }
+}
+function shuffle(a) {
+  const r = a.slice();
+  for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+  return r;
+}
+const pick = a => a[Math.floor(Math.random() * a.length)];
+function starsFor(score, total) { const p = score / total; return p >= 0.9 ? '⭐⭐⭐' : p >= 0.6 ? '⭐⭐' : '⭐'; }
+
+$('#slowBtn').addEventListener('click', () => { state.slow = !state.slow; $('#slowBtn').classList.toggle('on', state.slow); speak(state.slow ? 'Slow voice.' : 'Normal voice.'); });
+$('#omBtn').addEventListener('click', () => { state.om = !state.om; $('#omBtn').classList.toggle('on', state.om); document.body.classList.toggle('no-om', !state.om); });
+$('#helpBtn').addEventListener('click', () => $('#help').classList.remove('hidden'));
+$('#helpClose').addEventListener('click', () => $('#help').classList.add('hidden'));
+
+$$('.tab').forEach(t => t.addEventListener('click', () => {
+  $$('.tab').forEach(x => x.classList.toggle('active', x === t));
+  ['words', 'talk', 'listen', 'buy', 'quiz'].forEach(id => $('#tab-' + id).classList.toggle('hidden', id !== t.dataset.tab));
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  window.scrollTo(0, 0);
+}));
+
+/* ================= DATA ================= */
+const DEST = [
+  { id: 'adama',    name: 'Adama',     how: 'bus',   pic: '🚌', t: [8, 0],  single: 150 },
+  { id: 'hawassa',  name: 'Hawassa',   how: 'bus',   pic: '🚌', t: [9, 30], single: 300 },
+  { id: 'jimma',    name: 'Jimma',     how: 'bus',   pic: '🚌', t: [7, 0],  single: 400 },
+  { id: 'bahirdar', name: 'Bahir Dar', how: 'bus',   pic: '🚌', t: [6, 30], single: 500 },
+  { id: 'diredawa', name: 'Dire Dawa', how: 'train', pic: '🚆', t: [10, 0], single: 350 }
+];
+const D = id => DEST.find(d => d.id === id);
+const NUMW = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+const timeWords = ([h, m]) => m === 0 ? `${NUMW[h]} o’clock` : `half past ${NUMW[h]}`;
+const timeDigits = ([h, m]) => `${h}:${m < 10 ? '0' + m : m}`;
+const priceOf = (d, ret, n) => d.single * (ret ? 2 : 1) * n;
+function request(d, ret, n) {
+  const type = ret ? 'return' : 'single';
+  return n === 1 ? `A ${type} ticket to ${d.name}, please.` : `${cap(NUMW[n])} ${type} tickets to ${d.name}, please.`;
+}
+
+/* ================= VISUAL HELPERS ================= */
+function clockSVG(h, m, size) {
+  size = size || 72;
+  const pt = (deg, len) => { const a = deg * Math.PI / 180; return [50 + len * Math.sin(a), 50 - len * Math.cos(a)]; };
+  let ticks = '';
+  for (let i = 0; i < 12; i++) {
+    const [x1, y1] = pt(i * 30, 40), [x2, y2] = pt(i * 30, i % 3 === 0 ? 32 : 36);
+    ticks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#1f2937" stroke-width="${i % 3 === 0 ? 4 : 2}" stroke-linecap="round"/>`;
+  }
+  const [hx, hy] = pt((h % 12) * 30 + m * 0.5, 24), [mx, my] = pt(m * 6, 35);
+  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" aria-hidden="true">
+    <circle cx="50" cy="50" r="46" fill="#fff" stroke="#9a3412" stroke-width="6"/>${ticks}
+    <line x1="50" y1="50" x2="${hx}" y2="${hy}" stroke="#1f2937" stroke-width="7" stroke-linecap="round"/>
+    <line x1="50" y1="50" x2="${mx}" y2="${my}" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="50" cy="50" r="5" fill="#1f2937"/></svg>`;
+}
+function noteHTML(v) { return `<span class="note n${v}"><small>🇪🇹</small>${v}<small>birr</small></span>`; }
+function priceHTML(v) {
+  // show a price as a little pile of notes
+  let left = v, parts = [];
+  [200, 100, 50, 10].forEach(n => { while (left >= n) { parts.push(n); left -= n; } });
+  return `<div style="display:flex;flex-wrap:wrap;gap:3px;justify-content:center">${parts.map(n => `<span class="note n${n}" style="min-width:0;height:26px;font-size:12px;padding:0 5px">${n}</span>`).join('')}</div>`;
+}
+function boardHTML(hl, tap) {
+  return `<div class="board${tap ? ' tap' : ''}"><div class="bt"><span>🚏 ADDIS ABABA → </span><span>DEPARTURES</span></div>
+  <table><tr><th></th><th>TO</th><th>TIME</th><th class="num">SINGLE</th><th class="num">RETURN</th></tr>
+  ${DEST.map(d => `<tr data-id="${d.id}" class="${d.id === hl ? 'hl' : ''}"><td>${d.pic}</td><td>${d.name}</td><td>${timeDigits(d.t)}</td><td class="num">${d.single}</td><td class="num">${d.single * 2}</td></tr>`).join('')}
+  </table><div style="color:#9ca3af;font-size:11px;font-weight:800;text-align:right;margin-top:4px">prices in birr</div></div>`;
+}
+let seatNo = 11;
+function ticketHTML(d, ret, n) {
+  seatNo = 3 + Math.floor(Math.random() * 40);
+  const seats = n === 1 ? `${seatNo}` : `${seatNo}–${seatNo + n - 1}`;
+  return `<div class="ticket print">
+    <div class="tk">
+      <div class="tk-top"><span>ABDI EXPRESS ${d.how === 'train' ? 'TRAIN' : 'BUS'}</span><span>🎫 TICKET</span></div>
+      <div class="route"><span><small>FROM</small><br>Addis Ababa</span><span class="arr">${ret ? '⇄' : '➜'}</span><span><small>TO</small><br>${d.name}</span></div>
+      <div class="fields">
+        <div class="f"><span>TYPE</span><b><span class="badge ${ret ? 'return' : 'single'}">${ret ? 'RETURN' : 'SINGLE'}</span></b></div>
+        <div class="f"><span>TIME</span><b>🕗 ${timeDigits(d.t)}</b></div>
+        <div class="f"><span>PEOPLE</span><b>${'🧑🏾'.repeat(n)} ×${n}</b></div>
+        <div class="f"><span>PRICE</span><b>${priceOf(d, ret, n)} birr</b></div>
+      </div>
+    </div>
+    <div class="stub"><span class="pic">${d.pic}</span>SEAT<b>${seats}</b></div>
+  </div>`;
+}
+function miniTicket(d, ret) {
+  return `<div class="mini-ticket"><span style="font-size:26px">${d.pic}</span><span class="pl">${d.name}</span><span class="ar">${ret ? '⇄' : '➜'}</span><span class="badge ${ret ? 'return' : 'single'}">${ret ? 'RETURN' : 'SINGLE'}</span></div>`;
+}
+
+/* ================= 1. WORDS ================= */
+const WORDS = [
+  { pic: '🎫', w: 'a ticket', ex: 'A ticket, please.', om: 'tikeetii' },
+  { pic: '🏪', w: 'the ticket office', ex: 'Where is the ticket office?', om: 'waajjira tikeetii' },
+  { pic: '🚏', w: 'the bus station', ex: 'I go to the bus station.', om: 'buufata awtoobisii' },
+  { pic: '🚉', w: 'the train station', ex: 'Where is the train station?', om: 'buufata baaburaa' },
+  { pic: 'A ➜ B', txt: 1, w: 'single', ex: 'A single ticket, please.', om: 'deemsa qofa' },
+  { pic: 'A ⇄ B', txt: 1, w: 'return', ex: 'A return ticket, please.', om: 'deemee deebi’uu' },
+  { pic: '💵❓', w: 'How much is it?', ex: 'It’s 150 birr.', om: 'Meeqa?' },
+  { pic: '🕗❓', w: 'What time is the bus?', ex: 'At eight o’clock.', om: 'Sa’aa meeqa?' },
+  { pic: '💺', w: 'a seat', ex: 'Seat number 12.', om: 'teessoo' },
+  { pic: '🤲🏾', w: 'Here you are.', ex: 'Thank you!', om: 'Kunoo.' },
+  { pic: '🪙', w: 'your change', ex: 'Here’s your change.', om: 'qarshii hafe' },
+  { pic: '🧑🏾🧑🏾', w: 'two tickets', ex: 'Two tickets, please.', om: 'tikeetii lama' }
+];
+$('#words').innerHTML = WORDS.map((x, i) => `<button type="button" class="wcard" data-i="${i}"><span class="pic${x.txt ? ' txt' : ''}">${x.pic}</span><b>${x.w}</b><span class="ex">${x.ex}</span><span class="om">${x.om}</span></button>`).join('');
+$('#words').addEventListener('click', e => {
+  const b = e.target.closest('.wcard'); if (!b) return;
+  $$('.wcard').forEach(x => x.classList.toggle('lit', x === b));
+  const x = WORDS[+b.dataset.i];
+  speak(`${x.w}. ${x.ex}`);
+});
+const PRICES = [50, 100, 150, 200, 300, 350, 400, 500];
+$('#priceRow').innerHTML = PRICES.map(v => `<button type="button" data-v="${v}">${noteHTML(v)}</button>`).join('');
+$('#priceRow').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) speak(`It’s ${b.dataset.v} birr.`); });
+const TIMES = [[6, 0], [6, 30], [7, 0], [7, 30], [8, 0], [9, 30], [10, 0], [11, 30]];
+$('#clockRow').innerHTML = TIMES.map((t, i) => `<button type="button" class="clockbtn" data-i="${i}">${clockSVG(t[0], t[1], 70)}<span>${timeDigits(t)}</span></button>`).join('');
+$('#clockRow').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) speak(`At ${timeWords(TIMES[+b.dataset.i])}.`); });
+$('#boardWords').innerHTML = boardHTML(null, true);
+$('#boardWords').addEventListener('click', e => {
+  const tr = e.target.closest('tr[data-id]'); if (!tr) return;
+  const d = D(tr.dataset.id);
+  $('#boardWords').innerHTML = boardHTML(d.id, true);
+  speak(`The ${d.how} to ${d.name} is at ${timeWords(d.t)}. A single ticket is ${d.single} birr. A return ticket is ${d.single * 2} birr.`);
+});
+
+/* ================= 2. TALK ================= */
+const DIALOGUES = [
+  { label: '🚌 Adama', d: 'adama', ret: false, n: 1, lines: [
+    ['s', 'Hello. Can I help you?'],
+    ['c', 'Hello. A ticket to Adama, please.', 'A ticket to … , please.'],
+    ['s', 'Single or return?'],
+    ['c', 'Single, please.', 'Single / return'],
+    ['s', 'That’s 150 birr.'],
+    ['c', 'What time is the bus?', 'What time …?'],
+    ['s', 'At eight o’clock.'],
+    ['c', 'Here you are.', 'Here … .'],
+    ['s', 'Thank you. Here’s your ticket.', null, 'ticket'],
+    ['c', 'Thank you. Goodbye!', 'Thank …'] ] },
+  { label: '🚌 Jimma', d: 'jimma', ret: true, n: 1, lines: [
+    ['s', 'Good morning. Can I help you?'],
+    ['c', 'Good morning. A return ticket to Jimma, please.', 'A return ticket to … , please.'],
+    ['c', 'How much is it?', 'How much …?'],
+    ['s', 'It’s 800 birr.'],
+    ['c', 'Here you are. 1000 birr.', 'Here you are.'],
+    ['s', 'Thank you. Here’s your change. 200 birr.'],
+    ['c', 'What time is the bus?', 'What time …?'],
+    ['s', 'At seven o’clock. Here’s your ticket.', null, 'ticket'],
+    ['c', 'Thank you very much!', 'Thank you …'] ] },
+  { label: '🚆 Dire Dawa', d: 'diredawa', ret: false, n: 2, lines: [
+    ['c', 'Excuse me, where is the ticket office?', 'Excuse me, where is …?'],
+    ['s', 'Go straight. It’s on the left.'],
+    ['c', 'Hello. Two single tickets to Dire Dawa, please.', 'Two single tickets to … , please.'],
+    ['s', 'Two single tickets. That’s 700 birr.'],
+    ['c', 'What time is the train?', 'What time …?'],
+    ['s', 'At ten o’clock.'],
+    ['c', 'Here you are.', 'Here … .'],
+    ['s', 'Thank you. Here are your tickets.', null, 'ticket'],
+    ['c', 'Thanks. Bye!', 'Thanks …'] ] }
+];
+const TK = { d: 0, i: 0, role: false, waiting: false };
+$('#dlgPick').innerHTML = DIALOGUES.map((x, i) => `<button type="button" data-i="${i}" class="${i === 0 ? 'on' : ''}">${x.label}</button>`).join('');
+$('#dlgPick').addEventListener('click', e => {
+  const b = e.target.closest('[data-i]'); if (!b) return;
+  $$('#dlgPick button').forEach(x => x.classList.toggle('on', x === b));
+  startDialogue(+b.dataset.i);
+});
+function startDialogue(k) {
+  TK.d = k; TK.i = 0; TK.waiting = false;
+  $('#chat').innerHTML = ''; $('#dlgTicket').innerHTML = '';
+  $('#sayS').classList.add('hidden'); $('#sayC').classList.add('hidden');
+  $('#sceneBus').classList.remove('go');
+  $('#sceneBus').textContent = D(DIALOGUES[k].d).pic;
+  $('#dlgNext').textContent = '▶ Start';
+  $('#dlgNext').disabled = false;
+}
+function sceneSay(who, text) {
+  const el = who === 's' ? $('#sayS') : $('#sayC');
+  const other = who === 's' ? $('#sayC') : $('#sayS');
+  el.textContent = (who === 's' ? '👩🏾‍💼 ' : '🧍🏾‍♂️ ') + text; el.classList.remove('hidden'); other.classList.add('hidden');
+  const face = who === 's' ? $('#sellerFace') : $('#custFace');
+  face.classList.remove('talk'); void face.offsetWidth; face.classList.add('talk');
+  if (who === 's') { $('#sellerFace').style.display = 'inline-block'; }
+}
+function addBubble(line, hidden) {
+  const [who, text, hint] = line;
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = `bub ${who}` + (hidden ? ' turn' : '');
+  b.dataset.text = text;
+  b.innerHTML = `<span class="who">${who === 's' ? '👩🏾‍💼 Ticket seller' : '🧑🏾 Customer'}</span>` +
+    (hidden ? `<span class="hint">🗣️ Your turn! ${hint || ''}</span><span class="blur">${text}</span>` : text);
+  $('#chat').appendChild(b);
+  b.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  return b;
+}
+$('#chat').addEventListener('click', e => {
+  const b = e.target.closest('.bub'); if (!b) return;
+  if (b.classList.contains('turn')) {
+    b.classList.remove('turn');
+    b.innerHTML = `<span class="who">🧑🏾 Customer</span>${b.dataset.text}`;
+    TK.waiting = false;
+    $('#dlgNext').disabled = false;
+  }
+  speak(b.dataset.text);
+});
+function finishLine(line) {
+  if (line[3] === 'ticket') {
+    const dl = DIALOGUES[TK.d];
+    $('#dlgTicket').innerHTML = ticketHTML(D(dl.d), dl.ret, dl.n);
+  }
+}
+$('#dlgNext').addEventListener('click', () => {
+  const dl = DIALOGUES[TK.d];
+  if (TK.i >= dl.lines.length) { startDialogue(TK.d); return; }
+  const line = dl.lines[TK.i];
+  const yourTurn = TK.role && line[0] === 'c';
+  addBubble(line, yourTurn);
+  sceneSay(line[0], yourTurn ? '🗣️ …?' : line[1]);
+  if (yourTurn) {
+    TK.waiting = true;
+    $('#dlgNext').disabled = true;
+    toast('🗣️ Your turn! Say it. Then tap the bubble.');
+    setTimeout(() => { $('#dlgNext').disabled = false; }, 2500);
+  } else {
+    speak(line[1]);
+  }
+  finishLine(line);
+  TK.i++;
+  if (TK.i >= dl.lines.length) {
+    $('#dlgNext').textContent = '🔁 Again';
+    setTimeout(() => { $('#sceneBus').classList.add('go'); celebrate(); }, 1200);
+  } else {
+    $('#dlgNext').textContent = 'Next ▶';
+  }
+});
+$('#roleBtn').addEventListener('click', () => {
+  TK.role = !TK.role;
+  $('#roleBtn').classList.toggle('main', TK.role);
+  $('#roleBtn').textContent = TK.role ? '🙋🏾‍♂️ I am the customer ✅' : '🙋🏾‍♂️ I am the customer';
+  startDialogue(TK.d);
+});
+$('#dlgRestart').addEventListener('click', () => startDialogue(TK.d));
+startDialogue(0);
+
+/* ================= 3. LISTEN ================= */
+const LZ = { order: [], i: 0, score: 0, answered: false };
+function makeListen() {
+  const items = [];
+  for (let k = 0; k < 4; k++) {
+    const d = pick(DEST), ret = Math.random() < 0.5;
+    const other = pick(DEST.filter(x => x !== d));
+    items.push({ kind: 'ticket', say: request(d, ret, 1), ans: `${d.id}-${ret}`,
+      opts: [[d, ret], [d, !ret], [other, ret]].map(([dd, rr]) => ({ id: `${dd.id}-${rr}`, html: miniTicket(dd, rr) })) });
+  }
+  shuffle(PRICES).slice(0, 3).forEach(v => {
+    const others = shuffle(PRICES.filter(x => x !== v)).slice(0, 2);
+    items.push({ kind: 'price', say: `It’s ${v} birr.`, ans: String(v), opts: [v].concat(others).map(x => ({ id: String(x), html: noteHTML(x) })) });
+  });
+  shuffle(TIMES).slice(0, 3).forEach(t => {
+    const others = shuffle(TIMES.filter(x => x !== t)).slice(0, 2);
+    items.push({ kind: 'time', say: `The bus is at ${timeWords(t)}.`, ans: timeDigits(t), opts: [t].concat(others).map(x => ({ id: timeDigits(x), html: clockSVG(x[0], x[1], 76) })) });
+  });
+  return shuffle(items);
+}
+function startListen(autoplay) {
+  LZ.order = makeListen(); LZ.i = 0; LZ.score = 0;
+  $('#lisEnd').classList.add('hidden'); $('#lisCard').classList.remove('hidden');
+  renderListen(autoplay);
+}
+function renderListen(autoplay) {
+  const q = LZ.order[LZ.i];
+  LZ.answered = false;
+  $('#lisNum').textContent = `${LZ.i + 1} / ${LZ.order.length}`;
+  $('#lisScore').textContent = LZ.score;
+  $('#lisReveal').classList.add('hidden'); $('#lisReveal').textContent = q.say;
+  $('#lisNext').classList.add('hidden'); $('#lisShow').classList.remove('hidden');
+  $('#lisAsk').textContent = q.kind === 'ticket' ? 'Listen. Which ticket? 🎫' : q.kind === 'price' ? 'Listen. How much? 💵' : 'Listen. What time? 🕗';
+  $('#lisChoices').innerHTML = shuffle(q.opts).map(o => `<button type="button" class="choice" data-id="${o.id}">${o.html}</button>`).join('');
+  if (autoplay) setTimeout(() => speak(q.say), 250);
+}
+$('#lisChoices').addEventListener('click', e => {
+  const b = e.target.closest('.choice'); if (!b || LZ.answered) return;
+  const q = LZ.order[LZ.i];
+  if (b.dataset.id === q.ans) {
+    if (!b.dataset.tried) LZ.score++;
+    LZ.answered = true; b.classList.add('good');
+    $('#lisScore').textContent = LZ.score;
+    $('#lisReveal').classList.remove('hidden'); $('#lisShow').classList.add('hidden'); $('#lisNext').classList.remove('hidden');
+    speak(q.say);
+  } else {
+    b.classList.add('bad');
+    $$('.choice', $('#lisChoices')).forEach(x => { x.dataset.tried = '1'; });
+    setTimeout(() => speak(q.say), 400);
+  }
+});
+$('#lisPlay').addEventListener('click', () => speak(LZ.order[LZ.i].say));
+$('#lisSlow').addEventListener('click', () => speak(LZ.order[LZ.i].say, { rate: 0.6 }));
+$('#lisShow').addEventListener('click', () => $('#lisReveal').classList.remove('hidden'));
+$('#lisNext').addEventListener('click', () => {
+  LZ.i++;
+  if (LZ.i >= LZ.order.length) {
+    $('#lisCard').classList.add('hidden'); $('#lisEnd').classList.remove('hidden');
+    $('#lisFinal').textContent = `${LZ.score} / ${LZ.order.length}`;
+    $('#lisStars').textContent = starsFor(LZ.score, LZ.order.length);
+    celebrate(); speak(`Well done, Abdi! ${LZ.score} out of ${LZ.order.length}.`);
+  } else renderListen(true);
+});
+$('#lisAgain').addEventListener('click', () => startListen(true));
+
+/* ================= 4. BUY! ================= */
+const MISSIONS = [
+  { d: 'adama', ret: false, n: 1 },
+  { d: 'jimma', ret: true, n: 1 },
+  { d: 'hawassa', ret: false, n: 2 },
+  { d: 'diredawa', ret: false, n: 1 },
+  { d: 'adama', ret: true, n: 2 },
+  { d: 'bahirdar', ret: true, n: 1 }
+];
+const BY = { m: 0, done: 0, sel: { d: null, ret: null, n: null }, give: [], price: 0 };
+$('#pickDest').innerHTML = DEST.map(d => `<button type="button" class="chip" data-v="${d.id}"><span class="e">${d.pic}</span>${d.name}</button>`).join('');
+$('#pickType').innerHTML = `<button type="button" class="chip" data-v="0"><span class="e">A ➜ B</span>single</button><button type="button" class="chip" data-v="1"><span class="e">A ⇄ B</span>return</button>`;
+$('#pickNum').innerHTML = [1, 2, 3].map(n => `<button type="button" class="chip" data-v="${n}"><span class="e">${'🎫'.repeat(n)}</span>${n}</button>`).join('');
+function chipGroup(id, key, conv, sayFn) {
+  $(id).addEventListener('click', e => {
+    const b = e.target.closest('.chip'); if (!b) return;
+    $$('.chip', $(id)).forEach(x => x.classList.toggle('on', x === b));
+    BY.sel[key] = conv(b.dataset.v);
+    speak(sayFn(BY.sel[key]));
+  });
+}
+chipGroup('#pickDest', 'd', v => v, v => D(v).name);
+chipGroup('#pickType', 'ret', v => v === '1', v => v ? 'return' : 'single');
+chipGroup('#pickNum', 'n', v => +v, v => NUMW[v]);
+$('#notesPick').innerHTML = [200, 100, 50, 10].map(v => `<button type="button" data-v="${v}">${noteHTML(v)}</button>`).join('');
+
+function startMission(k, autoplay) {
+  BY.price = 0; BY.m = k; BY.sel = { d: null, ret: null, n: null }; BY.give = [];
+  const m = MISSIONS[k], d = D(m.d);
+  $('#mTitle').textContent = `Mission ${k + 1} of ${MISSIONS.length}`;
+  $('#mPics').innerHTML = `<span>${'🎫'.repeat(m.n)}</span><span class="lbl">${m.ret ? 'A ⇄ B' : 'A ➜ B'}</span><span>${d.pic}</span><span class="lbl">${d.name}</span>`;
+  $('#mText').textContent = request(d, m.ret, m.n);
+  $('#mText').classList.add('blur'); $('#mShow').textContent = '👀 Words';
+  $('#buyBoard').innerHTML = boardHTML(null, false);
+  $$('#buildCard .chip').forEach(c => c.classList.remove('on'));
+  $('#buildCard').classList.remove('hidden');
+  $('#payCard').classList.add('hidden'); $('#doneCard').classList.add('hidden');
+  $('#payArea').classList.add('hidden'); $('#askPrice').classList.remove('hidden');
+  if (autoplay) setTimeout(() => speak(request(d, m.ret, m.n)), 250);
+}
+$('#mPlay').addEventListener('click', () => { const m = MISSIONS[BY.m]; speak(request(D(m.d), m.ret, m.n)); });
+$('#mShow').addEventListener('click', () => {
+  const on = $('#mText').classList.toggle('blur');
+  $('#mShow').textContent = on ? '👀 Words' : '🙈 Hide';
+});
+$('#buyBtn').addEventListener('click', () => {
+  const m = MISSIONS[BY.m], s = BY.sel;
+  const wrong = [];
+  if (s.d !== m.d) wrong.push('#pickDest');
+  if (s.ret !== m.ret) wrong.push('#pickType');
+  if (s.n !== m.n) wrong.push('#pickNum');
+  if (wrong.length) {
+    wrong.forEach(id => { $(id).classList.remove('shake'); void $(id).offsetWidth; $(id).classList.add('shake'); });
+    toast('Not yet! Check ' + wrong.map(id => ({ '#pickDest': '1', '#pickType': '2', '#pickNum': '3' })[id]).join(' + ') + ' 👀');
+    speak('Listen again. ' + request(D(m.d), m.ret, m.n));
+    return;
+  }
+  const d = D(m.d);
+  BY.price = priceOf(d, m.ret, m.n);
+  $('#buyBoard').innerHTML = boardHTML(d.id, false);
+  $('#buildCard').classList.add('hidden');
+  $('#payCard').classList.remove('hidden');
+  const line = `${request(d, m.ret, m.n).replace(', please.', '')}. Yes, of course!`;
+  $('#sellerSay').innerHTML = `<span class="who">👩🏾‍💼 Ticket seller</span>${line}`;
+  speak(line);
+  setTimeout(() => $('#payCard').scrollIntoView({ behavior: 'smooth', block: 'center' }), 200);
+});
+$('#askPrice').addEventListener('click', () => {
+  const line = `It’s ${BY.price} birr.`;
+  $('#sellerSay').innerHTML = `<span class="who">👩🏾‍💼 Ticket seller</span>${line}<div style="margin-top:6px">${priceHTML(BY.price)}</div>`;
+  speak(line);
+  $('#askPrice').classList.add('hidden');
+  $('#payArea').classList.remove('hidden');
+  renderWallet();
+});
+function renderWallet() {
+  const total = BY.give.reduce((a, b) => a + b, 0);
+  $('#giveTotal').textContent = `${total} birr`;
+  $('#wallet').innerHTML = BY.give.length ? BY.give.map(noteHTML).join('') : '<span class="mute">💵 …</span>';
+}
+$('#notesPick').addEventListener('click', e => {
+  const b = e.target.closest('[data-v]'); if (!b) return;
+  if (BY.give.length >= 12) return;
+  BY.give.push(+b.dataset.v);
+  renderWallet();
+  speak(`${BY.give.reduce((a, c) => a + c, 0)} birr`);
+});
+$('#clearPay').addEventListener('click', () => { BY.give = []; renderWallet(); });
+$('#payBtn').addEventListener('click', () => {
+  if (!BY.price || $('#payCard').classList.contains('hidden')) return;
+  const total = BY.give.reduce((a, b) => a + b, 0);
+  if (total < BY.price) {
+    toast(`More money! 💵 ${BY.price - total} birr`);
+    speak(`Sorry, it’s ${BY.price} birr.`);
+    return;
+  }
+  const m = MISSIONS[BY.m], d = D(m.d);
+  const change = total - BY.price;
+  const plural = m.n > 1;
+  const line = `Thank you. ` + (change ? `Here’s your change. ${change} birr. ` : '') +
+    `Here ${plural ? 'are your tickets' : 'is your ticket'}. The ${d.how} is at ${timeWords(d.t)}.`;
+  $('#sellerBye').innerHTML = `<span class="who">👩🏾‍💼 Ticket seller</span>${line}` + (change ? `<div style="margin-top:6px">🪙 ${priceHTML(change)}</div>` : '');
+  $('#printed').innerHTML = ticketHTML(d, m.ret, m.n);
+  $('#payCard').classList.add('hidden');
+  $('#doneCard').classList.remove('hidden');
+  BY.done++; $('#mDone').textContent = BY.done;
+  $('#nextMission').textContent = BY.m + 1 < MISSIONS.length ? 'Next mission ▶' : '🔁 Start again';
+  celebrate();
+  speak(line);
+  setTimeout(() => $('#doneCard').scrollIntoView({ behavior: 'smooth', block: 'center' }), 200);
+});
+$('#nextMission').addEventListener('click', () => { startMission((BY.m + 1) % MISSIONS.length, true); window.scrollTo(0, 0); });
+
+/* ================= 5. QUIZ ================= */
+const QUIZ = [
+  { q: 'Can I ___ a ticket, please?', opts: ['have', 'do', 'go'], ans: 0 },
+  { q: 'Which one is correct? ✅', om: 'Kamtu sirrii?', opts: ['A ticket to Adama, please.', 'A ticket for go Adama.'], ans: 0 },
+  { pic: '<div style="text-align:center;font-family:Outfit;font-size:40px;font-weight:900;color:#9a3412">A ➜ B</div>', q: 'What ticket is this?', opts: ['single', 'return'], ans: 0 },
+  { pic: '<div style="text-align:center;font-family:Outfit;font-size:40px;font-weight:900;color:#9a3412">A ⇄ B</div>', q: 'What ticket is this?', opts: ['return', 'single'], ans: 0 },
+  { q: 'How ___ is it?', opts: ['much', 'many', 'time'], ans: 0 },
+  { board: 'jimma', q: 'What time is the bus to Jimma?', opts: ['At seven o’clock.', 'At eight o’clock.', 'At half past nine.'], ans: 0 },
+  { board: 'hawassa', q: 'How much is a single ticket to Hawassa?', opts: ['300 birr', '600 birr', '150 birr'], ans: 0 },
+  { board: 'adama', q: 'How much is a return ticket to Adama?', opts: ['300 birr', '150 birr', '400 birr'], ans: 0 },
+  { clock: [9, 30], q: 'What time is it?', opts: ['half past nine', 'half past ten', 'nine o’clock'], ans: 0 },
+  { q: 'Here ___ are. 🤲🏾💵', opts: ['you', 'your', 'is'], ans: 0 },
+  { q: '“Excuse me, where is the ticket office?”', opts: ['Go straight. It’s on the left.', 'It’s 150 birr.', 'At eight o’clock.'], ans: 0 },
+  { q: 'Which one is correct? ✅', om: 'Kamtu sirrii?', opts: ['Two tickets, please.', 'Two ticket, please.'], ans: 0 }
+];
+const QZ = { i: 0, score: 0, tried: false, done: false, order: [] };
+function startQuiz() {
+  QZ.i = 0; QZ.score = 0;
+  QZ.order = QUIZ.map(q => ({ ...q, shuffled: shuffle(q.opts.map((o, k) => ({ o, k }))) }));
+  $('#qzEnd').classList.add('hidden'); $('#quizCard').classList.remove('hidden');
+  renderQuiz();
+}
+function renderQuiz() {
+  const q = QZ.order[QZ.i];
+  QZ.tried = false; QZ.done = false;
+  $('#qzNum').textContent = `${QZ.i + 1} / ${QZ.order.length}`;
+  $('#qzScore').textContent = QZ.score;
+  $('#qzPic').innerHTML = q.board ? boardHTML(null, false) : q.clock ? `<div style="text-align:center">${clockSVG(q.clock[0], q.clock[1], 120)}</div>` : (q.pic || '');
+  $('#qzQ').textContent = q.q;
+  $('#qzOm').textContent = q.om || '';
+  $('#qzChoices').innerHTML = q.shuffled.map(s => `<button type="button" class="choice txt" data-k="${s.k}">${s.o}</button>`).join('');
+  $('#qzNext').classList.add('hidden');
+}
+$('#qzChoices').addEventListener('click', e => {
+  const b = e.target.closest('.choice'); if (!b || QZ.done) return;
+  const q = QZ.order[QZ.i];
+  if (+b.dataset.k === q.ans) {
+    if (!QZ.tried) QZ.score++;
+    QZ.done = true; b.classList.add('good');
+    $('#qzScore').textContent = QZ.score;
+    if (q.board) $('#qzPic').innerHTML = boardHTML(q.board, false);
+    speak(q.q.indexOf('___') >= 0 ? q.q.replace('___', q.opts[q.ans]) : q.opts[q.ans]);
+    $('#qzNext').classList.remove('hidden');
+  } else { QZ.tried = true; b.classList.add('bad'); }
+});
+$('#qzNext').addEventListener('click', () => {
+  QZ.i++;
+  if (QZ.i >= QZ.order.length) {
+    $('#quizCard').classList.add('hidden'); $('#qzEnd').classList.remove('hidden');
+    $('#qzFinal').textContent = `${QZ.score} / ${QZ.order.length}`;
+    $('#qzStars').textContent = starsFor(QZ.score, QZ.order.length);
+    celebrate(); speak(`Great job, Abdi! ${QZ.score} out of ${QZ.order.length}.`);
+  } else renderQuiz();
+});
+$('#qzAgain').addEventListener('click', startQuiz);
+$('#copyBtn').addEventListener('click', () => {
+  const text = `Abdi • Tickets quiz: ${QZ.score}/${QZ.order.length} ${starsFor(QZ.score, QZ.order.length)} (Listen: ${LZ.score}/${LZ.order.length} • Tickets bought: ${BY.done})`;
+  const ok = () => toast('Copied! Paste it in Preply 💬');
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, () => window.prompt('Copy this:', text));
+  else window.prompt('Copy this:', text);
+});
+
+/* Init — no autoplay on load (phones block it) */
+startListen(false);
+startMission(0, false);
+startQuiz();
+</script>
+</body>
+</html>
