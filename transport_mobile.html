@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#1d4ed8">
+  <title>Transport + Directions • English with Abdi (Ethiopia 🇪🇹)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #1d4ed8; --blue-dark: #1e3a8a; --green: #15803d; --green-dark: #14532d;
+      --page-bg: #eaf0fb; --card-border: #d4dcef; --text: #1a2133; --mute: #55607a;
+      --road: #9ca3af; --amber: #fbbf24; --rose: #e11d48; --om: #047857;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--page-bg); color: var(--text);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      font-size: 19px; line-height: 1.35;
+      -webkit-tap-highlight-color: transparent; overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    h1, h2, .big { font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif; }
+    button { font: inherit; color: inherit; touch-action: manipulation; cursor: pointer; }
+    button:active { transform: scale(0.97); }
+    .wrap { max-width: 480px; margin: 0 auto; padding: 10px 12px 28px; }
+
+    header { position: sticky; top: 0; z-index: 30; background: #fff; border-bottom: 2px solid #dbeafe; box-shadow: 0 2px 8px rgba(20,30,70,.06); }
+    .bar { max-width: 480px; margin: 0 auto; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .logo { width: 40px; height: 40px; border-radius: 12px; background: var(--blue); color: #fff; display: grid; place-items: center; font-size: 22px; flex-shrink: 0; }
+    .brand h1 { font-size: 18px; margin: 0; font-weight: 800; color: #0f1c4d; white-space: nowrap; }
+    .brand p { font-size: 13px; margin: 0; color: var(--mute); font-weight: 700; }
+    .tools { display: flex; gap: 6px; }
+    .tool { min-width: 48px; height: 48px; border-radius: 14px; border: 2px solid #bfdbfe; background: #eff6ff; font-size: 22px; font-weight: 800; padding: 0 8px; }
+    .tool.on { background: var(--blue); border-color: var(--blue-dark); color: #fff; }
+
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; max-width: 480px; margin: 0 auto; padding: 0 12px 8px; }
+    .tab { min-height: 56px; border-radius: 14px; border: 2px solid var(--card-border); background: #fff; font-weight: 800; font-size: 14px; line-height: 1.1; padding: 4px 2px; }
+    .tab .ic { display: block; font-size: 22px; }
+    .tab.active { background: var(--blue); color: #fff; border-color: var(--blue-dark); box-shadow: 0 3px 8px rgba(29,78,216,.28); }
+
+    .card { background: #fff; border: 2px solid var(--card-border); border-radius: 20px; box-shadow: 0 4px 14px rgba(20,30,70,.08); padding: 14px; margin-bottom: 12px; }
+    .hidden { display: none !important; }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .mute { color: var(--mute); font-size: 16px; font-weight: 700; }
+    .om { color: var(--om); font-size: 15px; font-weight: 700; font-style: italic; }
+    body.no-om .om { display: none; }
+
+    .btn { min-height: 56px; border-radius: 16px; border: 2px solid var(--card-border); background: #fff; font-weight: 800; font-size: 19px; padding: 8px 14px; }
+    .btn.blue { background: var(--blue); color: #fff; border-color: var(--blue-dark); }
+    .btn.green { background: var(--green); color: #fff; border-color: var(--green-dark); }
+    .btn.amber { background: var(--amber); border-color: #d97706; color: #1c1917; }
+    .btn.wide { width: 100%; }
+    .play { width: 64px; height: 64px; border-radius: 50%; border: 0; background: var(--blue); color: #fff; font-size: 30px; flex-shrink: 0; box-shadow: 0 3px 8px rgba(29,78,216,.3); }
+    .play.slow { background: #0f766e; font-size: 26px; }
+
+    /* Words tab */
+    .rule { background: #eff6ff; border: 2px solid #bfdbfe; border-radius: 16px; padding: 10px 12px; margin-bottom: 12px; }
+    .rule .big { font-size: 24px; font-weight: 900; color: #0f1c4d; line-height: 1.2; }
+    .rule .no { color: var(--rose); text-decoration: line-through; font-weight: 800; }
+    .words { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .wcard { min-height: 128px; border-radius: 18px; border: 3px solid var(--card-border); background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 6px; }
+    .wcard .pic { font-size: 50px; line-height: 1; }
+    .wcard b { font-family: 'Outfit', sans-serif; font-size: 22px; font-weight: 900; }
+    .wcard.lit { background: #dbeafe; border-color: var(--blue); }
+    .ask { background: #fffbeb; border: 2px dashed #f59e0b; border-radius: 16px; padding: 12px; margin-top: 12px; }
+    .ask .big { font-size: 24px; font-weight: 900; line-height: 1.2; color: #1c1917; }
+
+    /* Listen / Trip / Quiz */
+    .qnum { font-weight: 800; color: var(--mute); font-size: 16px; }
+    .choices { display: grid; gap: 10px; margin-top: 12px; }
+    .choices.two { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+    .choices.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .choice { min-height: 110px; border-radius: 18px; border: 3px solid var(--card-border); background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; font-weight: 800; font-size: 16px; }
+    .choice .pic { font-size: 46px; line-height: 1; }
+    .choice.good { background: #dcfce7; border-color: var(--green); }
+    .choice.bad { background: #fee2e2; border-color: #fca5a5; opacity: .6; animation: shake .35s; }
+    .choice.txt { min-height: 72px; font-size: 21px; text-align: center; }
+    @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    .diag { display: flex; align-items: center; justify-content: center; gap: 2px; font-size: 30px; line-height: 1; }
+    .diag.col { flex-direction: column; gap: 1px; }
+    .diag .rd { width: 54px; height: 9px; background: var(--road); border-radius: 3px; }
+    .diag .hi { outline: 3px solid var(--rose); border-radius: 8px; }
+    .reveal { margin-top: 10px; font-family: 'Outfit', sans-serif; font-size: 24px; font-weight: 900; text-align: center; color: #0f1c4d; }
+    .reveal.blur { filter: blur(9px); }
+    .score { font-family: 'Outfit', sans-serif; font-size: 44px; font-weight: 900; color: var(--green); text-align: center; }
+    .stars { font-size: 40px; text-align: center; letter-spacing: 4px; }
+
+    .strip { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; font-size: 30px; margin-top: 6px; min-height: 40px; }
+    .strip span { background: #f1f5f9; border-radius: 10px; padding: 2px 6px; }
+    .strip span.now { background: #fde68a; outline: 3px solid #f59e0b; }
+    .strip span.done { background: #dcfce7; }
+    .sayit { background: #fffbeb; border: 2px dashed #f59e0b; border-radius: 16px; padding: 12px; margin-top: 12px; }
+    .sayit .big { font-size: 22px; font-weight: 900; line-height: 1.3; color: #1c1917; }
+
+    .toast { position: fixed; left: 50%; top: 78px; transform: translateX(-50%); background: #0f1c4d; color: #fff; padding: 10px 18px; border-radius: 14px; font-weight: 800; z-index: 60; font-size: 18px; max-width: 90vw; text-align: center; }
+    .burst { position: fixed; z-index: 70; pointer-events: none; font-size: 30px; animation: fly 1.1s ease-out forwards; }
+    @keyframes fly { to { transform: translate(var(--dx), var(--dy)) rotate(260deg); opacity: 0; } }
+
+    #help { position: fixed; inset: 0; z-index: 50; background: rgba(15,28,77,.55); display: grid; place-items: center; padding: 14px; }
+    #help .card { max-width: 440px; max-height: 88vh; overflow: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="brand">
+        <div class="logo">🚌</div>
+        <div>
+          <h1>Transport</h1>
+          <p>by bus • by car • on foot</p>
+        </div>
+      </div>
+      <div class="tools">
+        <button type="button" class="tool" id="slowBtn" aria-label="Slow voice">🐢</button>
+        <button type="button" class="tool on" id="omBtn" aria-label="Show Afaan Oromoo">🇪🇹</button>
+        <button type="button" class="tool" id="helpBtn" aria-label="Help">?</button>
+      </div>
+    </div>
+    <nav class="tabs">
+      <button type="button" class="tab active" data-tab="words"><span class="ic">🚕</span>1. Words</button>
+      <button type="button" class="tab" data-tab="listen"><span class="ic">👂🏾</span>2. Listen</button>
+      <button type="button" class="tab" data-tab="trip"><span class="ic">🗺️</span>3. Trip</button>
+      <button type="button" class="tab" data-tab="quiz"><span class="ic">⭐</span>4. Quiz</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- ============ TAB 1: WORDS ============ -->
+    <section id="tab-words">
+      <div class="rule">
+        <div class="big">I go <u>by</u> bus. 🚌</div>
+        <div class="big">I walk. / I go <u>on foot</u>. 🚶🏾</div>
+        <div class="mute" style="margin-top:4px">✖ <span class="no">I go with bus.</span> ✖ <span class="no">I go by the bus.</span> ✖ <span class="no">by foot</span></div>
+      </div>
+      <p class="mute" style="text-align:center;margin:0 0 8px">Tap a picture. Listen. Say it 2 times.</p>
+      <div class="words" id="words"></div>
+      <div class="ask">
+        <div class="mute">🗣️ Lewis asks. You answer:</div>
+        <div class="big" id="askQ">How do you go to work?</div>
+        <div class="mute" id="askA">→ “I go to work by ___.”</div>
+        <div class="row" style="margin-top:10px">
+          <button type="button" class="play" id="askPlay" aria-label="Listen">🔊</button>
+          <button type="button" class="btn blue" id="askNext" style="flex:1">Next question ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TAB 2: LISTEN ============ -->
+    <section id="tab-listen" class="hidden">
+      <div class="card" id="lisCard">
+        <div class="row" style="justify-content:space-between">
+          <span class="qnum" id="lisNum">1 / 10</span>
+          <span class="qnum">⭐ <span id="lisScore">0</span></span>
+        </div>
+        <div class="row" style="margin-top:10px;justify-content:center;gap:16px">
+          <button type="button" class="play" id="lisPlay" aria-label="Listen">🔊</button>
+          <button type="button" class="play slow" id="lisSlow" aria-label="Listen slowly">🐢</button>
+        </div>
+        <p class="mute" style="text-align:center;margin:8px 0 0" id="lisAsk">Listen. Tap the picture.</p>
+        <div class="choices" id="lisChoices"></div>
+        <div class="reveal hidden" id="lisReveal"></div>
+        <div class="row" style="margin-top:12px">
+          <button type="button" class="btn" id="lisShow" style="flex:1">👀 Show words</button>
+          <button type="button" class="btn blue hidden" id="lisNext" style="flex:1">Next ▶</button>
+        </div>
+      </div>
+      <div class="card hidden" id="lisEnd">
+        <div class="score" id="lisFinal"></div>
+        <div class="stars" id="lisStars"></div>
+        <button type="button" class="btn blue wide" id="lisAgain">🔁 Again</button>
+      </div>
+    </section>
+
+    <!-- ============ TAB 3: TRIP (transport + directions) ============ -->
+    <section id="tab-trip" class="hidden">
+      <div class="card">
+        <div class="row" style="justify-content:space-between">
+          <span class="qnum" id="tripTitle">Trip 1 of 4</span>
+          <button type="button" class="btn" id="tripHide" style="min-height:44px;font-size:16px">🙈 Hide words</button>
+        </div>
+        <div class="big" style="font-size:24px;font-weight:900;margin-top:6px" id="tripGoal"></div>
+        <div class="strip" id="tripStrip"></div>
+        <div class="row" style="margin-top:10px;justify-content:center;gap:16px">
+          <button type="button" class="play" id="tripPlay" aria-label="Listen">🔊</button>
+          <button type="button" class="play slow" id="tripSlow" aria-label="Listen slowly">🐢</button>
+        </div>
+        <div class="reveal" id="tripText"></div>
+        <div class="choices three" id="tripChoices"></div>
+      </div>
+      <div class="sayit hidden" id="tripSay">
+        <div class="mute">🗣️ Now tell Lewis — 2 times:</div>
+        <div class="big" id="tripSayText"></div>
+        <div class="row" style="margin-top:10px">
+          <button type="button" class="play" id="tripSayPlay" aria-label="Listen">🔊</button>
+          <button type="button" class="btn blue" id="tripNext" style="flex:1">Next trip ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TAB 4: QUIZ ============ -->
+    <section id="tab-quiz" class="hidden">
+      <div class="card" id="quizCard">
+        <div class="row" style="justify-content:space-between">
+          <span class="qnum" id="qzNum">1 / 10</span>
+          <span class="qnum">⭐ <span id="qzScore">0</span></span>
+        </div>
+        <div style="margin-top:10px;font-family:'Outfit',sans-serif;font-size:24px;font-weight:900;line-height:1.2" id="qzQ"></div>
+        <div class="om" id="qzOm"></div>
+        <div class="choices" id="qzChoices"></div>
+        <button type="button" class="btn blue wide hidden" id="qzNext" style="margin-top:12px">Next ▶</button>
+      </div>
+      <div class="card hidden" id="qzEnd">
+        <div class="score" id="qzFinal"></div>
+        <div class="stars" id="qzStars"></div>
+        <p class="mute" style="text-align:center">Send your score to Lewis in the Preply chat 💬</p>
+        <button type="button" class="btn amber wide" id="copyBtn">📋 Copy my score</button>
+        <button type="button" class="btn wide" id="qzAgain" style="margin-top:8px">🔁 Again</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="help" class="hidden">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2 style="margin:0;font-size:22px">Akkamitti? 🇪🇹</h2>
+        <button type="button" class="btn" id="helpClose" style="min-height:48px">✖</button>
+      </div>
+      <p class="mute">1. Words: suuraa tuqi, dhaggeeffadhu, irra deebi'ii jedhi. 2. Listen: dhaggeeffadhu, suuraa tuqi. 3. Trip: dhaggeeffadhu, suuraa sirrii tuqi. 4. Quiz: deebii sirrii filadhu.</p>
+      <p class="mute">🐢 = sagalee suuta. 🇪🇹 = Afaan Oromoo agarsiisi / dhoksi.</p>
+    </div>
+  </div>
+
+<script>
+'use strict';
+const $ = (s, el) => (el || document).querySelector(s);
+const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
+const state = { slow: false, om: true, tripHidden: false };
+let VOICE = null;
+function pickVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices();
+  VOICE = vs.find(v => v.lang === 'en-GB' && /female|libby|sonia|serena|kate|martha|google uk english female/i.test(v.name)) ||
+          vs.find(v => /^en[-_]GB/i.test(v.lang)) || null;
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text, opt) {
+  opt = opt || {};
+  if (!('speechSynthesis' in window) || !text) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-GB';
+  if (VOICE) u.voice = VOICE;
+  u.rate = opt.rate || (state.slow ? 0.66 : 0.88);
+  speechSynthesis.speak(u);
+}
+function toast(msg) {
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 1600);
+}
+function celebrate() {
+  const em = ['⭐', '🎉', '🚌', '🇪🇹', '👏🏾'];
+  for (let i = 0; i < 14; i++) {
+    const b = document.createElement('div');
+    b.className = 'burst'; b.textContent = em[i % em.length];
+    b.style.left = (window.innerWidth / 2) + 'px'; b.style.top = (window.innerHeight / 2) + 'px';
+    b.style.setProperty('--dx', (Math.random() * 300 - 150) + 'px');
+    b.style.setProperty('--dy', (Math.random() * -320 - 40) + 'px');
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 1200);
+  }
+}
+function shuffle(a) {
+  const r = a.slice();
+  for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
+  return r;
+}
+function starsFor(score, total) { const p = score / total; return p >= 0.9 ? '⭐⭐⭐' : p >= 0.6 ? '⭐⭐' : '⭐'; }
+
+$('#slowBtn').addEventListener('click', () => { state.slow = !state.slow; $('#slowBtn').classList.toggle('on', state.slow); speak(state.slow ? 'Slow voice.' : 'Normal voice.'); });
+$('#omBtn').addEventListener('click', () => { state.om = !state.om; $('#omBtn').classList.toggle('on', state.om); document.body.classList.toggle('no-om', !state.om); });
+$('#helpBtn').addEventListener('click', () => $('#help').classList.remove('hidden'));
+$('#helpClose').addEventListener('click', () => $('#help').classList.add('hidden'));
+
+$$('.tab').forEach(t => t.addEventListener('click', () => {
+  $$('.tab').forEach(x => x.classList.toggle('active', x === t));
+  ['words', 'listen', 'trip', 'quiz'].forEach(id => $('#tab-' + id).classList.toggle('hidden', id !== t.dataset.tab));
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  window.scrollTo(0, 0);
+}));
+
+/* =========== TRANSPORT WORDS =========== */
+// id, picture, short word, full sentence, Afaan Oromoo
+const T = {
+  bus:   { pic: '🚌', w: 'by bus',   say: 'I go by bus.',   om: 'Awtoobisiin' },
+  minibus: { pic: '🚐', w: 'by minibus', say: 'I go by minibus.', om: 'Minibasiin' },
+  taxi:  { pic: '🚕', w: 'by taxi',  say: 'I go by taxi.',  om: 'Taaksiin' },
+  bajaj: { pic: '🛺', w: 'by bajaj', say: 'I go by bajaj.', om: 'Baajaajiin' },
+  car:   { pic: '🚗', w: 'by car',   say: 'I go by car.',   om: 'Konkolaataan' },
+  bike:  { pic: '🚲', w: 'by bike',  say: 'I go by bike.',  om: 'Biskileetiin' },
+  moto:  { pic: '🏍️', w: 'by motorbike', say: 'I go by motorbike.', om: 'Motoraan' },
+  train: { pic: '🚆', w: 'by train', say: 'I go by train.', om: 'Baaburaan' },
+  plane: { pic: '✈️', w: 'by plane', say: 'I go by plane.', om: 'Xiyyaaraan' },
+  walk:  { pic: '🚶🏾', w: 'on foot', say: 'I walk. I go on foot.', om: 'Miillaan' }
+};
+const ORDER = ['bus', 'minibus', 'taxi', 'bajaj', 'car', 'walk', 'bike', 'moto', 'train', 'plane'];
+$('#words').innerHTML = ORDER.map(k => `<button type="button" class="wcard" data-k="${k}"><span class="pic">${T[k].pic}</span><b>${T[k].w}</b><span class="om">${T[k].om}</span></button>`).join('');
+$('#words').addEventListener('click', e => {
+  const b = e.target.closest('.wcard'); if (!b) return;
+  $$('.wcard').forEach(x => x.classList.toggle('lit', x === b));
+  speak(T[b.dataset.k].say);
+});
+
+const ASKS = [
+  ['How do you go to work?', '→ “I go to work by ___.” / “I walk to work.”'],
+  ['How do you go to the market?', '→ “I go to the market by ___.”'],
+  ['How do you go to the mosque / church?', '→ “I walk.” / “I go by ___.”'],
+  ['How do you go to Addis Ababa?', '→ “I go by bus.” / “by plane”'],
+  ['How do you go to your friend’s house?', '→ “I go by ___.”'],
+  ['Do you have a car?', '→ “Yes, I do.” / “No, I don’t.”'],
+  ['Do you like the bus? Why?', '→ “Yes. It’s cheap.” / “No. It’s slow.”'],
+  ['Is it far or near?', '→ “It’s far.” / “It’s near.”']
+];
+let askI = 0;
+function showAsk() { $('#askQ').textContent = ASKS[askI][0]; $('#askA').textContent = ASKS[askI][1]; }
+$('#askPlay').addEventListener('click', () => speak(ASKS[askI][0]));
+$('#askNext').addEventListener('click', () => { askI = (askI + 1) % ASKS.length; showAsk(); speak(ASKS[askI][0]); });
+showAsk();
+
+/* =========== TAB 2: LISTEN (transport + directions revision) =========== */
+const ARROWS = [{ id: 'L', pic: '⬅️' }, { id: 'S', pic: '⬆️' }, { id: 'R', pic: '➡️' }, { id: 'X', pic: '🛑' }];
+const DIAG = {
+  next: '<div class="diag"><span>🏦</span><span class="hi">☕</span></div>',
+  opp: '<div class="diag col"><span>🏦</span><span class="rd"></span><span class="hi">☕</span></div>',
+  betw: '<div class="diag"><span>🏦</span><span class="hi">☕</span><span>📚</span></div>'
+};
+const LISTEN = [
+  { say: 'I go to work by bus.', kind: 'tr', ans: 'bus', opts: ['bus', 'car', 'bike'] },
+  { say: 'She goes to school on foot.', kind: 'tr', ans: 'walk', opts: ['walk', 'taxi', 'train'] },
+  { say: 'He goes to the market by bajaj.', kind: 'tr', ans: 'bajaj', opts: ['bajaj', 'bus', 'plane'] },
+  { say: 'We go to Addis Ababa by plane.', kind: 'tr', ans: 'plane', opts: ['train', 'plane', 'car'] },
+  { say: 'Take a taxi.', kind: 'tr', ans: 'taxi', opts: ['taxi', 'bike', 'minibus'] },
+  { say: 'I ride my bike.', kind: 'tr', ans: 'bike', opts: ['moto', 'bike', 'walk'] },
+  { say: 'Turn left at the traffic lights.', kind: 'arrow', ans: 'L' },
+  { say: 'Go straight.', kind: 'arrow', ans: 'S' },
+  { say: 'Get off the bus and turn right.', kind: 'arrow', ans: 'R' },
+  { say: 'The café is opposite the bank.', kind: 'diag', ans: 'opp' },
+  { say: 'The café is next to the bank.', kind: 'diag', ans: 'next' },
+  { say: "The bus stop is on the left.", kind: 'side', ans: 'left' }
+];
+const LZ = { order: [], i: 0, score: 0, answered: false };
+function startListen(autoplay) {
+  LZ.order = shuffle(LISTEN).slice(0, 10); LZ.i = 0; LZ.score = 0;
+  $('#lisEnd').classList.add('hidden'); $('#lisCard').classList.remove('hidden');
+  renderListen(autoplay);
+}
+function renderListen(autoplay) {
+  const q = LZ.order[LZ.i];
+  LZ.answered = false;
+  $('#lisNum').textContent = `${LZ.i + 1} / ${LZ.order.length}`;
+  $('#lisScore').textContent = LZ.score;
+  $('#lisReveal').classList.add('hidden'); $('#lisReveal').textContent = q.say;
+  $('#lisNext').classList.add('hidden'); $('#lisShow').classList.remove('hidden');
+  const box = $('#lisChoices');
+  let items;
+  if (q.kind === 'tr') {
+    box.className = 'choices three';
+    items = shuffle(q.opts).map(k => ({ id: k, html: `<span class="pic">${T[k].pic}</span>` }));
+    $('#lisAsk').textContent = 'Listen. How do they go?';
+  } else if (q.kind === 'arrow') {
+    box.className = 'choices two';
+    items = ARROWS.map(a => ({ id: a.id, html: `<span class="pic">${a.pic}</span>` }));
+    $('#lisAsk').textContent = 'Listen. Tap the arrow.';
+  } else if (q.kind === 'diag') {
+    box.className = 'choices';
+    items = shuffle(['next', 'opp', 'betw']).map(d => ({ id: d, html: DIAG[d] }));
+    $('#lisAsk').textContent = 'Listen. Where is the ☕?';
+  } else {
+    box.className = 'choices two';
+    items = [{ id: 'left', html: '<span class="pic">👈🏾</span><span>left</span>' }, { id: 'right', html: '<span class="pic">👉🏾</span><span>right</span>' }];
+    $('#lisAsk').textContent = 'Listen. Left or right?';
+  }
+  box.innerHTML = items.map(it => `<button type="button" class="choice" data-id="${it.id}">${it.html}</button>`).join('');
+  if (autoplay) setTimeout(() => speak(q.say), 250);
+}
+$('#lisChoices').addEventListener('click', e => {
+  const b = e.target.closest('.choice'); if (!b || LZ.answered) return;
+  const q = LZ.order[LZ.i];
+  if (b.dataset.id === q.ans) {
+    if (!b.dataset.tried) LZ.score++;
+    LZ.answered = true; b.classList.add('good');
+    $('#lisScore').textContent = LZ.score;
+    $('#lisReveal').classList.remove('hidden'); $('#lisShow').classList.add('hidden'); $('#lisNext').classList.remove('hidden');
+    speak(q.say);
+  } else {
+    b.classList.add('bad');
+    $$('.choice', $('#lisChoices')).forEach(x => { x.dataset.tried = '1'; });
+    setTimeout(() => speak(q.say), 400);
+  }
+});
+$('#lisPlay').addEventListener('click', () => speak(LZ.order[LZ.i].say));
+$('#lisSlow').addEventListener('click', () => speak(LZ.order[LZ.i].say, { rate: 0.6 }));
+$('#lisShow').addEventListener('click', () => $('#lisReveal').classList.remove('hidden'));
+$('#lisNext').addEventListener('click', () => {
+  LZ.i++;
+  if (LZ.i >= LZ.order.length) {
+    $('#lisCard').classList.add('hidden'); $('#lisEnd').classList.remove('hidden');
+    $('#lisFinal').textContent = `${LZ.score} / ${LZ.order.length}`;
+    $('#lisStars').textContent = starsFor(LZ.score, LZ.order.length);
+    celebrate(); speak(`Well done, Abdi! ${LZ.score} out of ${LZ.order.length}.`);
+  } else renderListen(true);
+});
+$('#lisAgain').addEventListener('click', () => startListen(true));
+
+/* =========== TAB 3: TRIP — transport + directions, step by step =========== */
+// Each step: what you hear, the right picture, and 2 wrong pictures
+const P = {
+  walk: '🚶🏾', bus: '🚌', taxi: '🚕', bajaj: '🛺', minibus: '🚐', busstop: '🚏',
+  L: '⬅️', R: '➡️', S: '⬆️', lights: '🚦', stop: '🛑',
+  left: '👈🏾', right: '👉🏾', market: '🛒', hospital: '🏥', bank: '🏦', cafe: '☕', mosque: '🕌', church: '⛪', school: '🏫'
+};
+const TRIPS = [
+  { goal: 'Go to the market 🛒', steps: [
+      { say: 'Walk to the bus stop.', ans: 'walk', bad: ['taxi', 'bus'] },
+      { say: 'Take the bus.', ans: 'bus', bad: ['bajaj', 'walk'] },
+      { say: 'Get off at the hospital.', ans: 'hospital', bad: ['bank', 'school'] },
+      { say: 'Turn left.', ans: 'L', bad: ['R', 'S'] },
+      { say: "The market is on the right.", ans: 'right', bad: ['left', 'S'] } ] },
+  { goal: 'Go to the café ☕', steps: [
+      { say: 'Take a bajaj.', ans: 'bajaj', bad: ['bus', 'taxi'] },
+      { say: 'Go straight.', ans: 'S', bad: ['L', 'R'] },
+      { say: 'Turn right at the traffic lights.', ans: 'R', bad: ['L', 'stop'] },
+      { say: 'Stop here.', ans: 'stop', bad: ['S', 'lights'] },
+      { say: 'The café is opposite the bank.', ans: 'bank', bad: ['school', 'market'] } ] },
+  { goal: 'Go to the hospital 🏥', steps: [
+      { say: 'Take a taxi.', ans: 'taxi', bad: ['minibus', 'walk'] },
+      { say: 'Go past the school.', ans: 'school', bad: ['church', 'bank'] },
+      { say: 'Turn left at the traffic lights.', ans: 'L', bad: ['R', 'S'] },
+      { say: 'The hospital is on the left.', ans: 'left', bad: ['right', 'stop'] } ] },
+  { goal: 'Go to school 🏫', steps: [
+      { say: 'Take the minibus.', ans: 'minibus', bad: ['bus', 'bajaj'] },
+      { say: 'Get off at the bus stop.', ans: 'busstop', bad: ['lights', 'market'] },
+      { say: 'Walk. Go straight.', ans: 'S', bad: ['L', 'R'] },
+      { say: 'The school is next to the mosque.', ans: 'mosque', bad: ['church', 'cafe'] } ] }
+];
+const TR = { t: 0, i: 0, done: false };
+function startTrip(t, autoplay) {
+  TR.t = t; TR.i = 0; TR.done = false;
+  $('#tripSay').classList.add('hidden');
+  renderTrip(autoplay);
+}
+function renderTrip(autoplay) {
+  const trip = TRIPS[TR.t];
+  $('#tripTitle').textContent = `Trip ${TR.t + 1} of ${TRIPS.length}`;
+  $('#tripGoal').textContent = trip.goal;
+  $('#tripStrip').innerHTML = trip.steps.map((s, k) =>
+    `<span class="${k < TR.i ? 'done' : k === TR.i ? 'now' : ''}">${k < TR.i ? P[s.ans] : '❔'}</span>`).join('');
+  const box = $('#tripChoices');
+  if (TR.i >= trip.steps.length) { box.innerHTML = ''; $('#tripText').textContent = ''; return; }
+  const step = trip.steps[TR.i];
+  $('#tripText').textContent = step.say;
+  $('#tripText').classList.toggle('blur', state.tripHidden);
+  box.innerHTML = shuffle([step.ans].concat(step.bad)).map(k => `<button type="button" class="choice" data-id="${k}"><span class="pic">${P[k]}</span></button>`).join('');
+  if (autoplay) setTimeout(() => speak(step.say), 250);
+}
+$('#tripChoices').addEventListener('click', e => {
+  const b = e.target.closest('.choice'); if (!b || TR.done) return;
+  const trip = TRIPS[TR.t], step = trip.steps[TR.i];
+  if (b.dataset.id === step.ans) {
+    b.classList.add('good');
+    TR.i++;
+    if (TR.i >= trip.steps.length) {
+      TR.done = true;
+      renderTrip(false);
+      celebrate();
+      const full = trip.steps.map(s => s.say).join(' ');
+      $('#tripSayText').textContent = full;
+      $('#tripSay').classList.remove('hidden');
+      $('#tripNext').textContent = TR.t + 1 < TRIPS.length ? 'Next trip ▶' : '🔁 Start again';
+      speak('Well done! You are there!');
+      setTimeout(() => $('#tripSay').scrollIntoView({ behavior: 'smooth', block: 'center' }), 300);
+    } else {
+      setTimeout(() => renderTrip(true), 450);
+    }
+  } else {
+    b.classList.add('bad');
+    setTimeout(() => speak('Listen. ' + step.say), 300);
+  }
+});
+$('#tripPlay').addEventListener('click', () => { const s = TRIPS[TR.t].steps[TR.i]; if (s) speak(s.say); });
+$('#tripSlow').addEventListener('click', () => { const s = TRIPS[TR.t].steps[TR.i]; if (s) speak(s.say, { rate: 0.6 }); });
+$('#tripSayPlay').addEventListener('click', () => speak(TRIPS[TR.t].steps.map(s => s.say).join(' ')));
+$('#tripNext').addEventListener('click', () => { startTrip((TR.t + 1) % TRIPS.length, true); window.scrollTo(0, 0); });
+$('#tripHide').addEventListener('click', () => {
+  state.tripHidden = !state.tripHidden;
+  $('#tripHide').textContent = state.tripHidden ? '👀 Show words' : '🙈 Hide words';
+  $('#tripText').classList.toggle('blur', state.tripHidden);
+});
+
+/* =========== TAB 4: QUIZ =========== */
+const QUIZ = [
+  { q: 'Which one is correct? ✅', om: 'Kamtu sirrii?', opts: ['I go to work by bus.', 'I go to work with bus.'], ans: 0 },
+  { q: 'Which one is correct? ✅', om: 'Kamtu sirrii?', opts: ['I go by bus.', 'I go by the bus.'], ans: 0 },
+  { q: 'I go to school ___ foot. 🚶🏾', om: '', opts: ['on', 'by', 'with'], ans: 0 },
+  { q: '🚕 = ?', om: '', opts: ['by taxi', 'by train', 'by plane'], ans: 0 },
+  { q: '___ the bus. 🚌', om: '', opts: ['Take', 'Go', 'Do'], ans: 0 },
+  { q: '___ off the bus at the market.', om: '', opts: ['Get', 'Go', 'Turn'], ans: 0 },
+  { q: 'How ___ you go to work?', om: '', opts: ['do', 'are', 'is'], ans: 0 },
+  { q: 'Turn left ___ the traffic lights. 🚦', om: '', opts: ['at', 'in', 'on'], ans: 0 },
+  { q: 'Which one is correct? ✅', om: 'Kamtu sirrii?', opts: ["It's on the right.", "It's in the right."], ans: 0 },
+  { q: 'The café is ___ the bank.', pic: '🏦 | road | ☕', om: '', opts: ['opposite', 'next to'], ans: 0 }
+];
+const QZ = { i: 0, score: 0, tried: false, done: false, order: [] };
+function startQuiz() {
+  QZ.i = 0; QZ.score = 0; QZ.order = QUIZ.map(q => ({ ...q, shuffled: shuffle(q.opts.map((o, k) => ({ o, k }))) }));
+  $('#qzEnd').classList.add('hidden'); $('#quizCard').classList.remove('hidden');
+  renderQuiz();
+}
+function renderQuiz() {
+  const q = QZ.order[QZ.i];
+  QZ.tried = false; QZ.done = false;
+  $('#qzNum').textContent = `${QZ.i + 1} / ${QZ.order.length}`;
+  $('#qzScore').textContent = QZ.score;
+  $('#qzQ').innerHTML = (q.pic ? `<div style="font-size:36px;text-align:center;margin-bottom:6px">${q.pic}</div>` : '') + q.q;
+  $('#qzOm').textContent = q.om;
+  const box = $('#qzChoices'); box.className = 'choices';
+  box.innerHTML = q.shuffled.map(s => `<button type="button" class="choice txt" data-k="${s.k}">${s.o}</button>`).join('');
+  $('#qzNext').classList.add('hidden');
+}
+$('#qzChoices').addEventListener('click', e => {
+  const b = e.target.closest('.choice'); if (!b || QZ.done) return;
+  const q = QZ.order[QZ.i];
+  if (+b.dataset.k === q.ans) {
+    if (!QZ.tried) QZ.score++;
+    QZ.done = true; b.classList.add('good');
+    $('#qzScore').textContent = QZ.score;
+    const plain = q.q.replace(/[✅🚶🏾🚌🚦]/gu, '').trim();
+    speak(plain.indexOf('___') >= 0 ? plain.replace('___', q.opts[q.ans]) : q.opts[q.ans]);
+    $('#qzNext').classList.remove('hidden');
+  } else { QZ.tried = true; b.classList.add('bad'); }
+});
+$('#qzNext').addEventListener('click', () => {
+  QZ.i++;
+  if (QZ.i >= QZ.order.length) {
+    $('#quizCard').classList.add('hidden'); $('#qzEnd').classList.remove('hidden');
+    $('#qzFinal').textContent = `${QZ.score} / ${QZ.order.length}`;
+    $('#qzStars').textContent = starsFor(QZ.score, QZ.order.length);
+    celebrate(); speak(`Great job, Abdi! ${QZ.score} out of ${QZ.order.length}.`);
+  } else renderQuiz();
+});
+$('#qzAgain').addEventListener('click', startQuiz);
+$('#copyBtn').addEventListener('click', () => {
+  const text = `Abdi • Transport quiz: ${QZ.score}/${QZ.order.length} ${starsFor(QZ.score, QZ.order.length)} (Listen: ${LZ.score}/${LZ.order.length || 10})`;
+  const ok = () => toast('Copied! Paste it in Preply 💬');
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, () => window.prompt('Copy this:', text));
+  else window.prompt('Copy this:', text);
+});
+
+/* Init — no autoplay on load (phones block it) */
+startListen(false);
+startTrip(0, false);
+startQuiz();
+</script>
+</body>
+</html>
